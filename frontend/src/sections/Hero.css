@@ -1,0 +1,145 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden;
+}
+
+/* Hero text content */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 72rem;
+  width: 100%;
+  padding: clamp(5rem, 8vh, 6.5rem) 1.5rem 0;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-greeting {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 1vw, 0.72rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #71717a;
+  margin-bottom: clamp(0.6rem, 1.4vh, 0.95rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* Headline with bold rounded sans-serif (General Sans / Poppins) */
+.hero-editorial-title {
+  font-family: 'General Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 3.1rem);
+  font-weight: 750;
+  line-height: 1.15;
+  color: #09090b;
+  letter-spacing: -0.025em;
+  margin: 0 auto clamp(0.75rem, 1.8vh, 1.2rem);
+  max-width: 52rem;
+  pointer-events: auto;
+}
+
+.hero-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 0.05em;
+}
+
+/* line-2 contains "idea" — distinctive muted lighter-weight emphasis (no italics) */
+.hero-line.line-2 span:last-child {
+  font-style: normal;
+  font-weight: 450;
+  color: #71717a;
+  transition: color 0.25s ease;
+}
+
+.hero-line.line-2 span:last-child:hover {
+  color: #09090b;
+}
+
+/* line-3 contains the quote "oh, I get it." — distinctive muted lighter-weight emphasis (no italics) */
+.hero-line.line-3 span:not(:first-child) {
+  font-style: normal;
+  font-weight: 500;
+  color: #71717a;
+  transition: color 0.25s ease;
+}
+
+.hero-line.line-3 span:not(:first-child):hover {
+  color: #09090b;
+}
+
+.hero-descriptor {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.78rem, 1.2vw, 0.86rem);
+  font-weight: 350;
+  line-height: 1.55;
+  color: #52525b;
+  max-width: 30rem;
+  margin: 0 auto clamp(0.75rem, 1.8vh, 1.15rem);
+  letter-spacing: 0.015em;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* CTA pill — matches navbar "Let's Talk" */
+.hero-cta-btn {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: #09090b;
+  text-decoration: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 9999px;
+  /* Gap of 32px between CTA button and mockup */
+  margin-bottom: 32px;
+  pointer-events: auto;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.hero-cta-btn:hover {
+  background: #27272a;
+  transform: translateY(-1px);
+}
+
+.hero-cta-btn:active {
+  transform: translateY(0);
+}
+
+/* MacBook mockup wrapper — centered with breathing room below */
+.hero-mockup-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1.5rem 4rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Spans ~70-75% of container on desktop up to 900px */
+.hero-macbook {
+  width: min(900px, 74vw);
+  height: auto;
+  color: #f4f4f5;
+  filter: drop-shadow(0 28px 56px rgba(0,0,0,0.12)) drop-shadow(0 8px 20px rgba(0,0,0,0.06));
+}

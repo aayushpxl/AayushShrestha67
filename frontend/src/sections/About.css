@@ -1,0 +1,143 @@
+/* ─── About Section ─────────────────────────────────────────────── */
+.about-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 6rem 5vw;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* ─── Text column — visually RIGHT (order:2) ─────────────────────── */
+.about-text {
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  order: 2;
+}
+
+.about-eyebrow {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #71717a;
+}
+
+.about-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #09090b;
+  margin: 0;
+}
+
+.about-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  font-weight: 350;
+  line-height: 1.8;
+  color: #52525b;
+  margin: 0;
+  max-width: 44ch;
+}
+
+/* ─── Lanyard column — visually LEFT (order:1) ───────────────────── */
+.about-lanyard-wrapper {
+  flex: 0 0 380px;
+  width: 380px;
+  height: 500px;
+  position: relative;
+  overflow: visible;
+  order: 1;
+}
+
+/* ── Minimal peg/nail the strap appears to loop over ─────────────── */
+.about-lanyard-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 6px;
+  background: #1a1a1a;
+  border-radius: 3px 3px 0 0;
+  z-index: 20;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Soft drop shadow beneath the card area ─────────────────────── */
+.about-lanyard-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  filter: blur(12px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Make the Canvas fill our wrapper exactly */
+.about-lanyard-wrapper > div {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ─── Responsive — tablet ────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .about-section {
+    flex-direction: column;
+    gap: 2.5rem;
+    padding: 5rem 6vw;
+  }
+
+  .about-lanyard-wrapper {
+    order: 1;
+    flex: none;
+    width: min(340px, 88vw);
+    height: 440px;
+  }
+
+  .about-text {
+    order: 2;
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+
+  .about-body {
+    max-width: 56ch;
+  }
+}
+
+/* ─── Responsive — mobile ────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .about-section {
+    padding: 4rem 5vw;
+    gap: 2rem;
+  }
+
+  .about-lanyard-wrapper {
+    width: min(300px, 90vw);
+    height: 380px;
+  }
+}

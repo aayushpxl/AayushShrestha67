@@ -1,0 +1,186 @@
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800,900&display=swap');
+
+/* ─── Navbar shell ──────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  pointer-events: auto;
+}
+
+/* ─── Inner row: 3-column grid (brand | center | actions) ───────────── */
+.navbar-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 100%;
+  padding: 26px 48px;
+}
+
+/* ─── Brand — far left ───────────────────────────────────────────────── */
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #111111;
+  text-decoration: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.navbar-logo-icon {
+  color: #75C4B4;
+  flex-shrink: 0;
+}
+
+/* ─── Nav links — centered ───────────────────────────────────────────── */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity 0.18s ease;
+}
+
+.navbar-link:hover {
+  opacity: 0.55;
+}
+
+.navbar-link.is-active {
+  opacity: 1;
+}
+
+/* Active dot indicator (matches Pallet Ross "• Create strategy" style) */
+.navbar-link-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #111111;
+  flex-shrink: 0;
+}
+
+/* ─── Right: Icon action buttons ────────────────────────────────────── */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.navbar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  transition: background 0.18s ease;
+  flex-shrink: 0;
+}
+
+.navbar-icon-btn:hover {
+  background: #f5f5f5;
+}
+
+/* ─── Mobile toggle ─────────────────────────────────────────────────── */
+.navbar-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+  grid-column: 3;
+  justify-self: end;
+}
+
+/* ─── Mobile drawer ─────────────────────────────────────────────────── */
+.navbar-mobile-drawer {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 12px 24px 16px;
+  gap: 4px;
+  animation: drawerDown 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-mobile-link {
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(17, 17, 17, 0.55);
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: color 0.15s ease;
+}
+
+.navbar-mobile-link:last-of-type {
+  border-bottom: none;
+}
+
+.navbar-mobile-link:hover,
+.navbar-mobile-link.is-active {
+  color: #111111;
+}
+
+@keyframes drawerDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar-inner {
+    padding: 18px 20px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .navbar-links,
+  .navbar-actions {
+    display: none;
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+}

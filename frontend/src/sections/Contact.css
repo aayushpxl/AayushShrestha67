@@ -1,0 +1,331 @@
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800,900&display=swap');
+
+/* ─── Contact Section Shell ────────────────────────────────────────── */
+.contact-section {
+  position: relative;
+  width: 100%;
+  padding: 6.5rem 1.5rem 5rem;
+  background: #ffffff;
+  color: #0d0d0d;
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+.contact-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+/* ─── Section Header ─────────────────────────────────────────────── */
+.contact-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 720px;
+}
+
+.contact-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(117, 196, 180, 0.1);
+  border: 1px solid rgba(117, 196, 180, 0.25);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f766e;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.status-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #75C4B4;
+  box-shadow: 0 0 0 0 rgba(117, 196, 180, 0.7);
+  animation: pulse-ring 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(117, 196, 180, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(117, 196, 180, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(117, 196, 180, 0);
+  }
+}
+
+.contact-title {
+  font-size: clamp(2.75rem, 6.5vh, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0d0d0d;
+  margin-bottom: 1.25rem;
+}
+
+.contact-title-accent {
+  color: #75C4B4;
+  position: relative;
+  display: inline-block;
+}
+
+.contact-subtitle {
+  font-size: clamp(1.05rem, 2vh, 1.2rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #555555;
+}
+
+/* ─── Main CTA Card ──────────────────────────────────────────────── */
+.contact-cta-card {
+  position: relative;
+  width: 100%;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 3.5rem 3rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-cta-card:hover {
+  box-shadow: 0 28px 50px -12px rgba(15, 23, 42, 0.35);
+}
+
+.contact-card-bg-gradient {
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(117, 196, 180, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
+  pointer-events: none;
+}
+
+.contact-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.contact-card-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #75C4B4;
+  text-transform: uppercase;
+}
+
+.contact-email-link {
+  font-size: clamp(1.5rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.25s ease, opacity 0.25s ease;
+  word-break: break-word;
+  line-height: 1.15;
+}
+
+.contact-email-link:hover {
+  color: #75C4B4;
+}
+
+.contact-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0.5rem;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+.contact-btn-copy {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.contact-btn-copy:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-btn-copy.is-copied {
+  background: #75C4B4;
+  color: #0f172a;
+  border-color: #75C4B4;
+}
+
+.contact-btn-primary {
+  background: #75C4B4;
+  color: #0f172a;
+}
+
+.contact-btn-primary:hover {
+  background: #5eb2a1;
+  transform: translateY(-2px);
+}
+
+.contact-btn-secondary {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.contact-btn:hover .btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ─── Social Cards Grid ──────────────────────────────────────────── */
+.contact-social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.contact-social-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #0f172a;
+  transition: all 0.25s ease;
+}
+
+.contact-social-card:hover {
+  background: #ffffff;
+  border-color: #75C4B4;
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+}
+
+.social-card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  transition: all 0.25s ease;
+}
+
+.contact-social-card:hover .social-icon-box {
+  background: rgba(117, 196, 180, 0.15);
+  color: #0f766e;
+  border-color: rgba(117, 196, 180, 0.3);
+}
+
+.social-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.social-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.social-handle {
+  font-size: 0.775rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.social-arrow {
+  color: #94a3b8;
+  transition: all 0.25s ease;
+}
+
+.contact-social-card:hover .social-arrow {
+  color: #0f766e;
+  transform: translate(2px, -2px);
+}
+
+/* ─── Responsive Media Queries ───────────────────────────────────── */
+@media (max-width: 960px) {
+  .contact-social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-section {
+    padding: 4.5rem 1.25rem 3.5rem;
+  }
+
+  .contact-cta-card {
+    padding: 2.25rem 1.5rem;
+    border-radius: 20px;
+  }
+
+  .contact-social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-action-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-btn {
+    width: 100%;
+  }
+}
