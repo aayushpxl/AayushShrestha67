@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './ReelUp.css';
 import PlayingCardDeck from '../../components/PlayingCardDeck/PlayingCardDeck';
 import InterestsCarousel from '../../components/InterestsCarousel/InterestsCarousel';
+import CreativeContactButton from '../../components/CreativeContact/CreativeContactButton';
+import StayInTouchForm from '../../components/CreativeContact/StayInTouchForm';
+import { CONTACT_EMAIL } from '../../config/contact';
 // import { MusicPlayer } from '../../components/ui/music-player';
 import avatarOguz from '../../assets/avatar-oguz.png';
 
@@ -323,7 +326,20 @@ const PERSONAL_INTERESTS = [
   },
 ];
 
+const BRAND_ITEMS = [
+  { name: 'HEIRESS', className: 'brand-heiress' },
+  { name: 'TOZO', className: 'brand-tozo' },
+  { name: 'HELL BABES', className: 'brand-hellbabes' },
+  { name: 'cocokind', className: 'brand-cocokind' },
+  { name: 'Oxyfresh', className: 'brand-oxyfresh' },
+  { name: 'DOT & KEY', className: 'brand-dotkey' },
+  { name: 'Shyaway', className: 'brand-shyaway' },
+  { name: 'AMAZING LACE', className: 'brand-amazinglace' },
+];
+
 export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
+  const [isMarqueePaused, setIsMarqueePaused] = useState(false);
+
   const handleCardClick = (id) => {
     if (onOpenCategory) {
       onOpenCategory(id);
@@ -472,31 +488,47 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             >
               Explore My Work
             </a>
-            <a
+            <CreativeContactButton
               href="#contact"
-              className="reelup-btn-secondary"
+              label="Let's Talk"
+              hoverLabel="Stay in Touch"
+              variant="light"
+              size="md"
               onClick={(e) => scrollToSection(e, ['#contact', '.reelup-footer'])}
-            >
-              Let&apos;s Talk
-            </a>
+            />
           </div>
         </div>
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          3. LOGO TICKER / BRAND STRIP
+          3. LOGO TICKER / BRAND MARQUEE
       ───────────────────────────────────────────────────────────── */}
-      <section className="reelup-brands-strip">
-        <div className="reelup-container">
-          <div className="reelup-brands-grid">
-            <span className="reelup-brand-item brand-heiress">HEIRESS</span>
-            <span className="reelup-brand-item brand-tozo">TOZO</span>
-            <span className="reelup-brand-item brand-hellbabes">HELL BABES</span>
-            <span className="reelup-brand-item brand-cocokind">cocokind</span>
-            <span className="reelup-brand-item brand-oxyfresh">Oxyfresh</span>
-            <span className="reelup-brand-item brand-dotkey">DOT &amp; KEY</span>
-            <span className="reelup-brand-item brand-shyaway">Shyaway</span>
-            <span className="reelup-brand-item brand-amazinglace">AMAZING LACE</span>
+      <section className="reelup-brands-strip" aria-label="Featured brands">
+        <div
+          className="reelup-marquee-viewport"
+          onTouchStart={() => setIsMarqueePaused(true)}
+          onTouchEnd={() => setIsMarqueePaused(false)}
+          onTouchCancel={() => setIsMarqueePaused(false)}
+          onPointerDown={() => setIsMarqueePaused(true)}
+          onPointerUp={() => setIsMarqueePaused(false)}
+          onPointerCancel={() => setIsMarqueePaused(false)}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <div className={`reelup-marquee-track${isMarqueePaused ? ' is-paused' : ''}`}>
+            <div className="reelup-marquee-group">
+              {BRAND_ITEMS.map((brand) => (
+                <span key={brand.name} className={`reelup-brand-item ${brand.className}`}>
+                  {brand.name}
+                </span>
+              ))}
+            </div>
+            <div className="reelup-marquee-group" aria-hidden="true">
+              {BRAND_ITEMS.map((brand) => (
+                <span key={`${brand.name}-dup`} className={`reelup-brand-item ${brand.className}`}>
+                  {brand.name}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -788,58 +820,118 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       {/* ─────────────────────────────────────────────────────────────
           8. FOOTER
       ───────────────────────────────────────────────────────────── */}
-      <footer className="reelup-footer">
+      <footer id="contact" className="reelup-footer">
         <div className="reelup-container">
           <div className="reelup-footer-grid">
-            <div>
-              <div className="reelup-logo">
+            <div className="reelup-footer-brand">
+              <a
+                href="#hero"
+                className="reelup-logo reelup-footer-brand-logo"
+                onClick={(e) => scrollToSection(e, ['#hero'])}
+              >
                 <div className="reelup-logo-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="4" fill="white" stroke="none" />
-                    <polygon points="10 8 16 12 10 16 10 8" fill="#09090b" stroke="none" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 4L4 20h3.5l1.6-3.5h5.8L16.5 20H20L12 4z" fill="#ffffff" stroke="none" />
+                    <path d="M10.2 13.5L12 9.4l1.8 4.1h-3.6z" fill="#09090b" stroke="none" />
                   </svg>
                 </div>
-                <span>ReelUp</span>
-              </div>
+                <span>Aayush Shrestha</span>
+              </a>
               <p className="reelup-footer-tagline">
-                The super-fast video commerce platform for high-growth e-commerce brands.
+                Designer &amp; creative developer crafting thoughtful interfaces, web apps, and visual stories.
               </p>
+
+              <StayInTouchForm />
+
+              <div className="reelup-footer-status">
+                <span className="reelup-footer-status-dot" aria-hidden="true" />
+                <span>Kathmandu, Nepal • Open to work</span>
+              </div>
             </div>
 
-            <div>
-              <div className="reelup-footer-col-title">Products</div>
+            <div className="reelup-footer-col">
+              <div className="reelup-footer-col-title">Navigation</div>
               <ul className="reelup-footer-links">
-                <li><a href="#shoppable">Shoppable Videos</a></li>
-                <li><a href="#livestream">Live-stream Commerce</a></li>
-                <li><a href="#stories">Video Stories</a></li>
-                <li><a href="#quizzes">Video Quizzes</a></li>
+                <li>
+                  <a href="#hero" onClick={(e) => scrollToSection(e, ['#hero'])}>Home</a>
+                </li>
+                <li>
+                  <a href="#about" onClick={(e) => scrollToSection(e, ['.oguz-intro-section'])}>About</a>
+                </li>
+                <li>
+                  <a href="#eco-products" onClick={(e) => scrollToSection(e, ['#eco-products'])}>Work</a>
+                </li>
+                <li>
+                  <a href="#certificates" onClick={(e) => scrollToSection(e, ['#certificates'])}>Certifications</a>
+                </li>
+                <li>
+                  <a href="#interests" onClick={(e) => scrollToSection(e, ['.reelup-testimonial-section'])}>Interests</a>
+                </li>
               </ul>
             </div>
 
-            <div>
-              <div className="reelup-footer-col-title">Resources</div>
+            <div className="reelup-footer-col">
+              <div className="reelup-footer-col-title">Projects</div>
               <ul className="reelup-footer-links">
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#casestudies">Case Studies</a></li>
-                <li><a href="#documentation">Documentation</a></li>
-                <li><a href="#help">Help Center</a></li>
+                <li>
+                  <a href="#uiux" onClick={(e) => { e.preventDefault(); handleCardClick('uiux'); }}>
+                    UI/UX &amp; Product Design
+                  </a>
+                </li>
+                <li>
+                  <a href="#web" onClick={(e) => { e.preventDefault(); handleCardClick('web'); }}>
+                    Web &amp; Full-Stack
+                  </a>
+                </li>
+                <li>
+                  <a href="#ai" onClick={(e) => { e.preventDefault(); handleCardClick('ai'); }}>
+                    AI &amp; Machine Learning
+                  </a>
+                </li>
+                <li>
+                  <a href="#visuals" onClick={(e) => { e.preventDefault(); handleCardClick('visuals'); }}>
+                    Content &amp; Visuals
+                  </a>
+                </li>
               </ul>
             </div>
 
-            <div>
-              <div className="reelup-footer-col-title">Company</div>
-              <ul className="reelup-footer-links">
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#careers">Careers</a></li>
-                <li><a href="#privacy">Privacy Policy</a></li>
-                <li><a href="#terms">Terms of Service</a></li>
+            <div className="reelup-footer-col reelup-footer-connect">
+              <div className="reelup-footer-col-title">Connect</div>
+              <ul className="reelup-footer-links reelup-footer-connect-links">
+                <li>
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/aayushpxl" target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                    LinkedIn ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">
+                    Dribbble ↗
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
 
           <div className="reelup-footer-bottom">
-            <span>© {new Date().getFullYear()} ReelUp Inc. All rights reserved.</span>
-            <span>Made with precision for modern e-commerce.</span>
+            <span>© {new Date().getFullYear()} Aayush Shrestha. All rights reserved.</span>
+            <button
+              type="button"
+              className="reelup-footer-top-btn"
+              onClick={(e) => scrollToSection(e, ['#hero'])}
+            >
+              Back to top ↑
+            </button>
           </div>
         </div>
       </footer>

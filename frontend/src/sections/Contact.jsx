@@ -18,7 +18,7 @@ import './Contact.css';
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [selectedTag, setSelectedTag] = useState(null);
-  const email = "aayush.shrestha.design@gmail.com";
+  const email = "aayushstha610@gmail.com";
 
   const projectTags = [
     "UI/UX Design",
