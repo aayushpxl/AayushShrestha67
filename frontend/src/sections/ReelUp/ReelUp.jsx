@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './ReelUp.css';
 import PlayingCardDeck from '../../components/PlayingCardDeck/PlayingCardDeck';
 import InterestsCarousel from '../../components/InterestsCarousel/InterestsCarousel';
@@ -339,6 +339,26 @@ const BRAND_ITEMS = [
 
 export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
 
   const handleCardClick = (id) => {
     if (onOpenCategory) {
@@ -352,6 +372,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
 
   const scrollToSection = (e, selectors) => {
     if (e) e.preventDefault();
+    setIsMobileMenuOpen(false);
     for (const selector of selectors) {
       const target = document.querySelector(selector);
       if (target) {
@@ -413,11 +434,11 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             </li>
             <li>
               <a
-                href="#playground"
+                href="#interest"
                 className="reelup-nav-link"
-                onClick={(e) => scrollToSection(e, ['#playground', '.creative-exhibition-grid', '#eco-products'])}
+                onClick={(e) => scrollToSection(e, ['#interest', '.reelup-testimonial-section'])}
               >
-                Playground
+                Interest
               </a>
             </li>
             <li>
@@ -455,9 +476,117 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             >
               Explore Work
             </a>
+            <button
+              type="button"
+              className={`reelup-menu-toggle${isMobileMenuOpen ? ' is-open' : ''}`}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-side-nav"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            >
+              {isMobileMenuOpen ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
       </nav>
+
+      {/* Compact Mobile Side Navigation Menu */}
+      <div
+        className={`reelup-mobile-backdrop${isMobileMenuOpen ? ' is-open' : ''}`}
+        onClick={() => setIsMobileMenuOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        id="mobile-side-nav"
+        className={`reelup-mobile-drawer${isMobileMenuOpen ? ' is-open' : ''}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!isMobileMenuOpen}
+      >
+        <div className="reelup-mobile-drawer-head">
+          <span className="reelup-mobile-drawer-kicker">NAVIGATE</span>
+          <span className="reelup-mobile-drawer-pill">
+            <span className="reelup-mobile-pill-dot" aria-hidden="true" />
+            Portfolio
+          </span>
+        </div>
+
+        <ul className="reelup-mobile-nav-list">
+          <li>
+            <a
+              href="#eco-products"
+              className="reelup-mobile-nav-link"
+              onClick={(e) => scrollToSection(e, ['#work', '#eco-products'])}
+            >
+              <span className="reelup-mobile-nav-left">
+                <span className="reelup-mobile-nav-num">01</span>
+                <span>Work</span>
+              </span>
+              <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#interest"
+              className="reelup-mobile-nav-link"
+              onClick={(e) => scrollToSection(e, ['#interest', '.reelup-testimonial-section'])}
+            >
+              <span className="reelup-mobile-nav-left">
+                <span className="reelup-mobile-nav-num">02</span>
+                <span>Interest</span>
+              </span>
+              <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#about"
+              className="reelup-mobile-nav-link"
+              onClick={(e) => scrollToSection(e, ['#about', '.oguz-intro-section'])}
+            >
+              <span className="reelup-mobile-nav-left">
+                <span className="reelup-mobile-nav-num">03</span>
+                <span>About</span>
+              </span>
+              <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#journal"
+              className="reelup-mobile-nav-link"
+              onClick={(e) => scrollToSection(e, ['#journal', '.reelup-blog-section'])}
+            >
+              <span className="reelup-mobile-nav-left">
+                <span className="reelup-mobile-nav-num">04</span>
+                <span>Journal</span>
+              </span>
+              <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+
+        <div className="reelup-mobile-drawer-actions">
+          <button
+            type="button"
+            className="reelup-mobile-talk-btn"
+            onClick={(e) => scrollToSection(e, ['#contact', '.reelup-footer'])}
+          >
+            <span>Let&apos;s Talk</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </aside>
 
       {/* ─────────────────────────────────────────────────────────────
           2. HERO SECTION

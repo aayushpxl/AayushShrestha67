@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(42 20) rotate(130) scale(34)">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="spark" x1="40" y1="13" x2="50" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Squircle Studio Canvas -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#27272a" stroke-width="1.5" />
+  <rect x="3.5" y="3.5" width="57" height="57" rx="14.5" fill="url(#glow)" />
+
+  <!-- Architectural "A" + Nib Cutout Mark -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M32 14L49 49H40.4L37.1 40.5H26.9L23.6 49H15L32 14ZM32 23.5L28.6 34.5H35.4L32 23.5Z"
+    fill="#ffffff"
+  />
+
+  <!-- Creative Blue Accent Spark -->
+  <path
+    d="M46.5 11.5L47.9 15.6L52 17L47.9 18.4L46.5 22.5L45.1 18.4L41 17L45.1 15.6L46.5 11.5Z"
+    fill="url(#spark)"
+  />
+</svg>
