@@ -3,10 +3,9 @@
   display: grid;
   /* 3 columns desktop */
   grid-template-columns: repeat(3, 1fr);
-  gap: 4.5rem 2.5rem;  /* generous vertical gap to give fan animation room */
+  gap: 2.75rem 2.25rem;
   width: 100%;
-  /* Extra top padding so pages don't clip against the heading */
-  padding-top: 1.5rem;
+  padding-top: 0.5rem;
 }
 
 /* ─── Individual folder cell ─────────────────────────────────────────── */

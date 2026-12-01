@@ -7,6 +7,8 @@ dist/
 */dist/
 dist-ssr/
 build/
+.vite/
+*/.vite/
 
 # Environment files
 .env

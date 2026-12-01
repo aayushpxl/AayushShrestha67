@@ -1,83 +1,70 @@
-import { useState, useEffect } from 'react';
-import GlassNavbar from './components/GlassNavbar/GlassNavbar';
-import Hero from './sections/Hero';
-import About from './sections/About';
-import Work from './sections/Work';
-import Certificates from './sections/Certificates';
-import Contact from './sections/Contact';
-import Footer from './components/Footer/Footer';
+import React, { useState, useEffect } from 'react';
+import ReelUp from './sections/ReelUp/ReelUp';
 import UIUXPage from './pages/UIUXPage';
+import CategoryProjectsPage from './pages/CategoryProjectsPage';
 
-function getInitialRoute() {
-  const path = window.location.pathname;
-  const hash = window.location.hash;
-  if (path === '/ui-ux' || path === '/work/ui-ux' || hash === '#ui-ux' || hash === '#/ui-ux') {
-    return '/ui-ux';
-  }
-  return '/';
-}
+// ── Preserved Section & Component References (Not deleted, ready to re-add) ──
+// import GlassNavbar from './components/GlassNavbar/GlassNavbar';
+// import Hero from './sections/Hero';
+// import About from './sections/About';
+// import Work from './sections/Work';
+// import ContentSocials from './sections/ContentSocials';
+// import Certificates from './sections/Certificates';
+// import Contact from './sections/Contact';
+// import Footer from './components/Footer/Footer';
+// import NewLu from './sections/NewLu';
 
-function App() {
-  const [currentRoute, setCurrentRoute] = useState(getInitialRoute);
+const CATEGORY_ROUTES = ['uiux', 'web', 'ai', 'visuals'];
+
+export default function App() {
+  const getRouteFromHash = () => {
+    const hash = window.location.hash.replace('#', '');
+    return CATEGORY_ROUTES.includes(hash) ? hash : 'portfolio';
+  };
+
+  const [currentPage, setCurrentPage] = useState(getRouteFromHash);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentRoute(getInitialRoute());
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (CATEGORY_ROUTES.includes(hash)) {
+        setCurrentPage(hash);
+      } else if (hash === '' || hash === 'portfolio') {
+        setCurrentPage('portfolio');
+      }
     };
-    window.addEventListener('popstate', handlePopState);
-    window.addEventListener('hashchange', handlePopState);
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-      window.removeEventListener('hashchange', handlePopState);
-    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = (route, scrollTargetId) => {
-    if (route === '/ui-ux') {
-      window.history.pushState({}, '', '/ui-ux');
-      setCurrentRoute('/ui-ux');
+  const navigateTo = (page) => {
+    setCurrentPage(page);
+    if (CATEGORY_ROUTES.includes(page)) {
+      window.location.hash = page;
       window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
-      window.history.pushState({}, '', '/');
-      setCurrentRoute('/');
-      if (scrollTargetId) {
-        setTimeout(() => {
-          const el = document.getElementById(scrollTargetId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }, 60);
-      }
+      window.location.hash = '';
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   };
-
-  const handleSelectCategory = (slug) => {
-    if (slug === 'ui-ux') {
-      navigateTo('/ui-ux');
-    }
-  };
-
-  if (currentRoute === '/ui-ux') {
-    return (
-      <UIUXPage
-        onBackToPortfolio={() => navigateTo('/', 'work')}
-      />
-    );
-  }
 
   return (
-    <div className="app-container">
-      <GlassNavbar />
-      <Hero />
-      <About />
-      <Work onSelectCategory={handleSelectCategory} />
-      <Certificates />
-      <Contact />
-      <Footer />
-    </div>
+    <main className="app-container">
+      {currentPage === 'uiux' ? (
+        <UIUXPage onBackToPortfolio={() => navigateTo('portfolio')} />
+      ) : CATEGORY_ROUTES.includes(currentPage) ? (
+        <CategoryProjectsPage
+          key={currentPage}
+          categoryId={currentPage}
+          onBackToPortfolio={() => navigateTo('portfolio')}
+        />
+      ) : (
+        <ReelUp
+          onOpenUIUXPage={() => navigateTo('uiux')}
+          onOpenCategory={(categoryId) => navigateTo(categoryId)}
+        />
+      )}
+    </main>
   );
 }
-
-export default App;

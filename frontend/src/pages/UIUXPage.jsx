@@ -1,13 +1,36 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { uiuxProjects } from '../data/uiuxProjects';
 import './UIUXPage.css';
 
 export default function UIUXPage({ onBackToPortfolio }) {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('all');
   const viewerRef = useRef(null);
 
-  const selectedIndex = uiuxProjects.findIndex((p) => p.id === selectedProjectId);
-  const selectedProject = selectedIndex !== -1 ? uiuxProjects[selectedIndex] : null;
+  const filteredProjects = useMemo(() => {
+    return uiuxProjects.filter((project) => {
+      if (activeFilter === 'web') {
+        return (
+          project.id === 'my-kitchen' ||
+          project.id === 'consultancy' ||
+          project.id === 'khana-banam-web' ||
+          project.id === 'everest-travel'
+        );
+      }
+      if (activeFilter === 'mobile') {
+        return (
+          project.id === 'wheeler' ||
+          project.id === 'fitness-app' ||
+          project.id === 'khana-banam-app' ||
+          project.id === 'sajilo-gaadi'
+        );
+      }
+      return true;
+    });
+  }, [activeFilter]);
+
+  const selectedIndex = filteredProjects.findIndex((p) => p.id === selectedProjectId);
+  const selectedProject = selectedIndex !== -1 ? filteredProjects[selectedIndex] : null;
 
   // Handle closing viewer
   const handleCloseViewer = useCallback(() => {
@@ -17,22 +40,22 @@ export default function UIUXPage({ onBackToPortfolio }) {
   // Handle previous project
   const handlePrevProject = useCallback(() => {
     if (selectedIndex === -1) return;
-    const prevIndex = (selectedIndex - 1 + uiuxProjects.length) % uiuxProjects.length;
-    setSelectedProjectId(uiuxProjects[prevIndex].id);
+    const prevIndex = (selectedIndex - 1 + filteredProjects.length) % filteredProjects.length;
+    setSelectedProjectId(filteredProjects[prevIndex].id);
     if (viewerRef.current) {
       viewerRef.current.scrollTop = 0;
     }
-  }, [selectedIndex]);
+  }, [selectedIndex, filteredProjects]);
 
   // Handle next project
   const handleNextProject = useCallback(() => {
     if (selectedIndex === -1) return;
-    const nextIndex = (selectedIndex + 1) % uiuxProjects.length;
-    setSelectedProjectId(uiuxProjects[nextIndex].id);
+    const nextIndex = (selectedIndex + 1) % filteredProjects.length;
+    setSelectedProjectId(filteredProjects[nextIndex].id);
     if (viewerRef.current) {
       viewerRef.current.scrollTop = 0;
     }
-  }, [selectedIndex]);
+  }, [selectedIndex, filteredProjects]);
 
   // Keyboard navigation: ESC to close, Left/Right arrows for Prev/Next
   useEffect(() => {
@@ -98,19 +121,48 @@ export default function UIUXPage({ onBackToPortfolio }) {
       {/* ── Editorial Header ── */}
       <section className="uiux-header-section">
         <div className="uiux-header-container">
-          <div className="uiux-header-caption">SELECTED ARCHIVE</div>
-          <h1 className="uiux-title">UI/UX</h1>
-          <p className="uiux-description">
-            A collection of interfaces, digital products and visual systems I've designed.
-          </p>
+          <div className="uiux-header-top-row">
+            <div>
+              <div className="uiux-header-caption">SELECTED ARCHIVE</div>
+              <h1 className="uiux-title">UI/UX Design</h1>
+              <p className="uiux-description">
+                A collection of interfaces, living design systems, and thoughtful human-centered experiences.
+              </p>
+            </div>
+
+            {/* Filter Tabs */}
+            <div className="uiux-filter-tabs">
+              <button
+                type="button"
+                className={`uiux-filter-pill ${activeFilter === 'all' ? 'is-active' : ''}`}
+                onClick={() => setActiveFilter('all')}
+              >
+                All Works ({String(uiuxProjects.length).padStart(2, '0')})
+              </button>
+              <button
+                type="button"
+                className={`uiux-filter-pill ${activeFilter === 'web' ? 'is-active' : ''}`}
+                onClick={() => setActiveFilter('web')}
+              >
+                Web Platforms (04)
+              </button>
+              <button
+                type="button"
+                className={`uiux-filter-pill ${activeFilter === 'mobile' ? 'is-active' : ''}`}
+                onClick={() => setActiveFilter('mobile')}
+              >
+                Mobile Apps (04)
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── Gallery Grid ── */}
       <main className="uiux-gallery-section">
         <div className="uiux-gallery-grid">
-          {uiuxProjects.map((project, index) => {
-            const primaryImage = project.cover || project.images[0];
+          {filteredProjects.map((project, index) => {
+            const primaryImage = project.cover || project.images?.[0];
             const imgSrc = typeof primaryImage === 'string' ? primaryImage : primaryImage?.url;
             const imgAlt = (typeof primaryImage === 'object' && primaryImage?.alt) || project.title;
 
@@ -131,16 +183,26 @@ export default function UIUXPage({ onBackToPortfolio }) {
               >
                 {/* Artwork Container */}
                 <div className="uiux-card-media">
-                  <img
-                    src={imgSrc}
-                    alt={imgAlt}
-                    className="uiux-card-image"
-                    loading="lazy"
-                  />
+                  {imgSrc ? (
+                    <img
+                      src={imgSrc}
+                      alt={imgAlt}
+                      className="uiux-card-image"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="uiux-card-typographic-preview">
+                      <span className="uiux-type-badge">
+                        {project.projectType || project.category}
+                      </span>
+                      <span className="uiux-type-title">{project.title}</span>
+                      <span className="uiux-type-tools">{project.tools}</span>
+                    </div>
+                  )}
                   <div className="uiux-card-overlay">
                     <span className="uiux-view-pill">View Project</span>
                   </div>
-                  {project.images.length > 1 && (
+                  {project.images?.length > 1 && (
                     <div className="uiux-multi-indicator" title={`${project.images.length} screens`}>
                       <span>{project.images.length} SCREENS</span>
                     </div>
@@ -208,7 +270,7 @@ export default function UIUXPage({ onBackToPortfolio }) {
               <div className="uiux-viewer-index">
                 <span>{String(selectedIndex + 1).padStart(2, '0')}</span>
                 <span className="uiux-index-separator">/</span>
-                <span>{String(uiuxProjects.length).padStart(2, '0')}</span>
+                <span>{String(filteredProjects.length).padStart(2, '0')}</span>
               </div>
 
               <button
@@ -249,12 +311,14 @@ export default function UIUXPage({ onBackToPortfolio }) {
                       <span className="uiux-spec-value">{selectedProject.tools}</span>
                     </div>
                     <div className="uiux-spec-item">
-                      <span className="uiux-spec-label">Year</span>
-                      <span className="uiux-spec-value">{selectedProject.year}</span>
+                      <span className="uiux-spec-label">{selectedProject.duration ? 'Duration' : 'Year'}</span>
+                      <span className="uiux-spec-value">{selectedProject.duration || selectedProject.year}</span>
                     </div>
                     <div className="uiux-spec-item">
-                      <span className="uiux-spec-label">Platform</span>
-                      <span className="uiux-spec-value">{selectedProject.subCategory ? selectedProject.subCategory.split('•')[0] : 'Digital Product'}</span>
+                      <span className="uiux-spec-label">{selectedProject.projectType ? 'Project Type' : 'Platform'}</span>
+                      <span className="uiux-spec-value">
+                        {selectedProject.projectType || (selectedProject.subCategory ? selectedProject.subCategory.split('•')[0] : 'Digital Product')}
+                      </span>
                     </div>
                   </div>
 
@@ -276,7 +340,7 @@ export default function UIUXPage({ onBackToPortfolio }) {
                       <span>Previous</span>
                     </button>
                     <span className="uiux-nav-counter">
-                      {String(selectedIndex + 1).padStart(2, '0')} / {String(uiuxProjects.length).padStart(2, '0')}
+                      {String(selectedIndex + 1).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')}
                     </span>
                     <button
                       type="button"
@@ -291,10 +355,25 @@ export default function UIUXPage({ onBackToPortfolio }) {
                 </div>
               </aside>
 
-              {/* Right Column: Artwork Presentation (65%) */}
+              {/* Right Column: Artwork & Case Study Breakdown (65%) */}
               <div className="uiux-viewer-gallery">
                 <div className="uiux-gallery-stack">
-                  {selectedProject.images.map((img, idx) => (
+                  {selectedProject.highlights?.length > 0 && (
+                    <div className="uiux-detail-sheet">
+                      <div className="uiux-detail-section">
+                        <h3 className="uiux-detail-heading">
+                          {selectedProject.highlightsTitle || 'Contributions'}
+                        </h3>
+                        <ul className="uiux-detail-list">
+                          {selectedProject.highlights.map((item, idx) => (
+                            <li key={idx} className="uiux-detail-list-item">{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedProject.images?.map((img, idx) => (
                     <figure key={idx} className="uiux-artboard-frame">
                       <div className="uiux-artboard-canvas">
                         <img

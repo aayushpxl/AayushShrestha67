@@ -107,6 +107,47 @@
   margin: 0 auto;
 }
 
+.uiux-header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.uiux-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f4f5;
+  padding: 4px;
+  border-radius: 9999px;
+  border: 1px solid #e4e4e7;
+}
+
+.uiux-filter-pill {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #52525b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.uiux-filter-pill:hover {
+  color: #09090b;
+}
+
+.uiux-filter-pill.is-active {
+  background: #ffffff;
+  color: #09090b;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 .uiux-header-caption {
   margin-bottom: 12px;
 
@@ -899,4 +940,90 @@
   .uiux-viewer-close-btn {
     transition: none;
   }
+}
+
+/* =========================================================
+   TYPOGRAPHIC PREVIEW CARD & CASE-STUDY DETAIL SHEET
+   ========================================================= */
+
+.uiux-filter-tabs {
+  flex-wrap: wrap;
+}
+
+.uiux-card-typographic-preview {
+  width: 100%;
+  height: 100%;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  background: #fafafa;
+  border: 1px solid #ececef;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.uiux-project-card:hover .uiux-card-typographic-preview {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+}
+
+.uiux-type-badge {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.uiux-type-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #111111;
+}
+
+.uiux-type-tools {
+  font-size: 11px;
+  color: #71717a;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uiux-detail-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.uiux-detail-section {
+  padding: 26px 28px;
+  border: 1px solid #eaeaea;
+  background: #fafafa;
+}
+
+.uiux-detail-heading {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.uiux-detail-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uiux-detail-list-item {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #444444;
 }

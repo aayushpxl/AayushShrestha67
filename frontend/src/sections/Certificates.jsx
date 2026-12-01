@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './Certificates.css';
 
 const certificates = [
@@ -68,162 +68,193 @@ const stats = [
 ];
 
 export default function Certificates() {
+  const railRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const checkScrollState = () => {
+    if (!railRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = railRef.current;
+    setCanScrollLeft(scrollLeft > 10);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+
+    const cardStep = 280; // card width (260px) + gap (20px)
+    const index = Math.round(scrollLeft / cardStep);
+    setActiveIndex(Math.min(Math.max(0, index), certificates.length - 1));
+  };
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (rail) {
+      rail.addEventListener('scroll', checkScrollState, { passive: true });
+      checkScrollState();
+    }
+    return () => {
+      if (rail) {
+        rail.removeEventListener('scroll', checkScrollState);
+      }
+    };
+  }, []);
+
+  const handleScroll = (direction) => {
+    if (!railRef.current) return;
+    const scrollAmount = 280;
+    railRef.current.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollToIndex = (index) => {
+    if (!railRef.current) return;
+    const cardStep = 280;
+    railRef.current.scrollTo({
+      left: index * cardStep,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section className="cert-section" id="certificates" aria-labelledby="certificates-heading">
       <span id="credentials" className="cert-anchor-target" aria-hidden="true" />
       <div className="cert-container">
-        {/* Section Header */}
+        {/* Section Header with Carousel Navigation */}
         <div className="cert-header">
-          <span className="cert-tag">CREDENTIALS</span>
-          <h2 id="certificates-heading" className="cert-title">
-            Certificates &amp; achievements
-          </h2>
-          <p className="cert-subtitle">
-            Verified credentials from the world's leading platforms.
-          </p>
+          <div className="cert-header-left">
+            <span className="cert-tag">CREDENTIALS</span>
+            <h2 id="certificates-heading" className="cert-title">
+              Certificates &amp; achievements
+            </h2>
+            <p className="cert-subtitle">
+              Verified credentials from the world's leading platforms.
+            </p>
+          </div>
+
+          <div className="cert-carousel-nav" aria-label="Carousel controls">
+            <button
+              className={`cert-nav-btn ${!canScrollLeft ? 'is-disabled' : ''}`}
+              onClick={() => handleScroll('left')}
+              disabled={!canScrollLeft}
+              aria-label="Previous certificates"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <button
+              className={`cert-nav-btn ${!canScrollRight ? 'is-disabled' : ''}`}
+              onClick={() => handleScroll('right')}
+              disabled={!canScrollRight}
+              aria-label="Next certificates"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {/* Bento Grid */}
-        <div className="cert-bento-grid">
-          {certificates.map((cert) => (
-            <a
-              key={cert.id}
-              href={cert.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`cert-card cert-card--${cert.variant} cert-card--${cert.colSpan}`}
-              aria-label={`${cert.title} certificate issued by ${cert.issuer}`}
-            >
-              {/* Decorative translucent corner circles */}
-              <div className="cert-deco-circle cert-deco-circle--tl" aria-hidden="true" />
-              <div className="cert-deco-circle cert-deco-circle--br" aria-hidden="true" />
-
-              {/* Top-right subtle radial dot pattern */}
-              <svg
-                className="cert-dot-pattern"
-                width="120"
-                height="120"
-                viewBox="0 0 120 120"
-                fill="none"
-                aria-hidden="true"
+        {/* Compact Horizontal Credential Carousel / Rail */}
+        <div className="cert-rail-wrapper">
+          <div className="cert-rail" ref={railRef} tabIndex={0} role="region" aria-label="Certificates Carousel">
+            {certificates.map((cert) => (
+              <a
+                key={cert.id}
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`cert-card cert-card--${cert.variant}`}
+                aria-label={`${cert.title} certificate issued by ${cert.issuer}`}
               >
-                <defs>
-                  <pattern
-                    id={`dot-pattern-${cert.id}`}
-                    width="12"
-                    height="12"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <circle cx="2" cy="2" r="1.2" fill="currentColor" />
-                  </pattern>
-                  <radialGradient id={`dot-fade-${cert.id}`} cx="100%" cy="0%" r="90%">
-                    <stop offset="0%" stopColor="#fff" stopOpacity="0.8" />
-                    <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-                  </radialGradient>
-                  <mask id={`dot-mask-${cert.id}`}>
-                    <rect width="120" height="120" fill={`url(#dot-fade-${cert.id})`} />
-                  </mask>
-                </defs>
-                <rect
-                  width="120"
-                  height="120"
-                  fill={`url(#dot-pattern-${cert.id})`}
-                  mask={`url(#dot-mask-${cert.id})`}
-                />
-              </svg>
-
-              {/* Watermark SVG medal icon for dark card */}
-              {cert.hasMedalWatermark && (
-                <svg
-                  className="cert-medal-watermark"
-                  viewBox="0 0 160 160"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle cx="80" cy="62" r="44" stroke="currentColor" strokeWidth="3" />
-                  <circle
-                    cx="80"
-                    cy="62"
-                    r="36"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeDasharray="4 4"
-                  />
-                  <path
-                    d="M80 38L84.5 50.5H97.5L87 58.5L91 71L80 63L69 71L73 58.5L62.5 50.5H75.5L80 38Z"
-                    fill="currentColor"
-                  />
-                  <path
-                    d="M62 98L44 146L80 130L116 146L98 98"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              )}
-
-              {/* Card Interior - Top Row */}
-              <div className="cert-card-top">
-                <div className="cert-platform-info">
-                  <div className="cert-avatar-badge" aria-hidden="true">
-                    {cert.initial}
+                {/* Top Row: Platform & External Arrow Icon */}
+                <div className="cert-card-header">
+                  <div className="cert-platform-badge">
+                    <span className="cert-avatar-badge" aria-hidden="true">
+                      {cert.initial}
+                    </span>
+                    <span className="cert-platform-name">{cert.platform}</span>
                   </div>
-                  <span className="cert-platform-name">{cert.platform}</span>
+
+                  <span className="cert-external-icon" aria-hidden="true">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
                 </div>
 
-                <div className="cert-verify-pill">
-                  <span>Verify</span>
-                  <svg
-                    className="cert-arrow-icon"
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
-                  </svg>
-                </div>
-              </div>
-
-              {/* Card Interior - Middle Content */}
-              <div className="cert-card-middle">
-                <h3 className="cert-card-title">{cert.title}</h3>
-                <p className="cert-card-issuer">{cert.issuer}</p>
-
-                <div className="cert-skills-list" aria-label="Skills covered">
+                {/* Category / Skills Pills */}
+                <div className="cert-skills-row" aria-label="Skills">
                   {cert.skills.map((skill) => (
                     <span key={skill} className="cert-skill-pill">
                       {skill}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              {/* Card Interior - Bottom Row */}
-              <div className="cert-card-bottom">
-                <div className="cert-divider" />
-                <div className="cert-meta-row">
-                  <div className="cert-meta-item">
-                    <span className="cert-meta-label">Issued</span>
-                    <span className="cert-meta-value">{cert.date}</span>
+                {/* Certificate Title */}
+                <h3 className="cert-card-title">{cert.title}</h3>
+
+                {/* Issuing Organization */}
+                <p className="cert-card-issuer">{cert.issuer}</p>
+
+                {/* Date & Credential Metadata */}
+                <div className="cert-card-footer">
+                  <div className="cert-meta-info">
+                    <span className="cert-meta-date">{cert.date}</span>
+                    <span className="cert-meta-sep">•</span>
+                    <span className="cert-meta-id">{cert.credentialId}</span>
                   </div>
-                  <div className="cert-meta-item cert-meta-item--right">
-                    <span className="cert-meta-label">Credential</span>
-                    <span className="cert-meta-value cert-cred-id">{cert.credentialId}</span>
+
+                  <div className="cert-verify-action">
+                    <span>View credential</span>
+                    <svg
+                      className="cert-verify-arrow"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
                   </div>
                 </div>
-              </div>
-            </a>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Minimal Pagination Dots */}
+        <div className="cert-pagination" aria-label="Carousel pagination">
+          {certificates.map((cert, index) => (
+            <button
+              key={cert.id}
+              className={`cert-dot ${index === activeIndex ? 'is-active' : ''}`}
+              onClick={() => scrollToIndex(index)}
+              aria-label={`Go to slide ${index + 1}`}
+            />
           ))}
         </div>
 
-        {/* Bottom Stats Strip */}
+        {/* Compact Overview Stats Strip */}
         <div className="cert-stats-strip" aria-label="Credentials overview statistics">
           {stats.map((stat, idx) => (
             <div key={idx} className="cert-stat-card">

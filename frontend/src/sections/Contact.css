@@ -1,44 +1,102 @@
 @import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-/* ─── Contact Section Shell ────────────────────────────────────────── */
+/* ─── Contact Section Base ────────────────────────────────────────── */
 .contact-section {
   position: relative;
   width: 100%;
-  padding: 6.5rem 1.5rem 5rem;
-  background: #ffffff;
-  color: #0d0d0d;
-  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 6rem 1.5rem 5rem;
+  background: #fdfdfd;
+  color: #0f172a;
+  font-family: 'Switzer', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow: hidden;
 }
 
+/* Background Ambient Visual Glows */
+.contact-ambient-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+}
+
+.glow-1 {
+  top: -10%;
+  left: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(117, 196, 180, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.glow-2 {
+  bottom: -15%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.ambient-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.6;
+}
+
 .contact-container {
-  max-width: 1120px;
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 4.5rem;
 }
 
-/* ─── Section Header ─────────────────────────────────────────────── */
-.contact-header {
+/* ─── Two-Column Main Layout ─────────────────────────────────────── */
+.contact-main-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Left Column: Intro & Status */
+.contact-left-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 720px;
 }
 
-.contact-status-pill {
+/* Status & Location Bar */
+.contact-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.75rem;
+}
+
+.status-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
   border-radius: 9999px;
-  background: rgba(117, 196, 180, 0.1);
-  border: 1px solid rgba(117, 196, 180, 0.25);
+  background: rgba(117, 196, 180, 0.12);
+  border: 1px solid rgba(117, 196, 180, 0.3);
   font-size: 0.8125rem;
   font-weight: 600;
   color: #0f766e;
-  margin-bottom: 1.5rem;
   letter-spacing: -0.01em;
 }
 
@@ -63,93 +121,254 @@
   }
 }
 
-.contact-title {
-  font-size: clamp(2.75rem, 6.5vh, 4.5rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: #0d0d0d;
-  margin-bottom: 1.25rem;
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #64748b;
 }
 
-.contact-title-accent {
-  color: #75C4B4;
-  position: relative;
-  display: inline-block;
+.location-icon {
+  color: #64748b;
+}
+
+/* Editorial Title */
+.contact-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  margin: 0 0 1.25rem 0;
+}
+
+.contact-serif-accent {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #0f766e;
+  background: linear-gradient(135deg, #0f766e 0%, #75C4B4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .contact-subtitle {
-  font-size: clamp(1.05rem, 2vh, 1.2rem);
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
   font-weight: 400;
-  line-height: 1.6;
-  color: #555555;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 0 2rem 0;
+  max-width: 520px;
 }
 
-/* ─── Main CTA Card ──────────────────────────────────────────────── */
-.contact-cta-card {
+/* Interactive Project Tag Chips */
+.contact-inquiry-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.inquiry-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.775rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.sparkle-icon {
+  color: #75C4B4;
+}
+
+.inquiry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inquiry-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+}
+
+.inquiry-tag-chip:hover {
+  border-color: #75C4B4;
+  color: #0f766e;
+  transform: translateY(-1px);
+}
+
+.inquiry-tag-chip.is-selected {
+  background: rgba(117, 196, 180, 0.15);
+  border-color: #75C4B4;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.chip-check {
+  color: #0f766e;
+}
+
+/* Meta info row */
+.contact-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-dot {
+  color: #cbd5e1;
+}
+
+/* ─── Right Column: Canvas Hero Card ─────────────────────────────── */
+.contact-right-col {
+  width: 100%;
+}
+
+.contact-canvas-card {
   position: relative;
   width: 100%;
-  background: #0f172a;
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
   color: #ffffff;
-  border-radius: 24px;
-  padding: 3.5rem 3rem;
-  overflow: hidden;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.contact-cta-card:hover {
-  box-shadow: 0 28px 50px -12px rgba(15, 23, 42, 0.35);
-}
-
-.contact-card-bg-gradient {
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(117, 196, 180, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
-  pointer-events: none;
-}
-
-.contact-card-content {
-  position: relative;
-  z-index: 2;
+  border-radius: 28px;
+  padding: 3rem 2.5rem;
+  box-shadow: 
+    0 25px 50px -12px rgba(15, 23, 42, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+  overflow: hidden;
 }
 
-.contact-card-label {
-  font-size: 0.75rem;
+.contact-canvas-card::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -30%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(117, 196, 180, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.canvas-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.canvas-badge {
+  font-size: 0.725rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   color: #75C4B4;
   text-transform: uppercase;
 }
 
-.contact-email-link {
-  font-size: clamp(1.5rem, 4.5vw, 2.75rem);
+.canvas-availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+/* Email Display Block */
+.canvas-email-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.canvas-email-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.canvas-email-address {
+  font-size: clamp(1.25rem, 2.7vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
   text-decoration: none;
-  transition: color 0.25s ease, opacity 0.25s ease;
+  line-height: 1.25;
   word-break: break-word;
-  line-height: 1.15;
+  transition: color 0.25s ease;
 }
 
-.contact-email-link:hover {
+.canvas-email-address:hover {
   color: #75C4B4;
 }
 
-.contact-action-group {
+/* Copy Toast */
+.copy-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(117, 196, 180, 0.2);
+  border: 1px solid rgba(117, 196, 180, 0.4);
+  color: #75C4B4;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: -0.5rem;
+}
+
+.copy-toast.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Action Group Buttons */
+.canvas-action-group {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-top: 0.5rem;
 }
 
@@ -158,27 +377,39 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
-  border-radius: 12px;
-  font-size: 0.9rem;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   border: none;
   outline: none;
   font-family: inherit;
 }
 
+.contact-btn-primary {
+  background: linear-gradient(135deg, #75C4B4 0%, #5eb2a1 100%);
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(117, 196, 180, 0.3);
+}
+
+.contact-btn-primary:hover {
+  background: linear-gradient(135deg, #87d3c3 0%, #6ec2b1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(117, 196, 180, 0.45);
+}
+
 .contact-btn-copy {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(8px);
 }
 
 .contact-btn-copy:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
   border-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -188,16 +419,6 @@
   border-color: #75C4B4;
 }
 
-.contact-btn-primary {
-  background: #75C4B4;
-  color: #0f172a;
-}
-
-.contact-btn-primary:hover {
-  background: #5eb2a1;
-  transform: translateY(-2px);
-}
-
 .contact-btn-secondary {
   background: transparent;
   color: rgba(255, 255, 255, 0.85);
@@ -205,20 +426,48 @@
 }
 
 .contact-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.4);
 }
 
 .btn-arrow {
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease;
 }
 
 .contact-btn:hover .btn-arrow {
   transform: translate(2px, -2px);
 }
 
-/* ─── Social Cards Grid ──────────────────────────────────────────── */
+/* ─── Social Platforms Section ───────────────────────────────────── */
+.contact-social-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.social-section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.social-section-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.social-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
 .contact-social-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -227,80 +476,139 @@
 
 .contact-social-card {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  padding: 1.25rem 1.5rem;
-  background: #f8fafc;
+  min-height: 140px;
+  padding: 1.5rem;
+  background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  border-radius: 20px;
   text-decoration: none;
   color: #0f172a;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
 }
 
-.contact-social-card:hover {
-  background: #ffffff;
-  border-color: #75C4B4;
-  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.06);
-  transform: translateY(-3px);
-}
-
-.social-card-left {
+.social-card-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
 }
 
-.social-icon-box {
+.social-icon-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
-  transition: all 0.25s ease;
-}
-
-.contact-social-card:hover .social-icon-box {
-  background: rgba(117, 196, 180, 0.15);
-  color: #0f766e;
-  border-color: rgba(117, 196, 180, 0.3);
-}
-
-.social-meta {
-  display: flex;
-  flex-direction: column;
-}
-
-.social-name {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: #0f172a;
-  line-height: 1.2;
-}
-
-.social-handle {
-  font-size: 0.775rem;
-  font-weight: 500;
-  color: #64748b;
-  margin-top: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  color: #334155;
+  transition: all 0.3s ease;
 }
 
 .social-arrow {
   color: #94a3b8;
-  transition: all 0.25s ease;
+  transition: all 0.3s ease;
+}
+
+.social-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.social-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.social-category {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.social-handle {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #75C4B4;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+/* Customized Brand Hover Effects */
+.contact-social-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.08);
 }
 
 .contact-social-card:hover .social-arrow {
-  color: #0f766e;
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
 }
 
-/* ─── Responsive Media Queries ───────────────────────────────────── */
-@media (max-width: 960px) {
+/* Brand - LinkedIn */
+.contact-social-card.brand-linkedin:hover {
+  border-color: rgba(0, 119, 181, 0.4);
+}
+.contact-social-card.brand-linkedin:hover .social-icon-wrapper {
+  background: #0077b5;
+  color: #ffffff;
+  border-color: #0077b5;
+}
+.contact-social-card.brand-linkedin:hover .social-arrow {
+  color: #0077b5;
+}
+
+/* Brand - GitHub */
+.contact-social-card.brand-github:hover {
+  border-color: rgba(15, 23, 42, 0.4);
+}
+.contact-social-card.brand-github:hover .social-icon-wrapper {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+.contact-social-card.brand-github:hover .social-arrow {
+  color: #0f172a;
+}
+
+/* Brand - Dribbble */
+.contact-social-card.brand-dribbble:hover {
+  border-color: rgba(234, 76, 137, 0.4);
+}
+.contact-social-card.brand-dribbble:hover .social-icon-wrapper {
+  background: #ea4c89;
+  color: #ffffff;
+  border-color: #ea4c89;
+}
+.contact-social-card.brand-dribbble:hover .social-arrow {
+  color: #ea4c89;
+}
+
+/* Brand - Twitter */
+.contact-social-card.brand-twitter:hover {
+  border-color: rgba(14, 165, 233, 0.4);
+}
+.contact-social-card.brand-twitter:hover .social-icon-wrapper {
+  background: #0ea5e9;
+  color: #ffffff;
+  border-color: #0ea5e9;
+}
+.contact-social-card.brand-twitter:hover .social-arrow {
+  color: #0ea5e9;
+}
+
+/* ─── Responsive Queries ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
   .contact-social-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -311,21 +619,24 @@
     padding: 4.5rem 1.25rem 3.5rem;
   }
 
-  .contact-cta-card {
+  .contact-container {
+    gap: 3rem;
+  }
+
+  .contact-canvas-card {
     padding: 2.25rem 1.5rem;
-    border-radius: 20px;
+    border-radius: 22px;
   }
 
-  .contact-social-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-action-group {
+  .canvas-action-group {
     flex-direction: column;
-    align-items: stretch;
   }
 
   .contact-btn {
     width: 100%;
+  }
+
+  .contact-social-grid {
+    grid-template-columns: 1fr;
   }
 }

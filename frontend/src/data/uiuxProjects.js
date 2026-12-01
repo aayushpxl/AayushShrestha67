@@ -149,4 +149,28 @@ export const uiuxProjects = [
       },
     ],
   },
+  {
+    id: 'sajilo-gaadi',
+    title: 'Sajilo Gaadi',
+    category: 'UI/UX Design',
+    subCategory: 'Mobility & Transportation Platform',
+    projectType: 'Client Project',
+    role: 'UI/UX Designer',
+    tools: 'Figma, Auto Layout',
+    duration: 'July – September 2026',
+    year: '2026',
+    description:
+      'Sajilo Gaadi is a mobility and transportation platform built to bring multiple transportation services into a single application. I worked on redesigning the existing interface to strengthen visual hierarchy, colour consistency, button styling, alignment, and overall visual direction across iPhone and iPad layouts.',
+    highlightsTitle: 'Contributions',
+    highlights: [
+      'Redesigned core application interfaces for clearer user flows.',
+      'Improved visual hierarchy, typography, spacing, and alignment.',
+      'Refined colour consistency and reusable button components.',
+      'Built structured responsive components using Figma Auto Layout.',
+      'Designed dedicated layouts for both iPhone and iPad screens.',
+      'Iterated and refined screens directly based on client feedback.',
+    ],
+    cover: null,
+    images: [],
+  },
 ];
