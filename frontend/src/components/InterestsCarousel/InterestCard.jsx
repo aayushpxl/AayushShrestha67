@@ -1,20 +1,7 @@
 import React from 'react';
 
-export default function InterestCard({
-  item,
-  index,
-  total,
-  items,
-  activeIndex,
-  onSelectSlide,
-  onPrev,
-  onNext,
-  isClone = false,
-}) {
+export default function InterestCard({ item, index, isClone = false }) {
   const formattedNumber = String(index + 1).padStart(2, '0');
-  const stopDragPropagation = (e) => {
-    e.stopPropagation();
-  };
 
   return (
     <article
@@ -34,7 +21,7 @@ export default function InterestCard({
         </div>
       </div>
 
-      {/* Middle Main Content Area + Integrated Pagination Dots */}
+      {/* Middle Main Content Area */}
       <div className="reelup-interest-main">
         <div className="reelup-interest-header">
           <span className="reelup-interest-number">{formattedNumber} —</span>
@@ -42,56 +29,6 @@ export default function InterestCard({
         </div>
 
         <p className="reelup-interest-desc">{item.description}</p>
-
-        {/* Pagination Dots & Subtle Inline Arrows (Same position below main content) */}
-        {total > 1 && (
-          <div
-            className="reelup-interest-controls"
-            onPointerDown={stopDragPropagation}
-          >
-            <button
-              type="button"
-              className="reelup-interest-arrow"
-              onClick={onPrev}
-              aria-label="Previous interest"
-              tabIndex={isClone ? -1 : 0}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-
-            <div className="reelup-carousel-dots" role="tablist" aria-label="Choose an interest">
-              {items.map((dotItem, dotIdx) => {
-                const isActive = dotIdx === activeIndex;
-                return (
-                  <button
-                    key={dotItem.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Show ${dotItem.title} (${dotIdx + 1} of ${total})`}
-                    className={`reelup-dot${isActive ? ' active' : ''}`}
-                    onClick={() => onSelectSlide(dotIdx)}
-                    tabIndex={isClone ? -1 : 0}
-                  />
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              className="reelup-interest-arrow"
-              onClick={onNext}
-              aria-label="Next interest"
-              tabIndex={isClone ? -1 : 0}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Right Softly Coloured Information Panel (Exact #ede9fe panel + dividers) */}

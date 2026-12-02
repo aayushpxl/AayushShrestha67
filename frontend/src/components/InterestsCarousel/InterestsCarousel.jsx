@@ -258,18 +258,56 @@ export default function InterestsCarousel({ items }) {
               <InterestCard
                 item={slide.item}
                 index={slide.logicalIndex}
-                total={totalSlides}
-                items={items}
-                activeIndex={activeIndex}
-                onSelectSlide={goToSlide}
-                onPrev={goPrev}
-                onNext={goNext}
                 isClone={slide.isClone}
               />
             </div>
           ))}
         </div>
       </div>
+
+      {/* Pagination Dots & Subtle Arrows Placed Outside the Card Frame */}
+      {totalSlides > 1 && (
+        <div className="reelup-interest-controls">
+          <button
+            type="button"
+            className="reelup-interest-arrow"
+            onClick={goPrev}
+            aria-label="Previous interest"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div className="reelup-carousel-dots" role="tablist" aria-label="Choose an interest">
+            {items.map((dotItem, dotIdx) => {
+              const isActive = dotIdx === activeIndex;
+              return (
+                <button
+                  key={dotItem.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Show ${dotItem.title} (${dotIdx + 1} of ${totalSlides})`}
+                  className={`reelup-dot${isActive ? ' active' : ''}`}
+                  onClick={() => goToSlide(dotIdx)}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="reelup-interest-arrow"
+            onClick={goNext}
+            aria-label="Next interest"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
