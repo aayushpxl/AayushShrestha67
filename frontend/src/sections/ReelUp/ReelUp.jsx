@@ -903,7 +903,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       <div className="reelup-brands-note-outside">
         <div className="reelup-container">
           <div className="reelup-brands-note-wrap">
-            <span className="reelup-brands-note">Nothing but the brand I like.</span>
+            <span className="reelup-brands-note">Nothing but the brand I like. eheh</span>
             <svg
               className="reelup-brands-arrow"
               width="22"

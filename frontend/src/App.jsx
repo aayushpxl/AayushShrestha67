@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import ReelUp from './sections/ReelUp/ReelUp';
 import UIUXPage from './pages/UIUXPage';
 import CategoryProjectsPage from './pages/CategoryProjectsPage';
+import ContentCreationPage from './pages/ContentCreationPage';
 
 const CATEGORY_ROUTES = ['uiux', 'web', 'ai', 'visuals'];
 
@@ -63,6 +64,8 @@ export default function App() {
     <main className="app-container">
       {currentPage === 'uiux' ? (
         <UIUXPage onBackToPortfolio={() => navigateTo('portfolio')} />
+      ) : currentPage === 'visuals' ? (
+        <ContentCreationPage onBackToPortfolio={() => navigateTo('portfolio')} />
       ) : CATEGORY_ROUTES.includes(currentPage) ? (
         <CategoryProjectsPage
           key={currentPage}
