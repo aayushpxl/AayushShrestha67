@@ -1,6 +1,5 @@
 /* ==========================================================================
-   CONTENT CREATION — CLEAN & SIMPLE VIDEO SHOWCASE (/visuals)
-   Matches the monochrome minimal aesthetic of the portfolio.
+   CONTENT CREATION — 4x4 DESKTOP GRID & MOBILE TIKTOK FORMAT (/visuals)
    ========================================================================== */
 
 .cc-page {
@@ -12,6 +11,11 @@
 }
 
 .cc-container {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+}
+
+.cc-gallery-container {
   width: min(100% - 48px, 1280px);
   margin: 0 auto;
 }
@@ -31,7 +35,7 @@
 
 .cc-nav-inner {
   width: min(100% - 48px, 1280px);
-  height: 64px;
+  height: 60px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -96,20 +100,20 @@
    CLEAN HEADER
    ========================================================================== */
 .cc-header-section {
-  padding: 52px 0 36px;
+  padding: 44px 0 30px;
 }
 
 .cc-header-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
 .cc-header-caption {
   display: inline-block;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -118,7 +122,7 @@
 
 .cc-title {
   margin: 0;
-  font-size: clamp(38px, 4.6vw, 60px);
+  font-size: clamp(34px, 4.2vw, 54px);
   line-height: 0.98;
   font-weight: 550;
   letter-spacing: -0.04em;
@@ -126,18 +130,32 @@
 }
 
 .cc-description {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   max-width: 460px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: #71717a;
+}
+
+.cc-ig-cta-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.cc-ig-cta-note {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #71717a;
+  letter-spacing: -0.01em;
 }
 
 .cc-ig-link-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: 9999px;
   background: #09090b;
   color: #ffffff;
@@ -162,18 +180,18 @@
 }
 
 /* ==========================================================================
-   SIMPLE VIDEOS GRID
+   4x4 DESKTOP VIDEOS GRID (9:16 VERTICAL RATIO)
    ========================================================================== */
 .cc-gallery-section {
   flex: 1;
-  padding: 8px 0 92px;
+  padding: 6px 0 88px;
 }
 
 .cc-videos-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 20px;
-  row-gap: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 26px;
 }
 
 .cc-video-card {
@@ -189,7 +207,7 @@
 .cc-video-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 14;
+  aspect-ratio: 9 / 16;
   border-radius: 14px;
   overflow: hidden;
   background: #09090b;
@@ -211,15 +229,14 @@
 
 .cc-play-pill {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: rgba(9, 9, 11, 0.56);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -229,31 +246,39 @@
 }
 
 .cc-video-card:hover .cc-play-pill {
-  transform: translate(-50%, -50%) scale(1.08);
-  background: rgba(9, 9, 11, 0.78);
+  transform: scale(1.08);
+  background: rgba(9, 9, 11, 0.82);
+}
+
+.cc-mobile-overlay-meta {
+  display: none;
 }
 
 .cc-video-meta {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 10px;
+  gap: 10px;
+  padding-top: 9px;
 }
 
 .cc-video-title {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #09090b;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cc-video-index {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: #a1a1aa;
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 /* Empty State */
@@ -342,124 +367,226 @@
 }
 
 /* ==========================================================================
-   VIDEO LIGHTBOX MODAL
+   TIKTOK-STYLE VERTICAL SNAP-SCROLL FEED PLAYER
    ========================================================================== */
-.cc-modal-backdrop {
+.cc-feed-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  background: rgba(9, 9, 11, 0.88);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  z-index: 1100;
+  background: #000000;
+  color: #ffffff;
 }
 
-.cc-modal-shell {
-  width: min(100%, 720px);
-  max-height: calc(100vh - 40px);
-  background: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.cc-modal-topbar {
-  padding: 12px 16px;
+.cc-feed-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: max(14px, env(safe-area-inset-top)) 18px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, transparent 100%);
+  pointer-events: none;
 }
 
-.cc-modal-meta {
+.cc-feed-top-left,
+.cc-feed-top-right {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
+  pointer-events: auto;
 }
 
-.cc-modal-index {
-  font-size: 11px;
-  font-weight: 700;
-  color: #a1a1aa;
-  font-variant-numeric: tabular-nums;
-}
-
-.cc-modal-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 650;
-  color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cc-modal-close {
-  width: 32px;
-  height: 32px;
+.cc-feed-icon-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 9, 11, 0.56);
+  backdrop-filter: blur(10px);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.cc-modal-stage {
-  background: #000000;
+.cc-feed-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cc-feed-counter {
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(9, 9, 11, 0.56);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.cc-feed-ig-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 9999px;
+  background: rgba(9, 9, 11, 0.56);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cc-feed-ig-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cc-feed-scroller {
+  width: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.cc-feed-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.cc-feed-slide {
+  width: 100%;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 260px;
+  padding: 18px 0;
+  box-sizing: border-box;
 }
 
-.cc-modal-video {
-  width: 100%;
-  max-height: 70vh;
-  object-fit: contain;
-  display: block;
-}
-
-.cc-modal-nav {
-  padding: 10px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.cc-modal-nav-btn {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
+.cc-feed-stage {
+  position: relative;
+  height: min(calc(100dvh - 36px), 860px);
+  aspect-ratio: 9 / 16;
+  max-width: calc(100vw - 32px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #09090b;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   cursor: pointer;
 }
 
-.cc-modal-counter {
-  font-size: 12px;
-  color: #a1a1aa;
+.cc-feed-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cc-feed-paused-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(9, 9, 11, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  pointer-events: none;
+}
+
+.cc-feed-caption-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 18px max(18px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.82) 100%);
+  pointer-events: none;
+}
+
+.cc-feed-slide-num {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
   font-variant-numeric: tabular-nums;
 }
 
+.cc-feed-slide-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.cc-feed-slide-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.cc-feed-side-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-feed-step-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(9, 9, 11, 0.6);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.cc-feed-step-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cc-feed-step-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (3-COLUMN MOBILE TIKTOK GRID + FULL-SCREEN FEED)
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .cc-videos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
 }
 
@@ -469,16 +596,93 @@
     width: calc(100% - 32px);
   }
 
+  .cc-gallery-container {
+    width: 100%;
+  }
+
+  .cc-nav-inner {
+    height: 52px;
+  }
+
   .cc-header-section {
-    padding: 36px 0 28px;
+    padding: 24px 0 18px;
+  }
+
+  .cc-ig-cta-group {
+    align-items: flex-start;
+  }
+
+  .cc-description {
+    display: none;
+  }
+
+  .cc-gallery-section {
+    padding: 0 0 48px;
   }
 
   .cc-videos-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
   }
 
-  .cc-modal-backdrop {
-    padding: 12px;
+  .cc-video-frame {
+    aspect-ratio: 9 / 16;
+    border-radius: 0;
+    border: none;
+  }
+
+  .cc-play-pill {
+    top: 6px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .cc-play-pill svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .cc-video-meta {
+    display: none;
+  }
+
+  .cc-mobile-overlay-meta {
+    display: flex;
+    align-items: flex-end;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px 7px 7px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 100%);
+    pointer-events: none;
+  }
+
+  .cc-mobile-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Edge-to-edge full-screen TikTok player on mobile */
+  .cc-feed-slide {
+    padding: 0;
+  }
+
+  .cc-feed-stage {
+    width: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .cc-feed-side-nav {
+    display: none;
   }
 }

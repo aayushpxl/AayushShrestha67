@@ -784,6 +784,54 @@
   }
 }
 
+.oguz-my-own-block {
+  margin-top: clamp(28px, 3.8vh, 42px);
+  padding-top: clamp(22px, 3vh, 30px);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.oguz-my-own-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.oguz-my-own-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #09090b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -8px rgba(9, 9, 11, 0.32);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.oguz-my-own-link:hover {
+  transform: translateY(-2px);
+  background: #27272a;
+}
+
+.oguz-my-own-arrow {
+  font-size: 13px;
+  transition: transform 180ms ease;
+}
+
+.oguz-my-own-link:hover .oguz-my-own-arrow {
+  transform: translate(2px, -2px);
+}
+
 /* ==========================================================================
    4. SECTION: "Access to high- Quality, Eco-Friendly products and services"
    ========================================================================== */

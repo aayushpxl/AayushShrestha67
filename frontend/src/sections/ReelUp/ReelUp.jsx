@@ -5,6 +5,13 @@ import InterestsCarousel from '../../components/InterestsCarousel/InterestsCarou
 import CreativeContactButton from '../../components/CreativeContact/CreativeContactButton';
 import StayInTouchForm from '../../components/CreativeContact/StayInTouchForm';
 import { CONTACT_EMAIL } from '../../config/contact';
+import { INSTAGRAM_PROFILE } from '../../data/contentCreation';
+import campingImg from '../../assets/interest/camping.jpg';
+import trekkingImg from '../../assets/interest/trekking.jpg';
+import fishingImg from '../../assets/interest/fishing.jpg';
+import photographyImg from '../../assets/interest/photography.jpg';
+import chessImg from '../../assets/interest/chess.jpg';
+import collectingImg from '../../assets/interest/collectiongandexploring.jpg';
 // import { MusicPlayer } from '../../components/ui/music-player';
 
 // 4 Minimal Editorial Portfolio Categories
@@ -291,36 +298,42 @@ const PERSONAL_INTERESTS = [
     title: 'Camping',
     description: 'Somehow, sleeping outside and calling it a holiday makes perfect sense to me.',
     highlights: ['Tents & campfires', 'Outdoor stays', 'Getting away'],
+    image: campingImg,
   },
   {
     id: 'trekking',
     title: 'Trekking',
     description: 'I enjoy exploring new trails, finding new places, and occasionally questioning why I decided to walk that far.',
     highlights: ['Mountain trails', 'New places', 'Long walks'],
+    image: trekkingImg,
   },
   {
     id: 'fishing',
     title: 'Fishing',
     description: 'Mostly waiting, occasionally catching something. Still a pretty good way to spend the day.',
     highlights: ['Fishing trips', 'Quiet moments', 'Patience required'],
+    image: fishingImg,
   },
   {
     id: 'photography',
     title: 'Photography',
     description: "I'll stop for a good view, take way too many photos, and tell myself I'll organise them later.",
     highlights: ['Travel photography', 'Landscapes', 'Visual stories'],
+    image: photographyImg,
   },
   {
     id: 'chess',
     title: 'Chess',
     description: "I like thinking a few moves ahead. Doesn't mean those moves are always good.",
     highlights: ['Strategy', 'Problem solving', 'Checkmate (sometimes)'],
+    image: chessImg,
   },
   {
     id: 'collecting-exploring',
     title: 'Collecting & Exploring',
     description: 'I find interesting things, get curious about random stuff, and somehow end up with another collection.',
     highlights: ['Collecting things', 'Random discoveries', 'Exploring interests'],
+    image: collectingImg,
   },
 ];
 
@@ -1013,6 +1026,36 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               &ldquo;{HERO_QUOTES[quoteIndex]}&rdquo;
             </span>
           </p>
+
+          {/* Standalone "My Very Own" Social Highlight */}
+          <div className="oguz-my-own-block" aria-label="My Very Own">
+            <span className="oguz-my-own-title">My Very Own</span>
+            <a
+              href={INSTAGRAM_PROFILE.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="oguz-my-own-link"
+              aria-label={`Visit ${INSTAGRAM_PROFILE.handle} on Instagram`}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5.5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span className="oguz-my-own-handle">{INSTAGRAM_PROFILE.handle}</span>
+              <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1172,7 +1215,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       ───────────────────────────────────────────────────────────── */}
       <section className="reelup-testimonial-section">
         <div className="reelup-container">
-          <span className="reelup-section-badge">OUR CASE STUDIES</span>
+          <span className="reelup-section-badge">INTERESTS</span>
           <h2 className="reelup-section-title">
             I've Always Had a Lot<br />
             of Interests

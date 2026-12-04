@@ -20,6 +20,13 @@ import socialTile2 from '../assets/socials/tile2.jpg';
 import socialTile3 from '../assets/socials/tile3.jpg';
 import socialTile4 from '../assets/socials/tile4.jpg';
 
+import signLiveLandmarksImg from '../assets/sign-language/01-live-landmarks.jpg';
+import signLiveRecognitionImg from '../assets/sign-language/02-live-recognition.jpg';
+import signStudioDbImg from '../assets/sign-language/03-sign-studio-database.png';
+import signDetectionSettingsImg from '../assets/sign-language/04-detection-settings.png';
+import signRecordStudioImg from '../assets/sign-language/05-record-data-studio.png';
+import signDataExplorerImg from '../assets/sign-language/06-data-explorer.png';
+
 export const CATEGORY_PAGE_DATA = {
   web: {
     id: 'web',
@@ -146,36 +153,68 @@ export const CATEGORY_PAGE_DATA = {
         id: 'sign-language-detection',
         title: 'Sign Language Detection System',
         category: 'AI & Machine Learning',
-        subCategory: 'Computer Vision & Sequential Gesture Recognition',
-        projectType: 'Academic Project',
+        subCategory: 'Real-Time Sign-to-Text & Voice Translation',
+        projectType: 'Academic Research Project',
         role: 'AI/ML Developer',
-        tools: 'Python, OpenCV, MediaPipe, TensorFlow, LSTM',
-        duration: 'November 2025 – February 2026',
+        tools: 'Python, OpenCV, MediaPipe, TensorFlow / TFLite, LSTM, gTTS',
+        duration: '2025 – 2026',
         year: '2025–2026',
         tags: ['Machine Learning', 'Computer Vision', 'AI Applications'],
+        documentUrl: '/docs/sign-language-translation-report.pdf',
+        documentFileName: 'Sign-Language-Translation-System-Report.pdf',
         description:
-          'An AI-powered sign language recognition system designed to interpret hand gestures through visual input. Using computer vision and deep learning, it extracts hand and body landmarks and evaluates sequential motion to explore more accessible communication.',
+          'A real-time assistive AI system that uses computer vision and deep learning to translate sign language gestures from a standard webcam into readable text and audible speech—designed specifically for accessible, privacy-first, low-resource use in Nepal.',
         sections: [
           {
-            heading: 'Technical Implementation',
+            heading: 'What Was Used',
             items: [
-              'Python for core application development and pipeline orchestration.',
-              'OpenCV for real-time image and video stream processing.',
-              'MediaPipe for detecting and tracking hand and body landmarks.',
-              'TensorFlow and LSTM models for sequential gesture recognition.',
+              'OpenCV & MediaPipe Hands: Real-time hand, face, and pose landmark tracking via standard webcams without specialized hardware.',
+              'TensorFlow / TFLite (CNN & LSTM): Sequential gesture classification trained with custom local datasets and data augmentation (brightness shifts, rotation, normalization).',
+              'gTTS / pyttsx3 Voice Engine: Real-time text-to-speech synthesis supporting both English and Nepali communication output.',
+              'Sign Studio Workspace: Custom interface for managing gesture classes (HELLO, HOW ARE YOU, I\'M FINE, ILOVEYOU, THANKS, YES), recording 30-frame sequences, and tuning live prediction sensitivity.',
             ],
           },
           {
-            heading: 'My Contributions',
+            heading: 'Impact & Outcomes',
             items: [
-              'Implemented the computer vision video processing pipeline.',
-              'Extracted and structured sequential hand and body landmark data.',
-              'Built and trained LSTM-based gesture classification workflows.',
-              'Integrated tracking, preprocessing, and inference into a single recognition flow.',
+              'Bridges daily communication barriers for deaf and hard-of-hearing individuals where human interpreters are unavailable.',
+              'Runs smoothly on entry-level laptops and Android devices using privacy-preserving on-device processing (no cloud upload required).',
+              'Shaped by usability testing at a Bhaktapur community school for hearing-impaired students—prioritizing a clean interface, bilingual support, and scalable deployment in schools, clinics, and public offices.',
             ],
           },
         ],
-        images: [],
+        images: [
+          {
+            url: signLiveLandmarksImg,
+            alt: 'Real-time hand and face landmark tracking during sign language detection',
+            caption: 'Live Webcam Landmark Tracking & Confidence Probabilities',
+          },
+          {
+            url: signLiveRecognitionImg,
+            alt: 'Sign Language Detection live recognition showing HELLO output',
+            caption: 'Real-Time Sign Recognition Output & Supported Signs',
+          },
+          {
+            url: signStudioDbImg,
+            alt: 'Sign Studio gesture database management interface',
+            caption: 'Sign Studio — Gesture Database & Class Management',
+          },
+          {
+            url: signDetectionSettingsImg,
+            alt: 'Detection settings panel showing motion sensitivity, audio feedback, and FPS',
+            caption: 'Detection Settings, Audio Feedback & Live FPS Controls',
+          },
+          {
+            url: signRecordStudioImg,
+            alt: 'Data Studio recording interface for custom gesture collection',
+            caption: 'Data Studio — Custom Gesture Sequence Recording',
+          },
+          {
+            url: signDataExplorerImg,
+            alt: 'Data Explorer sequence and frame visualization panel',
+            caption: 'Data Explorer — Sequence & Frame Inspection',
+          },
+        ],
       },
       {
         id: 'ai-video-clipping-app',

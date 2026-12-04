@@ -292,6 +292,28 @@ export default function CategoryProjectsPage({ categoryId, onBackToPortfolio }) 
                     <p className="uiux-overview-text">{selectedProject.description}</p>
                   </div>
 
+                  {selectedProject.documentUrl && (
+                    <div className="uiux-doc-actions">
+                      <a
+                        href={selectedProject.documentUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="uiux-doc-btn uiux-doc-btn--primary"
+                      >
+                        <span>Read Full Document</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        href={selectedProject.documentUrl}
+                        download={selectedProject.documentFileName || 'project-report.pdf'}
+                        className="uiux-doc-btn uiux-doc-btn--secondary"
+                      >
+                        <span>Download PDF</span>
+                        <span aria-hidden="true">↓</span>
+                      </a>
+                    </div>
+                  )}
+
                   <div className="uiux-sidebar-nav">
                     <button
                       type="button"

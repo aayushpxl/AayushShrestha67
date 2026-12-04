@@ -4,29 +4,24 @@ import './UIUXPage.css';
 
 export default function UIUXPage({ onBackToPortfolio }) {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
-  const [activeFilter, setActiveFilter] = useState('all');
+  const [activeFilter, setActiveFilter] = useState('uiux');
   const viewerRef = useRef(null);
+  const touchStartRef = useRef(null);
+
+  const uiuxCount = useMemo(
+    () => uiuxProjects.filter((p) => p.category !== 'Graphics Designing').length,
+    []
+  );
+  const graphicsCount = useMemo(
+    () => uiuxProjects.filter((p) => p.category === 'Graphics Designing').length,
+    []
+  );
 
   const filteredProjects = useMemo(() => {
-    return uiuxProjects.filter((project) => {
-      if (activeFilter === 'web') {
-        return (
-          project.id === 'my-kitchen' ||
-          project.id === 'consultancy' ||
-          project.id === 'khana-banam-web' ||
-          project.id === 'everest-travel'
-        );
-      }
-      if (activeFilter === 'mobile') {
-        return (
-          project.id === 'wheeler' ||
-          project.id === 'fitness-app' ||
-          project.id === 'khana-banam-app' ||
-          project.id === 'sajilo-gaadi'
-        );
-      }
-      return true;
-    });
+    if (activeFilter === 'graphics') {
+      return uiuxProjects.filter((p) => p.category === 'Graphics Designing');
+    }
+    return uiuxProjects.filter((p) => p.category !== 'Graphics Designing');
   }, [activeFilter]);
 
   const selectedIndex = filteredProjects.findIndex((p) => p.id === selectedProjectId);
@@ -131,27 +126,30 @@ export default function UIUXPage({ onBackToPortfolio }) {
             </div>
 
             {/* Filter Tabs */}
-            <div className="uiux-filter-tabs">
+            <div className="uiux-filter-tabs" role="tablist" aria-label="Design categories">
               <button
                 type="button"
-                className={`uiux-filter-pill ${activeFilter === 'all' ? 'is-active' : ''}`}
-                onClick={() => setActiveFilter('all')}
+                role="tab"
+                aria-selected={activeFilter === 'uiux'}
+                className={`uiux-filter-pill ${activeFilter === 'uiux' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setActiveFilter('uiux');
+                  setSelectedProjectId(null);
+                }}
               >
-                All Works ({String(uiuxProjects.length).padStart(2, '0')})
+                UI/UX Product Designing ({String(uiuxCount).padStart(2, '0')})
               </button>
               <button
                 type="button"
-                className={`uiux-filter-pill ${activeFilter === 'web' ? 'is-active' : ''}`}
-                onClick={() => setActiveFilter('web')}
+                role="tab"
+                aria-selected={activeFilter === 'graphics'}
+                className={`uiux-filter-pill ${activeFilter === 'graphics' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setActiveFilter('graphics');
+                  setSelectedProjectId(null);
+                }}
               >
-                Web Platforms (04)
-              </button>
-              <button
-                type="button"
-                className={`uiux-filter-pill ${activeFilter === 'mobile' ? 'is-active' : ''}`}
-                onClick={() => setActiveFilter('mobile')}
-              >
-                Mobile Apps (04)
+                Graphics Designing ({String(graphicsCount).padStart(2, '0')})
               </button>
             </div>
           </div>
@@ -159,70 +157,79 @@ export default function UIUXPage({ onBackToPortfolio }) {
       </section>
 
       {/* ── Gallery Grid ── */}
-      <main className="uiux-gallery-section">
-        <div className="uiux-gallery-grid">
-          {filteredProjects.map((project, index) => {
-            const primaryImage = project.cover || project.images?.[0];
-            const imgSrc = typeof primaryImage === 'string' ? primaryImage : primaryImage?.url;
-            const imgAlt = (typeof primaryImage === 'object' && primaryImage?.alt) || project.title;
+      <main className="uiux-gallery-section uiux-gallery-section--instagram">
+        {filteredProjects.length > 0 ? (
+          <div className="uiux-gallery-grid uiux-gallery-grid--instagram">
+            {filteredProjects.map((project, index) => {
+              const primaryImage = project.cover || project.images?.[0];
+              const imgSrc = typeof primaryImage === 'string' ? primaryImage : primaryImage?.url;
+              const imgAlt = (typeof primaryImage === 'object' && primaryImage?.alt) || project.title;
 
-            return (
-              <article
-                key={project.id}
-                className="uiux-project-card"
-                onClick={() => setSelectedProjectId(project.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedProjectId(project.id);
-                  }
-                }}
-                aria-label={`View ${project.title} project showcase`}
-              >
-                {/* Artwork Container */}
-                <div className="uiux-card-media">
-                  {imgSrc ? (
-                    <img
-                      src={imgSrc}
-                      alt={imgAlt}
-                      className="uiux-card-image"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="uiux-card-typographic-preview">
-                      <span className="uiux-type-badge">
-                        {project.projectType || project.category}
-                      </span>
-                      <span className="uiux-type-title">{project.title}</span>
-                      <span className="uiux-type-tools">{project.tools}</span>
+              return (
+                <article
+                  key={project.id}
+                  className="uiux-project-card"
+                  onClick={() => setSelectedProjectId(project.id)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedProjectId(project.id);
+                    }
+                  }}
+                  aria-label={`View ${project.title} project showcase`}
+                >
+                  {/* Artwork Container */}
+                  <div className="uiux-card-media">
+                    {imgSrc ? (
+                      <img
+                        src={imgSrc}
+                        alt={imgAlt}
+                        className="uiux-card-image"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="uiux-card-typographic-preview">
+                        <span className="uiux-type-badge">
+                          {project.projectType || project.category}
+                        </span>
+                        <span className="uiux-type-title">{project.title}</span>
+                        <span className="uiux-type-tools">{project.tools}</span>
+                      </div>
+                    )}
+                    <div className="uiux-card-overlay">
+                      <span className="uiux-view-pill">View Project</span>
                     </div>
-                  )}
-                  <div className="uiux-card-overlay">
-                    <span className="uiux-view-pill">View Project</span>
+                    {project.images?.length > 1 && (
+                      <div className="uiux-multi-indicator" title={`${project.images.length} screens`}>
+                        <span>{project.images.length} SCREENS</span>
+                      </div>
+                    )}
                   </div>
-                  {project.images?.length > 1 && (
-                    <div className="uiux-multi-indicator" title={`${project.images.length} screens`}>
-                      <span>{project.images.length} SCREENS</span>
-                    </div>
-                  )}
-                </div>
 
-                {/* Metadata block beneath artwork */}
-                <div className="uiux-card-meta">
-                  <div className="uiux-card-meta-left">
-                    <h2 className="uiux-card-title">{project.title}</h2>
-                    <span className="uiux-card-category">{project.category}</span>
+                  {/* Metadata block beneath artwork */}
+                  <div className="uiux-card-meta">
+                    <div className="uiux-card-meta-left">
+                      <h2 className="uiux-card-title">{project.title}</h2>
+                      <span className="uiux-card-category">{project.category}</span>
+                    </div>
+                    <div className="uiux-card-meta-right">
+                      <span className="uiux-card-index">{String(index + 1).padStart(2, '0')}</span>
+                    </div>
                   </div>
-                  <div className="uiux-card-meta-right">
-                    <span className="uiux-card-index">{String(index + 1).padStart(2, '0')}</span>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="uiux-empty-category">
+            <p className="uiux-empty-category-title">Graphics Designing</p>
+            <p className="uiux-empty-category-sub">
+              No graphics projects have been added here yet.
+            </p>
+          </div>
+        )}
       </main>
 
       {/* ── Footer note ── */}
@@ -253,6 +260,27 @@ export default function UIUXPage({ onBackToPortfolio }) {
           <div
             className="uiux-viewer-shell"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => {
+              const touch = e.touches[0];
+              if (touch) {
+                touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+              }
+            }}
+            onTouchEnd={(e) => {
+              const start = touchStartRef.current;
+              touchStartRef.current = null;
+              const touch = e.changedTouches[0];
+              if (!start || !touch) return;
+              const dx = touch.clientX - start.x;
+              const dy = touch.clientY - start.y;
+              if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                if (dx > 0) {
+                  handleNextProject();
+                } else {
+                  handlePrevProject();
+                }
+              }
+            }}
             ref={viewerRef}
           >
             {/* Viewer Top Bar */}

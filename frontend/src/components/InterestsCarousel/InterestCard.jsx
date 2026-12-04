@@ -9,16 +9,25 @@ export default function InterestCard({ item, index, isClone = false }) {
       aria-hidden={isClone || undefined}
       onDragStart={(e) => e.preventDefault()}
     >
-      {/* Left Image / Illustration Placeholder Container (Matches original 240x280 slot) */}
+      {/* Left Image / Illustration Container (Matches original 240x280 slot) */}
       <div
-        className="reelup-interest-media"
+        className={`reelup-interest-media${item.image ? ' has-image' : ''}`}
         data-illustration-slot={item.id}
-        aria-label={`${item.title} illustration placeholder`}
+        aria-label={`${item.title} illustration`}
       >
-        <div className="reelup-interest-media-inner">
-          <span className="reelup-interest-media-num">{formattedNumber}</span>
-          <span className="reelup-interest-media-label">Illustration</span>
-        </div>
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.title}
+            className="reelup-interest-media-img"
+            loading="lazy"
+          />
+        ) : (
+          <div className="reelup-interest-media-inner">
+            <span className="reelup-interest-media-num">{formattedNumber}</span>
+            <span className="reelup-interest-media-label">Illustration</span>
+          </div>
+        )}
       </div>
 
       {/* Middle Main Content Area */}
