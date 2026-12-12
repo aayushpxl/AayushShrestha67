@@ -2,12 +2,19 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { CATEGORY_PAGE_DATA } from '../data/categoryProjects';
 import './UIUXPage.css';
 
-export default function CategoryProjectsPage({ categoryId, onBackToPortfolio }) {
+export default function CategoryProjectsPage({
+  categoryId,
+  selectedItemId = null,
+  onSelectItem,
+  onReplaceItem,
+  onCloseItem,
+  onBackToPortfolio,
+}) {
   const categoryData = CATEGORY_PAGE_DATA[categoryId] || CATEGORY_PAGE_DATA.web;
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [activeFilter, setActiveFilter] = useState('All');
   const viewerRef = useRef(null);
 
+  const selectedProjectId = selectedItemId;
   const projects = categoryData.projects;
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'All') return projects;
@@ -21,27 +28,34 @@ export default function CategoryProjectsPage({ categoryId, onBackToPortfolio }) 
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [categoryId]);
 
+  const handleOpenProject = useCallback(
+    (projectId) => {
+      onSelectItem?.(projectId);
+    },
+    [onSelectItem]
+  );
+
   const handleCloseViewer = useCallback(() => {
-    setSelectedProjectId(null);
-  }, []);
+    onCloseItem?.();
+  }, [onCloseItem]);
 
   const handlePrevProject = useCallback(() => {
     if (selectedIndex === -1) return;
     const prevIndex = (selectedIndex - 1 + filteredProjects.length) % filteredProjects.length;
-    setSelectedProjectId(filteredProjects[prevIndex].id);
+    onReplaceItem?.(filteredProjects[prevIndex].id);
     if (viewerRef.current) {
       viewerRef.current.scrollTop = 0;
     }
-  }, [selectedIndex, filteredProjects]);
+  }, [selectedIndex, filteredProjects, onReplaceItem]);
 
   const handleNextProject = useCallback(() => {
     if (selectedIndex === -1) return;
     const nextIndex = (selectedIndex + 1) % filteredProjects.length;
-    setSelectedProjectId(filteredProjects[nextIndex].id);
+    onReplaceItem?.(filteredProjects[nextIndex].id);
     if (viewerRef.current) {
       viewerRef.current.scrollTop = 0;
     }
-  }, [selectedIndex, filteredProjects]);
+  }, [selectedIndex, filteredProjects, onReplaceItem]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -141,13 +155,13 @@ export default function CategoryProjectsPage({ categoryId, onBackToPortfolio }) 
               <article
                 key={project.id}
                 className="uiux-project-card"
-                onClick={() => setSelectedProjectId(project.id)}
+                onClick={() => handleOpenProject(project.id)}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setSelectedProjectId(project.id);
+                    handleOpenProject(project.id);
                   }
                 }}
                 aria-label={`View ${project.title} project showcase`}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import ReelUp from './sections/ReelUp/ReelUp';
 import UIUXPage from './pages/UIUXPage';
 import CategoryProjectsPage from './pages/CategoryProjectsPage';
@@ -6,39 +6,75 @@ import ContentCreationPage from './pages/ContentCreationPage';
 
 const CATEGORY_ROUTES = ['uiux', 'web', 'ai', 'visuals'];
 
-function getPageFromLocation() {
-  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-  if (CATEGORY_ROUTES.includes(path)) {
-    return path;
+function parseLocation() {
+  const rawPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  const rawHash = window.location.hash.replace(/^#\/?/, '');
+  const source = rawPath || rawHash;
+
+  if (!source) {
+    return { page: 'portfolio', itemId: null };
   }
 
-  const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (CATEGORY_ROUTES.includes(hash)) {
-    return hash;
+  const [firstSegment, ...rest] = source.split('/');
+  const page = firstSegment.toLowerCase();
+
+  if (CATEGORY_ROUTES.includes(page)) {
+    const itemSlug = rest.join('/');
+    return {
+      page,
+      itemId: itemSlug ? decodeURIComponent(itemSlug) : null,
+    };
   }
 
-  return 'portfolio';
+  return { page: 'portfolio', itemId: null };
+}
+
+function buildPath(page, itemId = null) {
+  if (!CATEGORY_ROUTES.includes(page)) {
+    return '/';
+  }
+  return itemId ? `/${page}/${encodeURIComponent(itemId)}` : `/${page}`;
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromLocation);
+  const [route, setRoute] = useState(parseLocation);
 
   useEffect(() => {
-    // Normalize legacy hash routes (e.g. /#uiux -> /uiux) and handle browser Back/Forward
-    const initialPage = getPageFromLocation();
-    const expectedPath = initialPage === 'portfolio' ? '/' : `/${initialPage}`;
+    const initial = parseLocation();
+    const expectedPath = buildPath(initial.page, initial.itemId);
+    const currentState = window.history.state || {};
+
     if (window.location.pathname !== expectedPath || window.location.hash) {
-      window.history.replaceState({ page: initialPage }, '', expectedPath);
+      window.history.replaceState(
+        { ...currentState, page: initial.page, itemId: initial.itemId },
+        '',
+        expectedPath
+      );
+    } else if (!currentState.page) {
+      window.history.replaceState(
+        { ...currentState, page: initial.page, itemId: initial.itemId },
+        '',
+        expectedPath
+      );
     }
 
-    const handlePopState = () => {
-      setCurrentPage(getPageFromLocation());
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    const handlePopState = (event) => {
+      const nextRoute = parseLocation();
+      setRoute(nextRoute);
+      const savedScrollY =
+        typeof event.state?.scrollY === 'number' ? event.state.scrollY : null;
+
+      window.requestAnimationFrame(() => {
+        window.scrollTo({
+          top: savedScrollY !== null ? savedScrollY : 0,
+          behavior: 'instant',
+        });
+      });
     };
 
     const handleHashChange = () => {
-      const next = getPageFromLocation();
-      setCurrentPage(next);
+      const nextRoute = parseLocation();
+      setRoute(nextRoute);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -49,28 +85,108 @@ export default function App() {
     };
   }, []);
 
-  const navigateTo = (page) => {
+  const navigateTo = useCallback((page, itemId = null) => {
     const nextPage = CATEGORY_ROUTES.includes(page) ? page : 'portfolio';
-    const nextPath = nextPage === 'portfolio' ? '/' : `/${nextPage}`;
+    const nextItemId = nextPage === 'portfolio' ? null : itemId;
+    const nextPath = buildPath(nextPage, nextItemId);
 
-    setCurrentPage(nextPage);
+    // Preserve current scroll position on the active history entry before leaving
+    const prevState = window.history.state || {};
+    window.history.replaceState(
+      { ...prevState, scrollY: window.scrollY },
+      '',
+      window.location.pathname
+    );
+
+    setRoute({ page: nextPage, itemId: nextItemId });
+
     if (window.location.pathname !== nextPath || window.location.hash) {
-      window.history.pushState({ page: nextPage }, '', nextPath);
+      window.history.pushState(
+        { page: nextPage, itemId: nextItemId, canGoBack: true, scrollY: 0 },
+        '',
+        nextPath
+      );
     }
+
     window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  }, []);
+
+  const replaceItemRoute = useCallback((page, itemId = null) => {
+    if (!CATEGORY_ROUTES.includes(page)) return;
+    const nextPath = buildPath(page, itemId);
+    const currentState = window.history.state || {};
+    setRoute({ page, itemId });
+    window.history.replaceState(
+      { ...currentState, page, itemId },
+      '',
+      nextPath
+    );
+  }, []);
+
+  const goBackFromCategory = useCallback(() => {
+    if (window.history.state?.canGoBack) {
+      window.history.back();
+      return;
+    }
+    navigateTo('portfolio');
+  }, [navigateTo]);
+
+  const goBackFromItem = useCallback(
+    (categoryPage) => {
+      if (window.history.state?.itemOpenedInApp) {
+        window.history.back();
+        return;
+      }
+      replaceItemRoute(categoryPage, null);
+    },
+    [replaceItemRoute]
+  );
+
+  const openItemRoute = useCallback((categoryPage, itemId) => {
+    if (!CATEGORY_ROUTES.includes(categoryPage) || !itemId) return;
+    const nextPath = buildPath(categoryPage, itemId);
+
+    const prevState = window.history.state || {};
+    window.history.replaceState(
+      { ...prevState, scrollY: window.scrollY },
+      '',
+      window.location.pathname
+    );
+
+    setRoute({ page: categoryPage, itemId });
+    window.history.pushState(
+      { page: categoryPage, itemId, itemOpenedInApp: true, canGoBack: true },
+      '',
+      nextPath
+    );
+  }, []);
 
   return (
     <main className="app-container">
-      {currentPage === 'uiux' ? (
-        <UIUXPage onBackToPortfolio={() => navigateTo('portfolio')} />
-      ) : currentPage === 'visuals' ? (
-        <ContentCreationPage onBackToPortfolio={() => navigateTo('portfolio')} />
-      ) : CATEGORY_ROUTES.includes(currentPage) ? (
+      {route.page === 'uiux' ? (
+        <UIUXPage
+          selectedItemId={route.itemId}
+          onSelectItem={(id) => openItemRoute('uiux', id)}
+          onReplaceItem={(id) => replaceItemRoute('uiux', id)}
+          onCloseItem={() => goBackFromItem('uiux')}
+          onBackToPortfolio={goBackFromCategory}
+        />
+      ) : route.page === 'visuals' ? (
+        <ContentCreationPage
+          selectedVideoId={route.itemId}
+          onSelectVideo={(id) => openItemRoute('visuals', id)}
+          onCloseVideo={() => goBackFromItem('visuals')}
+          onBackToPortfolio={goBackFromCategory}
+        />
+      ) : CATEGORY_ROUTES.includes(route.page) ? (
         <CategoryProjectsPage
-          key={currentPage}
-          categoryId={currentPage}
-          onBackToPortfolio={() => navigateTo('portfolio')}
+          key={route.page}
+          categoryId={route.page}
+          selectedItemId={route.itemId}
+          onSelectItem={(id) => openItemRoute(route.page, id)}
+          onReplaceItem={(id) => replaceItemRoute(route.page, id)}
+          onCloseItem={() => goBackFromItem(route.page)}
+          onBackToPortfolio={goBackFromCategory}
         />
       ) : (
         <ReelUp

@@ -731,6 +731,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 About
               </a>
             </li>
+            {/* Blog hidden for now
             <li>
               <a
                 href="#journal"
@@ -740,6 +741,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 Journal
               </a>
             </li>
+            */}
           </ul>
 
           <div className="reelup-nav-actions">
@@ -842,6 +844,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
+          {/* Blog hidden for now
           <li>
             <a
               href="#journal"
@@ -855,6 +858,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
+          */}
         </ul>
 
         <div className="reelup-mobile-drawer-actions">
@@ -1226,8 +1230,67 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          7. BLOG SECTION
+          7. EDITORIAL ILLUSTRATION BAND (Replaces Blog section while hidden)
       ───────────────────────────────────────────────────────────── */}
+      <section className="reelup-illustration-band" aria-label="Creative studio illustration">
+        <div className="reelup-container reelup-illustration-inner">
+          <svg
+            className="reelup-studio-svg"
+            viewBox="0 0 420 180"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            {/* Soft monochrome backdrop shapes */}
+            <circle cx="210" cy="92" r="68" fill="#f4f4f5" />
+            <rect x="74" y="138" width="272" height="1.5" rx="0.75" fill="#e4e4e7" />
+
+            {/* Left floating wireframe window */}
+            <g>
+              <rect x="64" y="42" width="96" height="66" rx="10" fill="#ffffff" stroke="#09090b" strokeWidth="1.6" />
+              <line x1="64" y1="58" x2="160" y2="58" stroke="#e4e4e7" strokeWidth="1.4" />
+              <circle cx="74" cy="50" r="2.2" fill="#09090b" />
+              <circle cx="82" cy="50" r="2.2" fill="#a1a1aa" />
+              <rect x="74" y="67" width="38" height="28" rx="4" fill="#f4f4f5" stroke="#d4d4d8" strokeWidth="1.2" />
+              <line x1="120" y1="71" x2="148" y2="71" stroke="#09090b" strokeWidth="2" strokeLinecap="round" />
+              <line x1="120" y1="80" x2="144" y2="80" stroke="#a1a1aa" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="120" y1="89" x2="138" y2="89" stroke="#d4d4d8" strokeWidth="1.8" strokeLinecap="round" />
+            </g>
+
+            {/* Center laptop & coffee desk scene */}
+            <g>
+              <rect x="148" y="64" width="124" height="74" rx="8" fill="#ffffff" stroke="#09090b" strokeWidth="1.8" />
+              <rect x="156" y="72" width="108" height="58" rx="4" fill="#fafafa" stroke="#e4e4e7" strokeWidth="1.2" />
+              {/* Play / mountain sketch inside screen */}
+              <path d="M164 122 L192 94 L214 112 L234 90 L256 122 Z" fill="#e4e4e7" />
+              <circle cx="182" cy="88" r="6" fill="#09090b" />
+              <path d="M132 138 H288 L280 146 H140 L132 138 Z" fill="#09090b" />
+            </g>
+
+            {/* Right camera & sketchbook */}
+            <g>
+              <rect x="280" y="54" width="76" height="56" rx="10" fill="#ffffff" stroke="#09090b" strokeWidth="1.6" />
+              <rect x="294" y="47" width="22" height="7" rx="3" fill="#09090b" />
+              <circle cx="318" cy="82" r="14" fill="#fafafa" stroke="#09090b" strokeWidth="1.6" />
+              <circle cx="318" cy="82" r="6" fill="#09090b" />
+              <circle cx="342" cy="66" r="2.5" fill="#71717a" />
+            </g>
+
+            {/* Floating sparkles & pencil accent */}
+            <path d="M210 20 L213 28 L221 31 L213 34 L210 42 L207 34 L199 31 L207 28 Z" fill="#09090b" />
+            <circle cx="136" cy="28" r="3" fill="#a1a1aa" />
+            <circle cx="290" cy="30" r="2.5" fill="#d4d4d8" />
+          </svg>
+
+          <p className="reelup-illustration-caption">
+            Sketching interfaces, writing code &amp; capturing frames — new stories coming soon.
+          </p>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          7. BLOG SECTION (Hidden for now — preserved for later use)
+      ─────────────────────────────────────────────────────────────
       <section className="reelup-blog-section">
         <div className="reelup-container">
           <span className="reelup-section-badge">OUR BLOG</span>
@@ -1283,6 +1346,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           </div>
         </div>
       </section>
+      */}
 
       {/* ─────────────────────────────────────────────────────────────
           8. FOOTER

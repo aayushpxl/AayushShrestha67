@@ -2,11 +2,18 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { uiuxProjects } from '../data/uiuxProjects';
 import './UIUXPage.css';
 
-export default function UIUXPage({ onBackToPortfolio }) {
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
+export default function UIUXPage({
+  selectedItemId = null,
+  onSelectItem,
+  onReplaceItem,
+  onCloseItem,
+  onBackToPortfolio,
+}) {
   const [activeFilter, setActiveFilter] = useState('uiux');
   const viewerRef = useRef(null);
   const touchStartRef = useRef(null);
+
+  const selectedProjectId = selectedItemId;
 
   const uiuxCount = useMemo(
     () => uiuxProjects.filter((p) => p.category !== 'Graphics Designing').length,
@@ -27,30 +34,35 @@ export default function UIUXPage({ onBackToPortfolio }) {
   const selectedIndex = filteredProjects.findIndex((p) => p.id === selectedProjectId);
   const selectedProject = selectedIndex !== -1 ? filteredProjects[selectedIndex] : null;
 
-  // Handle closing viewer
-  const handleCloseViewer = useCallback(() => {
-    setSelectedProjectId(null);
-  }, []);
+  // Handle opening / closing / stepping projects via App history state
+  const handleOpenProject = useCallback(
+    (projectId) => {
+      onSelectItem?.(projectId);
+    },
+    [onSelectItem]
+  );
 
-  // Handle previous project
+  const handleCloseViewer = useCallback(() => {
+    onCloseItem?.();
+  }, [onCloseItem]);
+
   const handlePrevProject = useCallback(() => {
     if (selectedIndex === -1) return;
     const prevIndex = (selectedIndex - 1 + filteredProjects.length) % filteredProjects.length;
-    setSelectedProjectId(filteredProjects[prevIndex].id);
+    onReplaceItem?.(filteredProjects[prevIndex].id);
     if (viewerRef.current) {
       viewerRef.current.scrollTop = 0;
     }
-  }, [selectedIndex, filteredProjects]);
+  }, [selectedIndex, filteredProjects, onReplaceItem]);
 
-  // Handle next project
   const handleNextProject = useCallback(() => {
     if (selectedIndex === -1) return;
     const nextIndex = (selectedIndex + 1) % filteredProjects.length;
-    setSelectedProjectId(filteredProjects[nextIndex].id);
+    onReplaceItem?.(filteredProjects[nextIndex].id);
     if (viewerRef.current) {
       viewerRef.current.scrollTop = 0;
     }
-  }, [selectedIndex, filteredProjects]);
+  }, [selectedIndex, filteredProjects, onReplaceItem]);
 
   // Keyboard navigation: ESC to close, Left/Right arrows for Prev/Next
   useEffect(() => {
@@ -134,7 +146,7 @@ export default function UIUXPage({ onBackToPortfolio }) {
                 className={`uiux-filter-pill ${activeFilter === 'uiux' ? 'is-active' : ''}`}
                 onClick={() => {
                   setActiveFilter('uiux');
-                  setSelectedProjectId(null);
+                  handleCloseViewer();
                 }}
               >
                 UI/UX Product Designing ({String(uiuxCount).padStart(2, '0')})
@@ -146,7 +158,7 @@ export default function UIUXPage({ onBackToPortfolio }) {
                 className={`uiux-filter-pill ${activeFilter === 'graphics' ? 'is-active' : ''}`}
                 onClick={() => {
                   setActiveFilter('graphics');
-                  setSelectedProjectId(null);
+                  handleCloseViewer();
                 }}
               >
                 Graphics Designing ({String(graphicsCount).padStart(2, '0')})
@@ -169,13 +181,13 @@ export default function UIUXPage({ onBackToPortfolio }) {
                 <article
                   key={project.id}
                   className="uiux-project-card"
-                  onClick={() => setSelectedProjectId(project.id)}
+                  onClick={() => handleOpenProject(project.id)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setSelectedProjectId(project.id);
+                      handleOpenProject(project.id);
                     }
                   }}
                   aria-label={`View ${project.title} project showcase`}

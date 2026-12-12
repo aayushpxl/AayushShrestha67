@@ -44,10 +44,21 @@ function VolumeIcon({ muted }) {
   );
 }
 
-export default function ContentCreationPage({ onBackToPortfolio }) {
+export default function ContentCreationPage({
+  selectedVideoId = null,
+  onSelectVideo,
+  onCloseVideo,
+  onBackToPortfolio,
+}) {
   const videos = CONTENT_CREATION_VIDEOS;
-  const [playerStartIndex, setPlayerStartIndex] = useState(null);
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const resolvedStartIndex = selectedVideoId
+    ? videos.findIndex((v) => v.id === selectedVideoId || v.number === selectedVideoId)
+    : -1;
+  const playerStartIndex = resolvedStartIndex !== -1 ? resolvedStartIndex : null;
+
+  const [activeSlideIndex, setActiveSlideIndex] = useState(() =>
+    playerStartIndex !== null ? playerStartIndex : 0
+  );
   const [isMuted, setIsMuted] = useState(false);
   const [pausedSlideIndex, setPausedSlideIndex] = useState(null);
 
@@ -60,19 +71,24 @@ export default function ContentCreationPage({ onBackToPortfolio }) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
-  const openFeedAt = useCallback((idx) => {
-    setPausedSlideIndex(null);
-    setActiveSlideIndex(idx);
-    setPlayerStartIndex(idx);
-  }, []);
+  const openFeedAt = useCallback(
+    (idx) => {
+      const target = videos[idx];
+      if (!target) return;
+      setPausedSlideIndex(null);
+      setActiveSlideIndex(idx);
+      onSelectVideo?.(target.id);
+    },
+    [videos, onSelectVideo]
+  );
 
   const closeFeed = useCallback(() => {
     slideVideoRefs.current.forEach((vid) => {
       vid?.pause();
     });
     setPausedSlideIndex(null);
-    setPlayerStartIndex(null);
-  }, []);
+    onCloseVideo?.();
+  }, [onCloseVideo]);
 
   const scrollToSlide = useCallback(
     (targetIdx) => {
@@ -302,18 +318,27 @@ export default function ContentCreationPage({ onBackToPortfolio }) {
               ))}
             </div>
           ) : (
-            <div className="cc-empty-box">
+            <div className="cc-empty-box cc-unavailable-box">
               <div className="cc-empty-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="5" width="14" height="14" rx="2.5" />
-                  <polygon points="17 10 22 7 22 17 17 14" />
-                </svg>
+                <InstagramIcon size={22} />
               </div>
-              <p className="cc-empty-title">No videos uploaded yet</p>
+              <span className="cc-unavailable-badge">REELS ON INSTAGRAM</span>
+              <h2 className="cc-empty-title">
+                Videos can&apos;t load directly on this page right now
+              </h2>
               <p className="cc-empty-sub">
-                Add your <code>.mp4</code>, <code>.mov</code>, or <code>.webm</code> files to{' '}
-                <code>frontend/src/assets/content creation/</code> and they will appear right here.
+                Due to large video file sizes, the reels couldn&apos;t be loaded directly here at the moment. You can watch all of our content creation videos on our Instagram account.
               </p>
+              <a
+                href={INSTAGRAM_PROFILE.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cc-unavailable-cta"
+              >
+                <InstagramIcon size={16} />
+                <span>Watch on Instagram · {INSTAGRAM_PROFILE.handle}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           )}
         </div>
