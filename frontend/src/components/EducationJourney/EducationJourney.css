@@ -1,0 +1,431 @@
+/* ==========================================================================
+   EDUCATION JOURNEY SECTION
+   Clean interactive timeline rail + minimal 3-card academic deck
+   ========================================================================== */
+
+.edu-section {
+  padding: 84px 0;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  text-align: center;
+  position: relative;
+}
+
+.edu-header {
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+/* Main Stage Frame */
+.edu-stage {
+  background:
+    radial-gradient(rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    #fafafa;
+  background-size: 20px 20px;
+  border: 1px solid #e4e4e7;
+  border-radius: 26px;
+  padding: 26px;
+  text-align: left;
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.1);
+}
+
+/* ── Top Interactive Timeline Rail ── */
+.edu-route-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 4px 6px 0;
+}
+
+.edu-route-track {
+  position: absolute;
+  top: 15px;
+  left: calc(16.666% + 8px);
+  right: calc(16.666% + 8px);
+  height: 2px;
+  background: #e4e4e7;
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edu-route-fill {
+  height: 100%;
+  background: #09090b;
+  border-radius: 9999px;
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-route-stop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+}
+
+.edu-route-stop:focus-visible {
+  outline: 2px solid #09090b;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.edu-route-dot-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fafafa;
+  border: 1.5px solid #d4d4d8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.edu-route-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a1a1aa;
+  transition: background-color 220ms ease;
+}
+
+.edu-route-stop.is-reached .edu-route-dot-wrap {
+  border-color: #09090b;
+  background: #ffffff;
+}
+
+.edu-route-stop.is-reached .edu-route-dot {
+  background: #09090b;
+}
+
+.edu-route-stop.is-active .edu-route-dot-wrap {
+  transform: scale(1.14);
+  border-color: #09090b;
+  background: #09090b;
+  box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.08);
+}
+
+.edu-route-stop.is-active.accent-amber .edu-route-dot {
+  background: #fde047;
+}
+
+.edu-route-stop.is-active.accent-sky .edu-route-dot {
+  background: #7dd3fc;
+}
+
+.edu-route-stop.is-active.accent-lavender .edu-route-dot {
+  background: #ddd6fe;
+}
+
+.edu-route-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.edu-route-date {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #71717a;
+  font-variant-numeric: tabular-nums;
+  transition: color 200ms ease;
+}
+
+.edu-route-place {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  transition: color 200ms ease;
+}
+
+.edu-route-stop:hover .edu-route-date,
+.edu-route-stop.is-active .edu-route-date {
+  color: #09090b;
+}
+
+.edu-route-stop:hover .edu-route-place,
+.edu-route-stop.is-active .edu-route-place {
+  color: #475569;
+}
+
+/* ── Minimal 3-Card Deck ── */
+.edu-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.edu-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 18px;
+  padding: 22px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.03);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.edu-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.edu-card.accent-amber::before {
+  background: linear-gradient(90deg, #facc15, #fb923c);
+}
+
+.edu-card.accent-sky::before {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+.edu-card.accent-lavender::before {
+  background: linear-gradient(90deg, #8b5cf6, #09090b);
+}
+
+.edu-card.is-active {
+  border-color: #18181b;
+  box-shadow: 0 16px 34px -16px rgba(9, 9, 11, 0.16), 0 4px 10px rgba(9, 9, 11, 0.04);
+}
+
+.edu-card.is-active::before {
+  opacity: 1;
+}
+
+.edu-card:focus-visible {
+  outline: 2px solid #09090b;
+  outline-offset: 2px;
+}
+
+/* Card Top Row */
+.edu-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.edu-card-kicker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.edu-card-num {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #09090b;
+  font-variant-numeric: tabular-nums;
+}
+
+.edu-card-sep {
+  font-size: 11px;
+  color: #d4d4d8;
+}
+
+.edu-card-level {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #71717a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edu-card-year-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: #f4f4f5;
+  color: #27272a;
+  border: 1px solid #e4e4e7;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.edu-card.is-active .edu-card-year-pill,
+.edu-card-year-pill.is-latest {
+  background: #09090b;
+  color: #ffffff;
+  border-color: #09090b;
+}
+
+/* Card Body */
+.edu-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.edu-card-degree {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: #09090b;
+}
+
+.edu-card-school {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 550;
+  line-height: 1.45;
+  color: #52525b;
+}
+
+/* Card Footer */
+.edu-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.edu-card-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #18181b;
+}
+
+.edu-card-location svg {
+  color: #71717a;
+  flex-shrink: 0;
+}
+
+.edu-card.is-active .edu-card-location svg {
+  color: #09090b;
+}
+
+.edu-card-date-inline {
+  font-size: 12px;
+  font-weight: 600;
+  color: #71717a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .edu-deck {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-card.is-active {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .edu-section {
+    padding: 58px 0;
+  }
+
+  .edu-header {
+    margin-bottom: 24px;
+  }
+
+  .edu-stage {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .edu-route-bar {
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 2px 0 0;
+  }
+
+  .edu-route-track {
+    top: 13px;
+  }
+
+  .edu-route-dot-wrap {
+    width: 22px;
+    height: 22px;
+  }
+
+  .edu-route-date {
+    font-size: 11px;
+  }
+
+  .edu-route-place {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .edu-deck {
+    gap: 12px;
+  }
+
+  .edu-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .edu-card-top {
+    margin-bottom: 14px;
+  }
+
+  .edu-card-body {
+    margin-bottom: 18px;
+  }
+
+  .edu-card-degree {
+    font-size: 17px;
+  }
+
+  .edu-card-school {
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-route-fill,
+  .edu-route-dot-wrap,
+  .edu-card {
+    transition: none;
+  }
+}

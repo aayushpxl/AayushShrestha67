@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Confetti } from '@/components/ui/confetti';
 import {
   CONTACT_EMAIL,
   sendPortfolioEmail,
@@ -14,6 +15,42 @@ export default function StayInTouchForm() {
   const [invalidField, setInvalidField] = useState(null); // null | 'email' | 'message'
   const [feedback, setFeedback] = useState('');
   const [allowMailFallback, setAllowMailFallback] = useState(false);
+  const confettiRef = useRef(null);
+  const confettiTimersRef = useRef([]);
+
+  useEffect(() => {
+    return () => {
+      confettiTimersRef.current.forEach((id) => window.clearTimeout(id));
+      confettiTimersRef.current = [];
+    };
+  }, []);
+
+  const triggerSuccessConfetti = () => {
+    confettiTimersRef.current.forEach((id) => window.clearTimeout(id));
+    confettiTimersRef.current = [];
+
+    confettiRef.current?.fire({
+      particleCount: 42,
+      angle: 100,
+      spread: 62,
+      startVelocity: 8.5,
+      origin: { x: 0.72, y: 0.74 },
+      scalar: 0.9,
+    });
+
+    const secondBurst = window.setTimeout(() => {
+      confettiRef.current?.fire({
+        particleCount: 28,
+        angle: 80,
+        spread: 58,
+        startVelocity: 7.5,
+        origin: { x: 0.32, y: 0.76 },
+        scalar: 0.85,
+      });
+    }, 150);
+
+    confettiTimersRef.current.push(secondBurst);
+  };
 
   const resetErrorState = () => {
     if (status === 'error' || status === 'sent') {
@@ -68,6 +105,7 @@ export default function StayInTouchForm() {
       setFeedback(`Message sent to ${CONTACT_EMAIL}.`);
       setEmail('');
       setMessage('');
+      triggerSuccessConfetti();
     } catch {
       setStatus('error');
       setAllowMailFallback(true);
@@ -89,6 +127,11 @@ export default function StayInTouchForm() {
 
   return (
     <div className="reelup-stay-in-touch">
+      <Confetti
+        ref={confettiRef}
+        manualstart
+        className="reelup-stay-confetti"
+      />
       <div className="reelup-footer-col-title">STAY IN TOUCH</div>
 
       <form className="reelup-stay-form" onSubmit={handleSubmit} noValidate>

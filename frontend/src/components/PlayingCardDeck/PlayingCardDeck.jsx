@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './PlayingCardDeck.css';
+import { playDialClick, unlockDialAudio } from '../../lib/dialSound';
 
 // Custom curated artwork from src/Landingcard
 import cardImg1 from '../../Landingcard/download (4).jpg';
@@ -122,11 +123,39 @@ export default function PlayingCardDeck() {
   );
   const [dialOffset, setDialOffset] = useState(CENTER_INDEX);
   const [isDragging, setIsDragging] = useState(false);
+  const [spreadPhase, setSpreadPhase] = useState(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return 'done';
+    }
+    return 'stacked';
+  });
+  const [mobileSpreadProgress, setMobileSpreadProgress] = useState(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return 1;
+    }
+    return 0;
+  });
 
   const dialOffsetRef = useRef(CENTER_INDEX);
+  const lastDetentRef = useRef(CENTER_INDEX);
   const snapAnimRef = useRef(null);
+  const mobileSpreadAnimRef = useRef(null);
   const dragRef = useRef(null);
   const justDraggedRef = useRef(false);
+
+  const checkDetentClick = useCallback((nextOffset, speed = 0.5) => {
+    const nextDetent = Math.round(nextOffset);
+    if (nextDetent !== lastDetentRef.current) {
+      lastDetentRef.current = nextDetent;
+      playDialClick(speed);
+    }
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -146,7 +175,67 @@ export default function PlayingCardDeck() {
     }
   }, []);
 
-  useEffect(() => stopSnapAnimation, [stopSnapAnimation]);
+  const stopMobileSpreadAnimation = useCallback(() => {
+    if (mobileSpreadAnimRef.current) {
+      window.cancelAnimationFrame(mobileSpreadAnimRef.current);
+      mobileSpreadAnimRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stopSnapAnimation();
+      stopMobileSpreadAnimation();
+    };
+  }, [stopSnapAnimation, stopMobileSpreadAnimation]);
+
+  // Initial card-spread deal choreography on landing page load
+  useEffect(() => {
+    if (spreadPhase === 'done') return undefined;
+
+    let raf1 = 0;
+    let raf2 = 0;
+    let finishTimer = 0;
+
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setSpreadPhase('spreading');
+
+        // Animate mobile rotary dial fan spread smoothly from stacked -> full arc
+        const startTime = performance.now();
+        const duration = 740;
+        const stepSpread = (now) => {
+          const t = Math.min(1, (now - startTime) / duration);
+          // Smooth ease-out back with subtle natural card-fan settle
+          const c1 = 1.25;
+          const c3 = c1 + 1;
+          const eased = 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+          setMobileSpreadProgress(Math.max(0, Math.min(1.06, eased)));
+
+          if (t < 1) {
+            mobileSpreadAnimRef.current = window.requestAnimationFrame(stepSpread);
+          } else {
+            mobileSpreadAnimRef.current = null;
+            setMobileSpreadProgress(1);
+          }
+        };
+        mobileSpreadAnimRef.current = window.requestAnimationFrame(stepSpread);
+
+        finishTimer = window.setTimeout(() => {
+          setSpreadPhase('done');
+        }, 1020);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      window.clearTimeout(finishTimer);
+      stopMobileSpreadAnimation();
+    };
+    // Run once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const animateDialTo = useCallback(
     (targetUnwrapped) => {
@@ -156,6 +245,7 @@ export default function PlayingCardDeck() {
       if (Math.abs(distance) < 0.002) {
         const clean = normalizeOffset(Math.round(targetUnwrapped));
         dialOffsetRef.current = clean;
+        lastDetentRef.current = Math.round(clean);
         setDialOffset(clean);
         return;
       }
@@ -167,7 +257,9 @@ export default function PlayingCardDeck() {
         // Smooth cubic ease-out detent settle
         const eased = 1 - Math.pow(1 - t, 3);
         const current = from + distance * eased;
+        const speedNorm = Math.min(1, Math.abs(distance) * (1 - t) * 0.65);
         dialOffsetRef.current = current;
+        checkDetentClick(current, speedNorm);
         setDialOffset(current);
 
         if (t < 1) {
@@ -176,21 +268,27 @@ export default function PlayingCardDeck() {
           snapAnimRef.current = null;
           const settled = normalizeOffset(Math.round(targetUnwrapped));
           dialOffsetRef.current = settled;
+          lastDetentRef.current = Math.round(settled);
           setDialOffset(settled);
         }
       };
 
       snapAnimRef.current = window.requestAnimationFrame(step);
     },
-    [stopSnapAnimation]
+    [checkDetentClick, stopSnapAnimation]
   );
 
   const handlePointerDown = (e) => {
     if (!isMobileDial) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
 
+    unlockDialAudio();
     justDraggedRef.current = false;
     stopSnapAnimation();
+    stopMobileSpreadAnimation();
+    setMobileSpreadProgress(1);
+    setSpreadPhase('done');
+    lastDetentRef.current = Math.round(dialOffsetRef.current);
 
     dragRef.current = {
       pointerId: e.pointerId,
@@ -241,7 +339,9 @@ export default function PlayingCardDeck() {
     drag.lastTime = now;
 
     const nextOffset = drag.startOffset - dx / DRAG_PX_PER_STEP;
+    const speedNorm = Math.min(1, Math.abs(drag.velocityPxPerMs) * 1.1);
     dialOffsetRef.current = nextOffset;
+    checkDetentClick(nextOffset, speedNorm);
     setDialOffset(nextOffset);
   };
 
@@ -278,12 +378,14 @@ export default function PlayingCardDeck() {
   const handleCardTap = (rel) => {
     if (!isMobileDial || isDragging || justDraggedRef.current) return;
     if (Math.abs(rel) < 0.1) return;
+    unlockDialAudio();
+    lastDetentRef.current = Math.round(dialOffsetRef.current);
     animateDialTo(dialOffsetRef.current + rel);
   };
 
   return (
     <div
-      className={`playing-card-deck-stage${isMobileDial ? ' is-dial' : ''}${isDragging ? ' is-dragging' : ''}`}
+      className={`playing-card-deck-stage${isMobileDial ? ' is-dial' : ''}${isDragging ? ' is-dragging' : ''}${spreadPhase === 'stacked' ? ' is-pre-spread' : ''}${spreadPhase === 'spreading' ? ' is-spreading' : ''}`}
       aria-label="Custom Playing Card Deck Fan"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -293,24 +395,30 @@ export default function PlayingCardDeck() {
     >
       <div className="playing-card-deck-fan">
         {CARDS_7.map((card, i) => {
+          const radialDistance = Math.abs(card.index);
           let cardStyle = {
             '--card-index': card.index,
             '--card-rot': `${card.rot}deg`,
             '--card-x': `${card.x}px`,
             '--card-y': `${card.y}px`,
+            '--spread-delay': `${radialDistance * 58}ms`,
+            '--stack-rot': `${card.index * 1.1}deg`,
+            '--stack-y': `${radialDistance * 2}px`,
             zIndex: i + 1,
           };
           let rel = 0;
 
           if (isMobileDial) {
             rel = getWrappedDelta(i, dialOffset);
-            const angleDeg = rel * DIAL_STEP_DEG;
+            const spread = mobileSpreadProgress;
+            const angleDeg = rel * DIAL_STEP_DEG * spread;
             const angleRad = (angleDeg * Math.PI) / 180;
             const arcX = Math.sin(angleRad) * DIAL_RADIUS_PX;
-            const arcY = (1 - Math.cos(angleRad)) * DIAL_RADIUS_PX;
+            const arcY = (1 - Math.cos(angleRad)) * DIAL_RADIUS_PX + (1 - Math.min(1, spread)) * 18;
             const absRel = Math.abs(rel);
-            const scale = 1 - Math.min(0.14, absRel * 0.032);
-            const opacity = Math.max(0, Math.min(1, (3.35 - absRel) / 0.75));
+            const scale = (1 - Math.min(0.14, absRel * 0.032)) * (0.9 + 0.1 * Math.min(1, spread));
+            const baseOpacity = Math.max(0, Math.min(1, (3.35 - absRel) / 0.75));
+            const opacity = baseOpacity * Math.min(1, spread * 1.8);
 
             cardStyle = {
               transform: `translate3d(${arcX.toFixed(2)}px, ${arcY.toFixed(2)}px, 0) rotate(${angleDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`,

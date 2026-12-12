@@ -9,8 +9,15 @@
 
 export const INSTAGRAM_PROFILE = {
   handle: 'aakhyan',
-  inviteMessage: 'Check out our content creation account',
+  inviteMessage: 'Videos & agency work on Instagram',
   profileUrl: 'https://www.instagram.com/aakhyan.x/',
+};
+
+export const AGENCY_PROFILE = {
+  handle: 'aakhyancreatives',
+  label: 'Agency',
+  description: 'Client videos, ads & content marketing',
+  profileUrl: 'https://www.instagram.com/aakhyancreatives/',
 };
 
 const uploadedVideoModules = import.meta.glob(

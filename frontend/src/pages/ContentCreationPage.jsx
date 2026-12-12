@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  AGENCY_PROFILE,
   CONTENT_CREATION_VIDEOS,
   INSTAGRAM_PROFILE,
 } from '../data/contentCreation';
@@ -247,23 +248,39 @@ export default function ContentCreationPage({
             <span className="cc-header-caption">CONTENT CREATION</span>
             <h1 className="cc-title">Videos</h1>
             <p className="cc-description">
-              A simple collection of my edits, reels, and short-form video work.
+              A collection of my video edits &amp; reels on {INSTAGRAM_PROFILE.handle}, plus client ads and content marketing through my agency {AGENCY_PROFILE.handle}.
             </p>
           </div>
 
           <div className="cc-ig-cta-group">
             <span className="cc-ig-cta-note">{INSTAGRAM_PROFILE.inviteMessage}</span>
-            <a
-              href={INSTAGRAM_PROFILE.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cc-ig-link-btn"
-              aria-label={`${INSTAGRAM_PROFILE.inviteMessage} (${INSTAGRAM_PROFILE.handle})`}
-            >
-              <InstagramIcon size={15} />
-              <span>{INSTAGRAM_PROFILE.handle}</span>
-              <span className="cc-ig-link-arrow" aria-hidden="true">↗</span>
-            </a>
+            <div className="cc-ig-links-row">
+              <a
+                href={INSTAGRAM_PROFILE.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cc-ig-link-btn"
+                aria-label={`Visit ${INSTAGRAM_PROFILE.handle} on Instagram`}
+              >
+                <InstagramIcon size={15} />
+                <span>{INSTAGRAM_PROFILE.handle}</span>
+                <span className="cc-ig-link-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href={AGENCY_PROFILE.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cc-ig-link-btn cc-ig-link-agency"
+                aria-label={`Visit ${AGENCY_PROFILE.handle} agency on Instagram (${AGENCY_PROFILE.description})`}
+                title={AGENCY_PROFILE.description}
+              >
+                <InstagramIcon size={15} />
+                <span>{AGENCY_PROFILE.handle}</span>
+                <span className="cc-ig-agency-chip">{AGENCY_PROFILE.label}</span>
+                <span className="cc-ig-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -327,18 +344,30 @@ export default function ContentCreationPage({
                 Videos can&apos;t load directly on this page right now
               </h2>
               <p className="cc-empty-sub">
-                Due to large video file sizes, the reels couldn&apos;t be loaded directly here at the moment. You can watch all of our content creation videos on our Instagram account.
+                Due to large video file sizes, the reels couldn&apos;t be loaded directly here at the moment. Watch my personal edits on <strong>{INSTAGRAM_PROFILE.handle}</strong> or client ads &amp; content marketing on <strong>{AGENCY_PROFILE.handle}</strong>.
               </p>
-              <a
-                href={INSTAGRAM_PROFILE.profileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cc-unavailable-cta"
-              >
-                <InstagramIcon size={16} />
-                <span>Watch on Instagram · {INSTAGRAM_PROFILE.handle}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+              <div className="cc-unavailable-actions">
+                <a
+                  href={INSTAGRAM_PROFILE.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cc-unavailable-cta"
+                >
+                  <InstagramIcon size={16} />
+                  <span>Watch on Instagram · {INSTAGRAM_PROFILE.handle}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={AGENCY_PROFILE.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cc-unavailable-cta cc-unavailable-cta-secondary"
+                >
+                  <InstagramIcon size={16} />
+                  <span>Agency · {AGENCY_PROFILE.handle}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           )}
         </div>

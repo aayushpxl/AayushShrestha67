@@ -46,7 +46,30 @@
   transform-origin: 50% 120%;
   transform: translate(calc(var(--card-x) * var(--deck-scale)), calc(var(--card-y) * var(--deck-scale))) rotate(var(--card-rot));
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
-  will-change: transform;
+  will-change: transform, opacity;
+}
+
+/* Initial stacked deck state before spread-out deal animation */
+.playing-card-deck-stage.is-pre-spread:not(.is-dial) .playing-card {
+  transform: translate(0px, calc(22px + var(--stack-y, 0px))) rotate(var(--stack-rot, 0deg)) scale(0.9);
+  opacity: 0;
+  transition: none;
+}
+
+/* Fanning outward smoothly from center stack with subtle natural overshoot */
+.playing-card-deck-stage.is-spreading:not(.is-dial) .playing-card {
+  transition:
+    transform 0.78s cubic-bezier(0.19, 1.09, 0.32, 1) var(--spread-delay, 0ms),
+    opacity 0.36s ease var(--spread-delay, 0ms),
+    box-shadow 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playing-card-deck-stage.is-pre-spread:not(.is-dial) .playing-card,
+  .playing-card-deck-stage.is-spreading:not(.is-dial) .playing-card {
+    opacity: 1;
+    transition: none;
+  }
 }
 
 /* Interactive hover lift (pointer devices only) */

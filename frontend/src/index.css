@@ -1,5 +1,73 @@
 @import "tailwindcss";
 
+@theme inline {
+  --animate-meteor: meteor 5s linear infinite;
+
+  @keyframes meteor {
+    0% {
+      transform: rotate(var(--angle, 215deg)) translateX(0);
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(var(--angle, 215deg)) translateX(-540px);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-meteor {
+    animation: none;
+    opacity: 0;
+  }
+
+  .spotlight-card-glow {
+    display: none;
+  }
+}
+
+/* Interactive cursor-tracking spotlight card sheen */
+.spotlight-card-surface {
+  position: relative;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  --spot-color: rgba(139, 92, 246, 0.11);
+}
+
+.spotlight-card-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color),
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
+}
+
+@media (hover: hover) {
+  .spotlight-card-surface:hover .spotlight-card-glow {
+    opacity: var(--spot-opacity, 1);
+  }
+}
+
+.spotlight-card-surface > :not(.spotlight-card-glow) {
+  position: relative;
+  z-index: 1;
+}
+
 @layer theme {
   :root {
     --background: #ffffff;

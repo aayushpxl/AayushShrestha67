@@ -1,17 +1,26 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import './ReelUp.css';
 import PlayingCardDeck from '../../components/PlayingCardDeck/PlayingCardDeck';
+import EducationJourney from '../../components/EducationJourney/EducationJourney';
 import InterestsCarousel from '../../components/InterestsCarousel/InterestsCarousel';
 import CreativeContactButton from '../../components/CreativeContact/CreativeContactButton';
 import StayInTouchForm from '../../components/CreativeContact/StayInTouchForm';
+import { Meteors } from '@/components/ui/meteors';
+import { KineticText } from '@/components/ui/kinetic-text';
+import { PointerHighlight } from '@/components/ui/pointer-highlight';
+import { SwappingText } from '@/components/ui/swapping-text';
+import { BlurText, RevealUp } from '@/components/ui/blur-text';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { CONTACT_EMAIL } from '../../config/contact';
-import { INSTAGRAM_PROFILE } from '../../data/contentCreation';
+import { AGENCY_PROFILE, INSTAGRAM_PROFILE } from '../../data/contentCreation';
 import campingImg from '../../assets/interest/camping.jpg';
 import trekkingImg from '../../assets/interest/trekking.jpg';
 import fishingImg from '../../assets/interest/fishing.jpg';
 import photographyImg from '../../assets/interest/photography.jpg';
 import chessImg from '../../assets/interest/chess.jpg';
 import collectingImg from '../../assets/interest/collectiongandexploring.jpg';
+import aayushAvatarImg from '../../assets/aayush-about-avatar.jpg';
 // import { MusicPlayer } from '../../components/ui/music-player';
 
 // 4 Minimal Editorial Portfolio Categories
@@ -421,193 +430,19 @@ function BrandLogoMark({ id }) {
   }
 }
 
-/**
- * Crisp inline vector character illustration replacing the low-res raster avatar.
- */
-function FunnyAvatarIllustration() {
-  return (
-    <svg
-      className="oguz-avatar-svg"
-      viewBox="0 0 120 120"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Funny illustrated portrait of Aayush"
-    >
-      {/* Soft sky-blue backdrop matching the editorial palette */}
-      <circle cx="60" cy="60" r="60" fill="#e0f2fe" />
-      <circle cx="60" cy="54" r="46" fill="#f0f9ff" opacity="0.72" />
-
-      {/* Hoodie / shoulders with uneven playful drawstrings */}
-      <path
-        d="M24 122 C25 96 40 88 60 88 C80 88 95 96 96 122 Z"
-        fill="#18181b"
-        stroke="#09090b"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M44 89 C50 97 70 97 76 89"
-        stroke="#3f3f46"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <path d="M51 94 L49.5 111" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M69 94 L71 106" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
-
-      {/* Neck */}
-      <rect
-        x="52"
-        y="76"
-        width="16"
-        height="15"
-        rx="6"
-        fill="#eeb894"
-        stroke="#09090b"
-        strokeWidth="2.4"
-      />
-
-      {/* Expressive tilted head */}
-      <g transform="rotate(-2 60 58)">
-        {/* Ears */}
-        <ellipse cx="32.5" cy="60.5" rx="5" ry="6.8" fill="#f5c6a5" stroke="#09090b" strokeWidth="2.4" />
-        <ellipse cx="87.5" cy="60.5" rx="5" ry="6.8" fill="#f5c6a5" stroke="#09090b" strokeWidth="2.4" />
-
-        {/* Face */}
-        <path
-          d="M34 56 C34 34 45 27 60 27 C75 27 86 34 86 56 C86 74 74.5 84 60 84 C45.5 84 34 74 34 56 Z"
-          fill="#f9d2b5"
-          stroke="#09090b"
-          strokeWidth="2.6"
-        />
-
-        {/* Rosy cheeks */}
-        <ellipse cx="42.5" cy="65.5" rx="4.8" ry="2.8" fill="#fda4af" opacity="0.68" />
-        <ellipse cx="77.5" cy="65.5" rx="4.8" ry="2.8" fill="#fda4af" opacity="0.68" />
-
-        {/* Messy tousled hair + rebellious top cowlick */}
-        <path
-          d="M32 52 C31 33 42 20 60 20 C78 20 89 33 88 52 C85 42 79 37 72 36 C67 41 59 42 52 38 C46 43 38 44 32 52 Z"
-          fill="#18181b"
-          stroke="#09090b"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M57.5 20.5 C55 11.5 65.5 9.5 67 16 C64 17 62 19 60.5 20.5"
-          fill="#18181b"
-          stroke="#09090b"
-          strokeWidth="2.3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M46.5 22 C43 16 49.5 14 52 21"
-          fill="#18181b"
-          stroke="#09090b"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-
-        {/* Misaligned raised & cocked eyebrows */}
-        <path
-          d="M39 43 Q45 36.5 51.5 41.5"
-          stroke="#09090b"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M68 45.5 Q74.5 43.5 80.5 47"
-          stroke="#09090b"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-
-        {/* Slightly crooked round nerdy glasses + mismatched eyes */}
-        <g transform="rotate(-3.5 60 56)">
-          <circle
-            cx="46"
-            cy="56"
-            r="10.2"
-            fill="#ffffff"
-            fillOpacity="0.42"
-            stroke="#09090b"
-            strokeWidth="2.4"
-          />
-          <circle
-            cx="74"
-            cy="56"
-            r="10.2"
-            fill="#ffffff"
-            fillOpacity="0.42"
-            stroke="#09090b"
-            strokeWidth="2.4"
-          />
-          <path
-            d="M56.2 55.5 Q60 53 63.8 55.5"
-            stroke="#09090b"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-          />
-          {/* Tiny glass glare streaks */}
-          <path d="M40.5 51 L43.5 48.5" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
-          <path d="M68.5 51 L71.5 48.5" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
-
-          {/* Left wide curious eye */}
-          <circle cx="46.5" cy="56" r="4.8" fill="#ffffff" stroke="#09090b" strokeWidth="1.7" />
-          <circle cx="47.8" cy="55.3" r="2.4" fill="#09090b" />
-          <circle cx="48.8" cy="54.2" r="0.9" fill="#ffffff" />
-
-          {/* Right cheeky wink */}
-          <path
-            d="M69.5 54 L76.5 56.5 L69.5 59"
-            stroke="#09090b"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </g>
-
-        {/* Little cartoon nose */}
-        <path
-          d="M59 58.5 C57.2 62 60 65 63 63.5"
-          stroke="#09090b"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-
-        {/* Lopsided cheeky grin + tiny tongue poking out */}
-        <path
-          d="M47 69.5 Q60 79 74 68.5 Z"
-          fill="#09090b"
-          stroke="#09090b"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M50 70 Q60 73 70 69.5 L68 72.5 Q60 74.5 52 72.5 Z" fill="#ffffff" />
-        <path
-          d="M65.5 72 C67.5 77.8 74.5 76.8 73 70.5 Z"
-          fill="#fb7185"
-          stroke="#09090b"
-          strokeWidth="1.7"
-          strokeLinejoin="round"
-        />
-      </g>
-
-      {/* Playful floating idea sparks */}
-      <path
-        d="M93 30 L96 24 M98 35 L104 33 M95 40 L100 42"
-        stroke="#f59e0b"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 const HERO_QUOTES = [
   'I surely believe that ordinary people can create extraordinary things.',
 ];
+
+const HERO_SUBTITLE_PHRASES = [
+  'Designing interfaces,',
+  'building websites,',
+  'exploring new ideas,',
+  'capturing moments & more',
+  '– A little bit of everything I enjoy creating.',
+];
+
+const INTEREST_HEADING_WORDS = ['Interests', 'Hobbies', 'Passions'];
 
 export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
@@ -700,7 +535,10 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 <path d="M10.2 13.5L12 9.4l1.8 4.1h-3.6z" fill="#09090b" stroke="none" />
               </svg>
             </div>
-            <span>Aayush Shrestha</span>
+            <KineticText
+              text="Aayush Shrestha"
+              className="reelup-logo-kinetic"
+            />
           </a>
 
           <ul className="reelup-nav-links">
@@ -711,6 +549,15 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 onClick={(e) => scrollToSection(e, ['#work', '#eco-products'])}
               >
                 Work
+              </a>
+            </li>
+            <li>
+              <a
+                href="#education"
+                className="reelup-nav-link"
+                onClick={(e) => scrollToSection(e, ['#education'])}
+              >
+                Education
               </a>
             </li>
             <li>
@@ -820,12 +667,25 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           </li>
           <li>
             <a
+              href="#education"
+              className="reelup-mobile-nav-link"
+              onClick={(e) => scrollToSection(e, ['#education'])}
+            >
+              <span className="reelup-mobile-nav-left">
+                <span className="reelup-mobile-nav-num">02</span>
+                <span>Education</span>
+              </span>
+              <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
               href="#interest"
               className="reelup-mobile-nav-link"
               onClick={(e) => scrollToSection(e, ['#interest', '.reelup-testimonial-section'])}
             >
               <span className="reelup-mobile-nav-left">
-                <span className="reelup-mobile-nav-num">02</span>
+                <span className="reelup-mobile-nav-num">03</span>
                 <span>Interest</span>
               </span>
               <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
@@ -838,7 +698,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               onClick={(e) => scrollToSection(e, ['#about', '.oguz-intro-section'])}
             >
               <span className="reelup-mobile-nav-left">
-                <span className="reelup-mobile-nav-num">03</span>
+                <span className="reelup-mobile-nav-num">04</span>
                 <span>About</span>
               </span>
               <span className="reelup-mobile-nav-arrow" aria-hidden="true">↗</span>
@@ -881,35 +741,77 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
         <div className="reelup-container">
           {/* 1. Large Centered Headline at the top */}
           <h1 className="reelup-hero-title">
-            Some Things I've Been<br />
-            Working On Lately
+            <BlurText text="Some Things I've Been" immediate delay={0.04} stagger={0.06} />
+            <br />
+            <BlurText text="Working On Lately" immediate delay={0.28} stagger={0.06} />
           </h1>
 
           {/* 2. Custom Playing-Card Deck Fan directly beneath the headline */}
           <PlayingCardDeck />
 
-          {/* 3. Supporting Description underneath the cards */}
+          {/* 3. Supporting Description underneath the cards — Masked Editorial Curtain Sweep */}
           <p className="reelup-hero-subtitle">
-            Designing interfaces, building websites, exploring new ideas, capturing moments &amp; more – A little bit of everything I enjoy creating.
+            {HERO_SUBTITLE_PHRASES.map((phrase, idx) => (
+              <React.Fragment key={phrase}>
+                <span className="inline-block overflow-hidden align-bottom">
+                  <motion.span
+                    className="inline-block"
+                    initial={{ y: '115%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: 0.56,
+                      delay: 0.38 + idx * 0.085,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    {phrase}
+                  </motion.span>
+                </span>
+                {idx < HERO_SUBTITLE_PHRASES.length - 1 ? ' ' : null}
+              </React.Fragment>
+            ))}
           </p>
 
-          {/* 4. Two CTA Buttons underneath the description */}
+          {/* 4. Two CTA Buttons underneath the description — Elastic Spring Pop-In */}
           <div className="reelup-hero-ctas">
-            <a
-              href="#eco-products"
-              className="reelup-btn-primary"
-              onClick={(e) => scrollToSection(e, ['#work', '#eco-products'])}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.84, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                type: 'spring',
+                stiffness: 420,
+                damping: 22,
+                delay: 0.72,
+              }}
             >
-              Explore My Work
-            </a>
-            <CreativeContactButton
-              href="#contact"
-              label="Let's Talk"
-              hoverLabel="Stay in Touch"
-              variant="light"
-              size="md"
-              onClick={(e) => scrollToSection(e, ['#contact', '.reelup-footer'])}
-            />
+              <a
+                href="#eco-products"
+                className="reelup-btn-primary"
+                onClick={(e) => scrollToSection(e, ['#work', '#eco-products'])}
+              >
+                Explore My Work
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.84, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                type: 'spring',
+                stiffness: 420,
+                damping: 22,
+                delay: 0.82,
+              }}
+            >
+              <CreativeContactButton
+                href="#contact"
+                label="Let's Talk"
+                hoverLabel="Stay in Touch"
+                variant="light"
+                size="md"
+                onClick={(e) => scrollToSection(e, ['#contact', '.reelup-footer'])}
+              />
+            </motion.div>
           </div>
         </div>
       </section>
@@ -980,9 +882,13 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       ───────────────────────────────────────────────────────────── */}
       <section className="oguz-intro-section">
         <div className="oguz-intro-container">
-          {/* Funny Illustrated Character Avatar with soft blue circular backdrop */}
+          {/* Portrait Avatar */}
           <div className="oguz-avatar-wrapper">
-            <FunnyAvatarIllustration />
+            <img
+              src={aayushAvatarImg}
+              alt="Aayush Shrestha"
+              className="oguz-avatar-img"
+            />
           </div>
 
           {/* Friendly Greeting */}
@@ -993,9 +899,9 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
 
           {/* Large Bold Headline */}
           <h2 className="oguz-headline">
-            Designing{' '}
+            <BlurText text="Designing" delay={0.02} />{' '}
             <span className="oguz-digital-wrapper">
-              things,
+              <BlurText text="things," delay={0.08} />
               <svg
                 className="oguz-digital-underline"
                 viewBox="0 0 100 16"
@@ -1013,16 +919,19 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               </svg>
             </span>
             <br />
-            building things, and<br />
-            figuring things out.
+            <BlurText text="building things, and" delay={0.14} />
+            <br />
+            <BlurText text="figuring things out." delay={0.28} />
           </h2>
 
           {/* Subtitle / Bio Description */}
-          <p className="oguz-description">
-            I&apos;m a creative developer and designer in Nepal.<br />
-            I work across UI/UX, web, and visual experiments,<br />
-            photography, and new ideas.
-          </p>
+          <RevealUp delay={0.22} y={14}>
+            <p className="oguz-description">
+              I&apos;m a creative developer and designer in Nepal.<br />
+              I work across UI/UX, web, and visual experiments,<br />
+              photography, and new ideas.
+            </p>
+          </RevealUp>
 
           {/* Auto-Rotating Minimal Quote Line */}
           <p className="oguz-intro-quote" aria-live="polite">
@@ -1031,34 +940,152 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             </span>
           </p>
 
-          {/* Standalone "My Very Own" Social Highlight */}
-          <div className="oguz-my-own-block" aria-label="My Very Own">
-            <span className="oguz-my-own-title">My Very Own</span>
-            <a
-              href={INSTAGRAM_PROFILE.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="oguz-my-own-link"
-              aria-label={`Visit ${INSTAGRAM_PROFILE.handle} on Instagram`}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5.5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
-              <span className="oguz-my-own-handle">{INSTAGRAM_PROFILE.handle}</span>
-              <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
-            </a>
+          {/* Two-column Social Strip: Portfolio ("My Very Own") separated from Personal ("Find Me On") */}
+          <div className="oguz-socials-strip">
+            <div className="oguz-social-group" aria-label="My Very Own">
+              <span className="oguz-my-own-title">My Very Own</span>
+              <div className="oguz-my-own-links">
+                <a
+                  href={INSTAGRAM_PROFILE.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oguz-my-own-link"
+                  aria-label={`Visit ${INSTAGRAM_PROFILE.handle} on Instagram`}
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5.5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span className="oguz-my-own-handle">{INSTAGRAM_PROFILE.handle}</span>
+                  <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href={AGENCY_PROFILE.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oguz-my-own-link"
+                  aria-label={`Visit ${AGENCY_PROFILE.handle} agency on Instagram (${AGENCY_PROFILE.description})`}
+                  title={AGENCY_PROFILE.description}
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5.5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span className="oguz-my-own-handle">{AGENCY_PROFILE.handle}</span>
+                  <span className="oguz-agency-tag">{AGENCY_PROFILE.label}</span>
+                  <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <span className="oguz-socials-divider" aria-hidden="true" />
+
+            <div className="oguz-social-group" aria-label="Find me on personal socials">
+              <span className="oguz-my-own-title">Find Me On</span>
+              <div className="oguz-personal-links">
+                <a
+                  href="https://www.instagram.com/aayushpxl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oguz-personal-link"
+                  aria-label="Follow @aayushpxl on Instagram"
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5.5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>@aayushpxl</span>
+                  <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/aayush-shrestha12/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oguz-personal-link"
+                  aria-label="Connect with Aayush Shrestha on LinkedIn"
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  <span>LinkedIn</span>
+                  <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href="https://www.behance.net/aayushstha"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oguz-personal-link"
+                  aria-label="View Aayush Shrestha on Behance"
+                >
+                  <svg
+                    width="16"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 7h5a2.5 2.5 0 0 1 0 5H3V7Z" />
+                    <path d="M3 12h5.5a2.5 2.5 0 0 1 0 5H3v-5Z" />
+                    <path d="M15 8h5" />
+                    <path d="M14.5 13.5h6.5a3.25 3.25 0 1 0-.9 2.35" />
+                  </svg>
+                  <span>Behance</span>
+                  <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1071,21 +1098,30 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           <div className="eco-header">
             <div className="eco-title-group">
               <h2 className="eco-headline">
-                <span className="eco-title-light">A Collection of Things</span>
+                <span className="eco-title-light">
+                  <BlurText text="A Collection of Things" delay={0.02} />
+                </span>
                 <br />
-                <span className="eco-title-bold">I&apos;ve Designed,</span>{' '}
-                <span className="eco-title-light">Built, and Created</span>
+                <span className="eco-title-bold">
+                  <BlurText text="I've Designed," delay={0.18} />
+                </span>{' '}
+                <span className="eco-title-light">
+                  <BlurText text="Built, and Created" delay={0.28} />
+                </span>
               </h2>
             </div>
           </div>
 
           {/* 4 Minimal Editorial Category Cards */}
           <div className="creative-exhibition-grid">
-            {CATEGORY_CARDS.map((card) => (
-              <a
+            {CATEGORY_CARDS.map((card, cardIdx) => (
+              <SpotlightCard
+                as="a"
                 key={card.id}
+                index={cardIdx}
                 href={`/${card.id}`}
                 className="editorial-cat-card"
+                spotlightColor="rgba(9, 9, 11, 0.065)"
                 onClick={(e) => {
                   e.preventDefault();
                   handleCardClick(card.id);
@@ -1129,21 +1165,38 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                     </React.Fragment>
                   ))}
                 </div>
-              </a>
+              </SpotlightCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          5. CERTIFICATIONS SECTION
+          5. EDUCATION JOURNEY SECTION
+      ───────────────────────────────────────────────────────────── */}
+      <section className="edu-section" id="education" aria-labelledby="education-heading">
+        <div className="reelup-container">
+          <div className="edu-header">
+            <span className="reelup-section-badge">EDUCATION</span>
+            <h2 id="education-heading" className="reelup-section-title">
+              <BlurText text="Academic Journey" />
+            </h2>
+          </div>
+
+          <EducationJourney />
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          6. CERTIFICATIONS SECTION
       ───────────────────────────────────────────────────────────── */}
       <section className="reelup-benchmarks-section" id="certificates">
         <div className="reelup-container">
           <span className="reelup-section-badge">CERTIFICATIONS</span>
           <h2 className="reelup-section-title">
-            Learning, Growing &amp;<br />
-            Building My Skills
+            <BlurText text="Learning, Growing &" />
+            <br />
+            <BlurText text="Building My Skills" delay={0.16} />
           </h2>
 
           <div className="reelup-shopify-pill">
@@ -1151,7 +1204,10 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           </div>
 
           <div className="reelup-benchmarks-grid">
-            <a
+            <SpotlightCard
+              as="a"
+              index={0}
+              spotlightColor="rgba(251, 146, 60, 0.14)"
               href="https://app.dataquest.io/view_cert/6H149P49GMEWKO4OXKHB"
               target="_blank"
               rel="noopener noreferrer"
@@ -1164,9 +1220,12 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               <div className="reelup-benchmark-sub">
                 Dataquest · Institute of Analytics • Jan 5, 2026 • ID: 6H149P49GMEWKO4OXKHB
               </div>
-            </a>
+            </SpotlightCard>
 
-            <a
+            <SpotlightCard
+              as="a"
+              index={1}
+              spotlightColor="rgba(250, 204, 21, 0.16)"
               href="https://verify.skilljar.com/c/vvo8o2fo2jsk"
               target="_blank"
               rel="noopener noreferrer"
@@ -1179,9 +1238,12 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               <div className="reelup-benchmark-sub">
                 Anthropic Education • Mar 20, 2026 • ID: vvo8o2fo2jsk
               </div>
-            </a>
+            </SpotlightCard>
 
-            <a
+            <SpotlightCard
+              as="a"
+              index={2}
+              spotlightColor="rgba(139, 92, 246, 0.14)"
               href="https://www.datacamp.com/statement-of-accomplishment/course/194dc12e3dad4e4b185f30c04916fa7345dc57d0?raw=1"
               target="_blank"
               rel="noopener noreferrer"
@@ -1194,9 +1256,12 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               <div className="reelup-benchmark-sub">
                 DataCamp • Jan 5, 2026 • Length: 2 Hours
               </div>
-            </a>
+            </SpotlightCard>
 
-            <a
+            <SpotlightCard
+              as="a"
+              index={3}
+              spotlightColor="rgba(16, 185, 129, 0.14)"
               href="https://www.datacamp.com"
               target="_blank"
               rel="noopener noreferrer"
@@ -1209,7 +1274,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               <div className="reelup-benchmark-sub">
                 DataCamp • Mar 20, 2026 • ID: DL0037054925474
               </div>
-            </a>
+            </SpotlightCard>
           </div>
         </div>
       </section>
@@ -1221,8 +1286,20 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
         <div className="reelup-container">
           <span className="reelup-section-badge">INTERESTS</span>
           <h2 className="reelup-section-title">
-            I've Always Had a Lot<br />
-            of Interests
+            I&apos;ve Always Had a Lot<br />
+            of{' '}
+            <PointerHighlight
+              rectangleClassName="bg-[#ede9fe]/85 border-[#7c3aed]/55 rounded-md"
+              pointerClassName="text-[#7c3aed]"
+              containerClassName="inline-block px-2 py-0.5 align-baseline"
+            >
+              <SwappingText
+                text={INTEREST_HEADING_WORDS}
+                direction="up"
+                stagger={0.055}
+                duration={2400}
+              />
+            </PointerHighlight>
           </h2>
 
           <InterestsCarousel items={PERSONAL_INTERESTS} />
@@ -1352,7 +1429,8 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           8. FOOTER
       ───────────────────────────────────────────────────────────── */}
       <footer id="contact" className="reelup-footer">
-        <div className="reelup-container">
+        <Meteors number={24} />
+        <div className="reelup-container reelup-footer-inner">
           <div className="reelup-footer-grid">
             <div className="reelup-footer-brand">
               <a
@@ -1391,6 +1469,9 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 </li>
                 <li>
                   <a href="#eco-products" onClick={(e) => scrollToSection(e, ['#eco-products'])}>Work</a>
+                </li>
+                <li>
+                  <a href="#education" onClick={(e) => scrollToSection(e, ['#education'])}>Education</a>
                 </li>
                 <li>
                   <a href="#certificates" onClick={(e) => scrollToSection(e, ['#certificates'])}>Certifications</a>
@@ -1441,8 +1522,13 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                   </a>
                 </li>
                 <li>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                  <a href="https://www.linkedin.com/in/aayush-shrestha12/" target="_blank" rel="noopener noreferrer">
                     LinkedIn ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.behance.net/aayushstha" target="_blank" rel="noopener noreferrer">
+                    Behance ↗
                   </a>
                 </li>
                 <li>
