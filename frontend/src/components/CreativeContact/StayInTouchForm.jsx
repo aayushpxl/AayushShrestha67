@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Confetti } from '@/components/ui/confetti';
+import { ShineBorder } from '@/components/ui/shine-border';
 import {
   CONTACT_EMAIL,
   sendPortfolioEmail,
@@ -8,6 +9,14 @@ import {
   verifyEmailDomainExists,
 } from '../../config/contact';
 
+const MESSAGE_PLACEHOLDERS = [
+  'Write a quick message...',
+  'Got a project or idea in mind?',
+  "Let's design or build something cool...",
+  'Need UI/UX, web dev, or video edits?',
+  'Just saying hi works too!',
+];
+
 export default function StayInTouchForm() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -15,6 +24,8 @@ export default function StayInTouchForm() {
   const [invalidField, setInvalidField] = useState(null); // null | 'email' | 'message'
   const [feedback, setFeedback] = useState('');
   const [allowMailFallback, setAllowMailFallback] = useState(false);
+  const [isMessageFocused, setIsMessageFocused] = useState(false);
+  const [typedPlaceholder, setTypedPlaceholder] = useState(MESSAGE_PLACEHOLDERS[0]);
   const confettiRef = useRef(null);
   const confettiTimersRef = useRef([]);
 
@@ -24,6 +35,52 @@ export default function StayInTouchForm() {
       confettiTimersRef.current = [];
     };
   }, []);
+
+  // Typewriter cycling placeholder while textarea is empty & unfocused
+  useEffect(() => {
+    if (message.length > 0 || isMessageFocused) return undefined;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    let timerId = 0;
+
+    const tick = () => {
+      const phrase = MESSAGE_PLACEHOLDERS[phraseIdx];
+
+      if (!isDeleting) {
+        charIdx += 1;
+        setTypedPlaceholder(phrase.slice(0, charIdx));
+
+        if (charIdx >= phrase.length) {
+          isDeleting = true;
+          timerId = window.setTimeout(tick, 1800);
+          return;
+        }
+        timerId = window.setTimeout(tick, 52);
+      } else {
+        charIdx -= 1;
+        setTypedPlaceholder(phrase.slice(0, Math.max(0, charIdx)));
+
+        if (charIdx <= 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % MESSAGE_PLACEHOLDERS.length;
+          timerId = window.setTimeout(tick, 320);
+          return;
+        }
+        timerId = window.setTimeout(tick, 28);
+      }
+    };
+
+    timerId = window.setTimeout(tick, 500);
+    return () => window.clearTimeout(timerId);
+  }, [isMessageFocused, message.length]);
 
   const triggerSuccessConfetti = () => {
     confettiTimersRef.current.forEach((id) => window.clearTimeout(id));
@@ -125,6 +182,10 @@ export default function StayInTouchForm() {
         ? 'SENDING'
         : 'SUBMIT';
 
+  const activePlaceholder = isMessageFocused
+    ? 'Write a quick message...'
+    : `${typedPlaceholder}|`;
+
   return (
     <div className="reelup-stay-in-touch">
       <Confetti
@@ -135,22 +196,40 @@ export default function StayInTouchForm() {
       <div className="reelup-footer-col-title">STAY IN TOUCH</div>
 
       <form className="reelup-stay-form" onSubmit={handleSubmit} noValidate>
-        <textarea
-          rows={2}
-          className={`reelup-stay-message${invalidField === 'message' ? ' is-invalid' : ''}`}
-          placeholder="Write a quick message..."
-          aria-label="Your message"
-          aria-invalid={invalidField === 'message'}
-          value={message}
-          onChange={(e) => {
-            setMessage(e.target.value);
-            resetErrorState();
-          }}
-          maxLength={500}
-          required
-        />
+        <div className={`reelup-stay-message-wrap${invalidField === 'message' ? ' is-invalid' : ''}`}>
+          {invalidField !== 'message' && (
+            <ShineBorder
+              borderWidth={1.5}
+              duration={10}
+              shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']}
+            />
+          )}
+          <textarea
+            rows={2}
+            className="reelup-stay-message"
+            placeholder={activePlaceholder}
+            aria-label="Your message"
+            aria-invalid={invalidField === 'message'}
+            value={message}
+            onFocus={() => setIsMessageFocused(true)}
+            onBlur={() => setIsMessageFocused(false)}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              resetErrorState();
+            }}
+            maxLength={500}
+            required
+          />
+        </div>
 
         <div className={`reelup-stay-pill${invalidField === 'email' ? ' is-invalid' : ''}`}>
+          {invalidField !== 'email' && (
+            <ShineBorder
+              borderWidth={1.5}
+              duration={10}
+              shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']}
+            />
+          )}
           <input
             type="email"
             className="reelup-stay-input"

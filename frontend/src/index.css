@@ -2,6 +2,7 @@
 
 @theme inline {
   --animate-meteor: meteor 5s linear infinite;
+  --animate-shine: shine var(--duration, 12s) infinite linear;
 
   @keyframes meteor {
     0% {
@@ -19,12 +20,32 @@
       opacity: 0;
     }
   }
+
+  @keyframes shine {
+    0% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
+  }
+}
+
+.shine-border-ring {
+  animation: shine var(--duration, 12s) infinite linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-meteor {
     animation: none;
     opacity: 0;
+  }
+
+  .shine-border-ring {
+    animation: none;
   }
 
   .spotlight-card-glow {

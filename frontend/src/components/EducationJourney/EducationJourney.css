@@ -1,10 +1,11 @@
 /* ==========================================================================
-   EDUCATION JOURNEY SECTION
-   Clean interactive timeline rail + minimal 3-card academic deck
+   EDUCATION SECTION — ASCENDING SWISS-TYPOGRAPHIC STAIRCASE
+   Clean facts only, sculptural rising steps, oversized year watermarks,
+   and smooth white-to-obsidian contrast flip on active/hover.
    ========================================================================== */
 
 .edu-section {
-  padding: 84px 0;
+  padding: 88px 0;
   background: #ffffff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   text-align: center;
@@ -12,349 +13,381 @@
 }
 
 .edu-header {
-  max-width: 680px;
-  margin: 0 auto 36px;
+  max-width: 700px;
+  margin: 0 auto 42px;
 }
 
-/* Main Stage Frame */
-.edu-stage {
-  background:
-    radial-gradient(rgba(9, 9, 11, 0.045) 1px, transparent 1px),
-    #fafafa;
-  background-size: 20px 20px;
-  border: 1px solid #e4e4e7;
-  border-radius: 26px;
-  padding: 26px;
+.edu-title-muted {
+  color: #71717a;
+  font-weight: 500;
+}
+
+/* Main Showcase Container */
+.edu-showcase {
   text-align: left;
-  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.1);
-}
-
-/* ── Top Interactive Timeline Rail ── */
-.edu-route-bar {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 22px;
-  padding: 4px 6px 0;
 }
 
-.edu-route-track {
-  position: absolute;
-  top: 15px;
-  left: calc(16.666% + 8px);
-  right: calc(16.666% + 8px);
-  height: 2px;
-  background: #e4e4e7;
-  border-radius: 9999px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.edu-route-fill {
-  height: 100%;
-  background: #09090b;
-  border-radius: 9999px;
-  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.edu-route-stop {
-  position: relative;
-  z-index: 1;
+/* ── Top Interactive Bar ── */
+.edu-topbar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px 6px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-family: inherit;
-  text-align: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.edu-route-stop:focus-visible {
-  outline: 2px solid #09090b;
-  outline-offset: 4px;
-  border-radius: 12px;
-}
-
-.edu-route-dot-wrap {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #fafafa;
-  border: 1.5px solid #d4d4d8;
+.edu-live-readout {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  transition:
-    border-color 220ms ease,
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease,
-    background-color 220ms ease;
+  gap: 10px;
 }
 
-.edu-route-dot {
+.edu-live-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #a1a1aa;
-  transition: background-color 220ms ease;
+  flex-shrink: 0;
+  transition: background-color 240ms ease;
 }
 
-.edu-route-stop.is-reached .edu-route-dot-wrap {
-  border-color: #09090b;
-  background: #ffffff;
+.edu-live-dot.accent-amber {
+  background: #f59e0b;
 }
 
-.edu-route-stop.is-reached .edu-route-dot {
-  background: #09090b;
+.edu-live-dot.accent-sky {
+  background: #0ea5e9;
 }
 
-.edu-route-stop.is-active .edu-route-dot-wrap {
-  transform: scale(1.14);
-  border-color: #09090b;
-  background: #09090b;
-  box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.08);
+.edu-live-dot.accent-lavender {
+  background: #8b5cf6;
 }
 
-.edu-route-stop.is-active.accent-amber .edu-route-dot {
-  background: #fde047;
-}
-
-.edu-route-stop.is-active.accent-sky .edu-route-dot {
-  background: #7dd3fc;
-}
-
-.edu-route-stop.is-active.accent-lavender .edu-route-dot {
-  background: #ddd6fe;
-}
-
-.edu-route-meta {
-  display: flex;
-  flex-direction: column;
+.edu-rolling-wrap {
+  position: relative;
+  height: 20px;
+  overflow: hidden;
+  display: inline-flex;
   align-items: center;
-  gap: 2px;
 }
 
-.edu-route-date {
-  font-size: 12px;
-  font-weight: 800;
+.edu-rolling-text {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  color: #71717a;
-  font-variant-numeric: tabular-nums;
-  transition: color 200ms ease;
-}
-
-.edu-route-place {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #94a3b8;
-  transition: color 200ms ease;
-}
-
-.edu-route-stop:hover .edu-route-date,
-.edu-route-stop.is-active .edu-route-date {
   color: #09090b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.edu-route-stop:hover .edu-route-place,
-.edu-route-stop.is-active .edu-route-place {
-  color: #475569;
+/* Spring-sliding Year Switcher */
+.edu-year-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
 }
 
-/* ── Minimal 3-Card Deck ── */
-.edu-deck {
+.edu-year-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #52525b;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.edu-year-tab.is-active {
+  color: #ffffff;
+}
+
+.edu-year-tab:focus-visible {
+  outline: 2px solid #09090b;
+  outline-offset: 2px;
+}
+
+.edu-year-tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #09090b;
+  z-index: 0;
+}
+
+.edu-year-tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Ascending 3-Step Staircase Grid ── */
+.edu-stairs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  align-items: stretch;
+  gap: 20px;
+  align-items: start;
 }
 
-.edu-card {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
-  border-radius: 18px;
-  padding: 22px;
-  cursor: pointer;
+/* Physical ascending elevation across the 3 chapters */
+.edu-step-card.step-1 {
+  margin-top: 64px;
+}
+
+.edu-step-card.step-2 {
+  margin-top: 32px;
+}
+
+.edu-step-card.step-3 {
+  margin-top: 0;
+}
+
+.edu-step-card {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.03);
-  transition: border-color 240ms ease, box-shadow 240ms ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 236px;
+  padding: 24px 24px 22px;
+  border-radius: 22px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  color: #09090b;
+  cursor: pointer;
+  box-shadow: 0 4px 16px -10px rgba(9, 9, 11, 0.08);
+  transition:
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    color 280ms ease,
+    box-shadow 320ms ease;
 }
 
-.edu-card::before {
-  content: '';
+.edu-step-card:focus-visible {
+  outline: 2px solid #09090b;
+  outline-offset: 3px;
+}
+
+/* Active Obsidian Contrast Flip */
+.edu-step-card.is-active {
+  background: #09090b;
+  border-color: #09090b;
+  color: #ffffff;
+  box-shadow: 0 24px 48px -20px rgba(9, 9, 11, 0.42);
+}
+
+/* Subtle top accent bar */
+.edu-step-accent-bar {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
-  z-index: 2;
   opacity: 0;
-  transition: opacity 240ms ease;
+  transition: opacity 280ms ease;
 }
 
-.edu-card.accent-amber::before {
-  background: linear-gradient(90deg, #facc15, #fb923c);
+.edu-step-card.accent-amber .edu-step-accent-bar {
+  background: linear-gradient(90deg, #fde047, #fb923c);
 }
 
-.edu-card.accent-sky::before {
-  background: linear-gradient(90deg, #38bdf8, #818cf8);
+.edu-step-card.accent-sky .edu-step-accent-bar {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8);
 }
 
-.edu-card.accent-lavender::before {
-  background: linear-gradient(90deg, #8b5cf6, #09090b);
+.edu-step-card.accent-lavender .edu-step-accent-bar {
+  background: linear-gradient(90deg, #c4b5fd, #8b5cf6);
 }
 
-.edu-card.is-active {
-  border-color: #18181b;
-  box-shadow: 0 16px 34px -16px rgba(9, 9, 11, 0.16), 0 4px 10px rgba(9, 9, 11, 0.04);
-}
-
-.edu-card.is-active::before {
+.edu-step-card.is-active .edu-step-accent-bar {
   opacity: 1;
 }
 
-.edu-card:focus-visible {
-  outline: 2px solid #09090b;
-  outline-offset: 2px;
-}
-
-/* Card Top Row */
-.edu-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.edu-card-kicker-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-
-.edu-card-num {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #09090b;
+/* Oversized Swiss Typographic Year Watermark */
+.edu-step-watermark {
+  position: absolute;
+  right: -6px;
+  bottom: -18px;
+  font-size: clamp(78px, 7.2vw, 108px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
   font-variant-numeric: tabular-nums;
+  color: rgba(9, 9, 11, 0.045);
+  pointer-events: none;
+  user-select: none;
+  transition: color 320ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.edu-card-sep {
-  font-size: 11px;
-  color: #d4d4d8;
+.edu-step-card.is-active .edu-step-watermark {
+  color: rgba(255, 255, 255, 0.085);
+  transform: translateY(-4px);
 }
 
-.edu-card-level {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #71717a;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.edu-card-year-pill {
-  flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  background: #f4f4f5;
-  color: #27272a;
-  border: 1px solid #e4e4e7;
-  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
-}
-
-.edu-card.is-active .edu-card-year-pill,
-.edu-card-year-pill.is-latest {
-  background: #09090b;
-  color: #ffffff;
-  border-color: #09090b;
-}
-
-/* Card Body */
-.edu-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.edu-card-degree {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.28;
-  letter-spacing: -0.025em;
-  color: #09090b;
-}
-
-.edu-card-school {
-  margin: 0;
-  font-size: 14.5px;
-  font-weight: 550;
-  line-height: 1.45;
-  color: #52525b;
-}
-
-/* Card Footer */
-.edu-card-footer {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px dashed #e4e4e7;
+/* Top Row */
+.edu-step-head {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 26px;
 }
 
-.edu-card-location {
+.edu-step-index {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #09090b;
+  transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+}
+
+.edu-step-card.is-active .edu-step-index {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.edu-step-level {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #71717a;
+  transition: color 260ms ease;
+}
+
+.edu-step-card.is-active .edu-step-level {
+  color: #a1a1aa;
+}
+
+/* Core Content */
+.edu-step-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.edu-step-degree {
+  margin: 0;
+  font-size: clamp(18px, 1.55vw, 21px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+
+.edu-step-institution {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #52525b;
+  transition: color 260ms ease;
+}
+
+.edu-step-card.is-active .edu-step-institution {
+  color: #d4d4d8;
+}
+
+/* Footer Meta */
+.edu-step-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12.5px;
   font-weight: 650;
-  color: #18181b;
-}
-
-.edu-card-location svg {
-  color: #71717a;
-  flex-shrink: 0;
-}
-
-.edu-card.is-active .edu-card-location svg {
-  color: #09090b;
-}
-
-.edu-card-date-inline {
-  font-size: 12px;
-  font-weight: 600;
-  color: #71717a;
+  color: #3f3f46;
   font-variant-numeric: tabular-nums;
+  transition: color 260ms ease;
+}
+
+.edu-step-card.is-active .edu-step-foot {
+  color: #e4e4e7;
+}
+
+.edu-step-dot-sep {
+  opacity: 0.45;
+}
+
+/* ── Minimal Base Elevation Progress Line ── */
+.edu-elevation-footer {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.edu-elevation-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.edu-elevation-line {
+  flex: 1;
+  height: 2px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  overflow: hidden;
+  position: relative;
+}
+
+.edu-elevation-progress {
+  display: block;
+  height: 100%;
+  background: #09090b;
+  border-radius: 9999px;
+  transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1024px) {
-  .edu-deck {
+@media (max-width: 960px) {
+  .edu-stairs {
     grid-template-columns: 1fr;
+    gap: 14px;
+    padding-left: 18px;
+    border-left: 1.5px solid #e4e4e7;
   }
 
-  .edu-card.is-active {
-    transform: none;
+  .edu-step-card.step-1,
+  .edu-step-card.step-2,
+  .edu-step-card.step-3 {
+    margin-top: 0;
+  }
+
+  .edu-step-card {
+    min-height: 182px;
   }
 }
 
@@ -364,68 +397,46 @@
   }
 
   .edu-header {
-    margin-bottom: 24px;
+    margin-bottom: 26px;
   }
 
-  .edu-stage {
-    padding: 16px;
-    border-radius: 22px;
+  .edu-topbar {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
   }
 
-  .edu-route-bar {
-    gap: 8px;
-    margin-bottom: 18px;
-    padding: 2px 0 0;
+  .edu-step-card {
+    padding: 20px 18px;
+    border-radius: 18px;
+    min-height: 168px;
   }
 
-  .edu-route-track {
-    top: 13px;
-  }
-
-  .edu-route-dot-wrap {
-    width: 22px;
-    height: 22px;
-  }
-
-  .edu-route-date {
-    font-size: 11px;
-  }
-
-  .edu-route-place {
-    font-size: 10px;
-    line-height: 1.25;
-  }
-
-  .edu-deck {
-    gap: 12px;
-  }
-
-  .edu-card {
-    padding: 18px;
-    border-radius: 16px;
-  }
-
-  .edu-card-top {
-    margin-bottom: 14px;
-  }
-
-  .edu-card-body {
+  .edu-step-head {
     margin-bottom: 18px;
   }
 
-  .edu-card-degree {
-    font-size: 17px;
+  .edu-step-main {
+    margin-bottom: 20px;
   }
 
-  .edu-card-school {
+  .edu-step-degree {
+    font-size: 17.5px;
+  }
+
+  .edu-step-institution {
     font-size: 13.5px;
+  }
+
+  .edu-step-watermark {
+    font-size: 74px;
+    bottom: -14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .edu-route-fill,
-  .edu-route-dot-wrap,
-  .edu-card {
+  .edu-step-card,
+  .edu-step-watermark,
+  .edu-elevation-progress {
     transition: none;
   }
 }

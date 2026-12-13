@@ -5,23 +5,49 @@ import './InterestsCarousel.css';
 const AUTOPLAY_INTERVAL_MS = 5000;
 const DRAG_LOCK_THRESHOLD_PX = 6;
 const SWIPE_VELOCITY_THRESHOLD = 0.35;
+const CLONE_COUNT = 2;
 
 export default function InterestsCarousel({ items }) {
   const totalSlides = items.length;
+  const useClones = totalSlides > 1;
+  const cloneOffset = useClones ? CLONE_COUNT : 0;
 
-  // Infinite loop track: [lastClone, ...items, firstClone]
+  // Infinite loop track with 2 clones on each side so side peeks never show gaps
   const trackSlides = useMemo(() => {
-    if (totalSlides <= 1) {
+    if (!useClones) {
       return items.map((item, idx) => ({ item, logicalIndex: idx, isClone: false, key: item.id }));
     }
-    return [
-      { item: items[totalSlides - 1], logicalIndex: totalSlides - 1, isClone: true, key: `${items[totalSlides - 1].id}-clone-start` },
-      ...items.map((item, idx) => ({ item, logicalIndex: idx, isClone: false, key: item.id })),
-      { item: items[0], logicalIndex: 0, isClone: true, key: `${items[0].id}-clone-end` },
-    ];
-  }, [items, totalSlides]);
 
-  const [trackIndex, setTrackIndex] = useState(totalSlides > 1 ? 1 : 0);
+    const headClones = [];
+    for (let i = CLONE_COUNT; i >= 1; i -= 1) {
+      const logicalIdx = ((totalSlides - i) % totalSlides + totalSlides) % totalSlides;
+      headClones.push({
+        item: items[logicalIdx],
+        logicalIndex: logicalIdx,
+        isClone: true,
+        key: `${items[logicalIdx].id}-clone-head-${i}`,
+      });
+    }
+
+    const tailClones = [];
+    for (let i = 0; i < CLONE_COUNT; i += 1) {
+      const logicalIdx = i % totalSlides;
+      tailClones.push({
+        item: items[logicalIdx],
+        logicalIndex: logicalIdx,
+        isClone: true,
+        key: `${items[logicalIdx].id}-clone-tail-${i}`,
+      });
+    }
+
+    return [
+      ...headClones,
+      ...items.map((item, idx) => ({ item, logicalIndex: idx, isClone: false, key: item.id })),
+      ...tailClones,
+    ];
+  }, [items, totalSlides, useClones]);
+
+  const [trackIndex, setTrackIndex] = useState(cloneOffset);
   const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -31,77 +57,81 @@ export default function InterestsCarousel({ items }) {
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const dragStateRef = useRef(null);
+  const justDraggedRef = useRef(false);
 
-  const activeIndex =
-    totalSlides <= 1 ? 0 : (((trackIndex - 1) % totalSlides) + totalSlides) % totalSlides;
+  const activeIndex = !useClones
+    ? 0
+    : (((trackIndex - cloneOffset) % totalSlides) + totalSlides) % totalSlides;
 
   const isPaused = isHovered || isDragging || isFocused;
 
   const normalizeCloneIfNeeded = useCallback(() => {
-    if (totalSlides <= 1) return trackIndex;
-    if (trackIndex === 0) {
+    if (!useClones) return trackIndex;
+    if (trackIndex < cloneOffset) {
+      const next = trackIndex + totalSlides;
       setIsTransitionEnabled(false);
-      setTrackIndex(totalSlides);
-      return totalSlides;
+      setTrackIndex(next);
+      return next;
     }
-    if (trackIndex === totalSlides + 1) {
+    if (trackIndex >= cloneOffset + totalSlides) {
+      const next = trackIndex - totalSlides;
       setIsTransitionEnabled(false);
-      setTrackIndex(1);
-      return 1;
+      setTrackIndex(next);
+      return next;
     }
     return trackIndex;
-  }, [totalSlides, trackIndex]);
+  }, [cloneOffset, totalSlides, trackIndex, useClones]);
 
   const goToSlide = useCallback(
     (logicalIdx) => {
-      if (totalSlides <= 1) return;
+      if (!useClones) return;
       const bounded = ((logicalIdx % totalSlides) + totalSlides) % totalSlides;
       setIsTransitionEnabled(true);
-      setTrackIndex(bounded + 1);
+      setTrackIndex(bounded + cloneOffset);
     },
-    [totalSlides]
+    [cloneOffset, totalSlides, useClones]
   );
 
   const goPrev = useCallback(() => {
-    if (totalSlides <= 1) return;
+    if (!useClones) return;
     setIsTransitionEnabled(true);
-    setTrackIndex((prev) => (prev <= 0 ? 0 : prev - 1));
-  }, [totalSlides]);
+    setTrackIndex((prev) => Math.max(cloneOffset - 1, prev - 1));
+  }, [cloneOffset, useClones]);
 
   const goNext = useCallback(() => {
-    if (totalSlides <= 1) return;
+    if (!useClones) return;
     setIsTransitionEnabled(true);
-    setTrackIndex((prev) => (prev >= totalSlides + 1 ? totalSlides + 1 : prev + 1));
-  }, [totalSlides]);
+    setTrackIndex((prev) => Math.min(cloneOffset + totalSlides, prev + 1));
+  }, [cloneOffset, totalSlides, useClones]);
 
   const handleTransitionEnd = (e) => {
-    if (e.target !== trackRef.current || e.propertyName !== 'transform' || totalSlides <= 1) {
+    if (e.target !== trackRef.current || e.propertyName !== 'transform' || !useClones) {
       return;
     }
-    if (trackIndex === totalSlides + 1) {
+    if (trackIndex >= cloneOffset + totalSlides) {
       setIsTransitionEnabled(false);
-      setTrackIndex(1);
-    } else if (trackIndex === 0) {
+      setTrackIndex((prev) => prev - totalSlides);
+    } else if (trackIndex < cloneOffset) {
       setIsTransitionEnabled(false);
-      setTrackIndex(totalSlides);
+      setTrackIndex((prev) => prev + totalSlides);
     }
   };
 
   useEffect(() => {
-    if (totalSlides <= 1) return undefined;
-    if (trackIndex !== 0 && trackIndex !== totalSlides + 1) return undefined;
+    if (!useClones) return undefined;
+    if (trackIndex >= cloneOffset && trackIndex < cloneOffset + totalSlides) return undefined;
 
     const fallbackTimer = window.setTimeout(() => {
       setIsTransitionEnabled(false);
       setTrackIndex((prev) => {
-        if (prev === 0) return totalSlides;
-        if (prev === totalSlides + 1) return 1;
+        if (prev < cloneOffset) return prev + totalSlides;
+        if (prev >= cloneOffset + totalSlides) return prev - totalSlides;
         return prev;
       });
     }, 520);
 
     return () => window.clearTimeout(fallbackTimer);
-  }, [totalSlides, trackIndex]);
+  }, [cloneOffset, totalSlides, trackIndex, useClones]);
 
   useEffect(() => {
     if (isTransitionEnabled || isDragging) return undefined;
@@ -118,19 +148,22 @@ export default function InterestsCarousel({ items }) {
   }, [isTransitionEnabled, isDragging]);
 
   useEffect(() => {
-    if (isPaused || totalSlides <= 1) return undefined;
+    if (isPaused || !useClones) return undefined;
     const interval = window.setInterval(() => {
       setIsTransitionEnabled(true);
-      setTrackIndex((prev) => (prev >= totalSlides + 1 ? 1 : prev + 1));
+      setTrackIndex((prev) =>
+        prev >= cloneOffset + totalSlides ? cloneOffset : prev + 1
+      );
     }, AUTOPLAY_INTERVAL_MS);
 
     return () => window.clearInterval(interval);
-  }, [isPaused, totalSlides, trackIndex]);
+  }, [cloneOffset, isPaused, totalSlides, trackIndex, useClones]);
 
   const handlePointerDown = (e) => {
-    if (totalSlides <= 1) return;
+    if (!useClones) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
 
+    justDraggedRef.current = false;
     normalizeCloneIfNeeded();
 
     dragStateRef.current = {
@@ -139,7 +172,7 @@ export default function InterestsCarousel({ items }) {
       startY: e.clientY,
       startTime: performance.now(),
       locked: false,
-      viewportWidth: viewportRef.current?.offsetWidth || 640,
+      viewportWidth: viewportRef.current?.offsetWidth || 420,
     };
   };
 
@@ -193,20 +226,32 @@ export default function InterestsCarousel({ items }) {
 
     if (!wasLocked) return;
 
+    justDraggedRef.current = true;
+    window.requestAnimationFrame(() => {
+      justDraggedRef.current = false;
+    });
+
     setIsDragging(false);
     setDragOffsetPx(0);
     setIsTransitionEnabled(true);
 
     const velocity = dx / dt;
-    const distanceThreshold = Math.min(90, viewportWidth * 0.16);
+    const distanceThreshold = Math.min(72, viewportWidth * 0.14);
 
     if (Math.abs(dx) > distanceThreshold || Math.abs(velocity) > SWIPE_VELOCITY_THRESHOLD) {
       if (dx < 0) {
-        setTrackIndex((prev) => Math.min(totalSlides + 1, prev + 1));
+        setTrackIndex((prev) => Math.min(cloneOffset + totalSlides, prev + 1));
       } else {
-        setTrackIndex((prev) => Math.max(0, prev - 1));
+        setTrackIndex((prev) => Math.max(cloneOffset - 1, prev - 1));
       }
     }
+  };
+
+  const handlePeekSelect = (slideTrackIdx) => {
+    if (justDraggedRef.current || isDragging || !useClones) return;
+    if (slideTrackIdx === trackIndex) return;
+    setIsTransitionEnabled(true);
+    setTrackIndex(slideTrackIdx);
   };
 
   const handleKeyDown = (e) => {
@@ -249,19 +294,25 @@ export default function InterestsCarousel({ items }) {
           ref={trackRef}
           className={`interests-carousel-track${isTransitionEnabled ? ' is-animated' : ''}`}
           style={{
-            transform: `translate3d(calc(${-trackIndex * 100}% + ${dragOffsetPx}px), 0, 0)`,
+            transform: `translate3d(calc(${-trackIndex} * (var(--interest-card-w) + var(--interest-card-gap)) + ${dragOffsetPx}px), 0, 0)`,
           }}
           onTransitionEnd={handleTransitionEnd}
         >
-          {trackSlides.map((slide) => (
-            <div key={slide.key} className="interests-carousel-slide">
-              <InterestCard
-                item={slide.item}
-                index={slide.logicalIndex}
-                isClone={slide.isClone}
-              />
-            </div>
-          ))}
+          {trackSlides.map((slide, slideTrackIdx) => {
+            const isActive = slideTrackIdx === trackIndex;
+            return (
+              <div key={slide.key} className="interests-carousel-slide">
+                <InterestCard
+                  item={slide.item}
+                  index={slide.logicalIndex}
+                  total={totalSlides}
+                  isActive={isActive}
+                  isClone={slide.isClone}
+                  onSelect={() => handlePeekSelect(slideTrackIdx)}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -311,4 +362,3 @@ export default function InterestsCarousel({ items }) {
     </div>
   );
 }
-

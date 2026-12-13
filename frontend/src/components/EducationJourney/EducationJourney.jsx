@@ -1,164 +1,178 @@
 import React, { useState } from 'react';
-import { SpotlightCard } from '@/components/ui/spotlight-card';
+import { AnimatePresence, motion } from 'motion/react';
 import './EducationJourney.css';
 
-const SPOTLIGHT_BY_ACCENT = {
-  amber: 'rgba(250, 204, 21, 0.16)',
-  sky: 'rgba(56, 189, 248, 0.14)',
-  lavender: 'rgba(139, 92, 246, 0.14)',
-};
-
-const EDUCATION_MILESTONES = [
+const EDUCATION_STEPS = [
   {
     id: 'see-souvenir',
-    chapter: '01',
+    step: '01',
+    shortYear: "'20",
+    yearTab: '2020',
     level: 'Secondary Education',
     degree: 'SEE',
     institution: 'Shree Souvenir Boarding School',
-    shortName: 'Souvenir School',
     location: 'Nuwakot',
     date: '2020',
     accent: 'amber',
   },
   {
     id: 'plus2-nist',
-    chapter: '02',
+    step: '02',
+    shortYear: "'22",
+    yearTab: '2022',
     level: 'Higher Secondary',
     degree: '10+2 in Science',
     institution: 'National School of Sciences (NIST)',
-    shortName: 'NIST',
     location: 'Kathmandu',
     date: 'Apr 2022',
     accent: 'sky',
   },
   {
     id: 'bsc-softwarica',
-    chapter: '03',
-    level: 'Undergraduate Degree',
+    step: '03',
+    shortYear: "'26",
+    yearTab: '2026',
+    level: 'Undergraduate',
     degree: 'Bachelor of Science (Hons) in Computing',
     institution: 'Softwarica College of IT & E-Commerce',
-    shortName: 'Softwarica',
     location: 'Kathmandu',
     date: 'Feb 2026',
     accent: 'lavender',
-    isLatest: true,
   },
 ];
 
 export default function EducationJourney() {
-  const [activeIndex, setActiveIndex] = useState(EDUCATION_MILESTONES.length - 1);
-
-  const progressPercent =
-    EDUCATION_MILESTONES.length > 1
-      ? (activeIndex / (EDUCATION_MILESTONES.length - 1)) * 100
-      : 100;
+  const [activeIndex, setActiveIndex] = useState(EDUCATION_STEPS.length - 1);
+  const activeStep = EDUCATION_STEPS[activeIndex];
 
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setActiveIndex((prev) => (prev === 0 ? EDUCATION_MILESTONES.length - 1 : prev - 1));
+      setActiveIndex((prev) => (prev === 0 ? EDUCATION_STEPS.length - 1 : prev - 1));
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setActiveIndex((prev) => (prev === EDUCATION_MILESTONES.length - 1 ? 0 : prev + 1));
+      setActiveIndex((prev) => (prev === EDUCATION_STEPS.length - 1 ? 0 : prev + 1));
     }
   };
 
   return (
-    <div className="edu-stage" onKeyDown={handleKeyDown}>
-      {/* Interactive Timeline Rail */}
-      <div className="edu-route-bar" role="tablist" aria-label="Academic timeline">
-        <div className="edu-route-track" aria-hidden="true">
-          <div className="edu-route-fill" style={{ width: `${progressPercent}%` }} />
+    <div className="edu-showcase" onKeyDown={handleKeyDown}>
+      {/* Top Interactive Bar: Live Rolling Year Readout + Spring-Sliding Year Switcher */}
+      <div className="edu-topbar">
+        <div className="edu-live-readout" aria-live="polite">
+          <span className={`edu-live-dot accent-${activeStep.accent}`} aria-hidden="true" />
+          <div className="edu-rolling-wrap">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={activeStep.id}
+                className="edu-rolling-text"
+                initial={{ y: 14, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -14, opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {activeStep.date} · {activeStep.location}
+              </motion.span>
+            </AnimatePresence>
+          </div>
         </div>
 
-        {EDUCATION_MILESTONES.map((item, idx) => {
+        <div className="edu-year-switcher" role="tablist" aria-label="Select education milestone">
+          {EDUCATION_STEPS.map((item, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`edu-year-tab${isActive ? ' is-active' : ''}`}
+                onClick={() => setActiveIndex(idx)}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="eduYearTabPill"
+                    className="edu-year-tab-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span className="edu-year-tab-label">{item.yearTab}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Ascending 3-Step Typographic Staircase */}
+      <div className="edu-stairs">
+        {EDUCATION_STEPS.map((item, idx) => {
           const isActive = idx === activeIndex;
-          const isReached = idx <= activeIndex;
 
           return (
-            <button
+            <motion.article
               key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-controls={`edu-panel-${item.id}`}
-              className={`edu-route-stop accent-${item.accent}${isActive ? ' is-active' : ''}${isReached ? ' is-reached' : ''}`}
+              className={`edu-step-card step-${idx + 1} accent-${item.accent}${isActive ? ' is-active' : ''}`}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.56,
+                delay: idx * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={{
+                y: -6,
+                transition: { type: 'spring', stiffness: 360, damping: 24 },
+              }}
               onClick={() => setActiveIndex(idx)}
+              onMouseEnter={() => setActiveIndex(idx)}
+              onFocus={() => setActiveIndex(idx)}
+              tabIndex={0}
+              aria-current={isActive ? 'step' : undefined}
             >
-              <span className="edu-route-dot-wrap" aria-hidden="true">
-                <span className="edu-route-dot" />
+              {/* Subtle accent edge bar */}
+              <span className="edu-step-accent-bar" aria-hidden="true" />
+
+              {/* Oversized Swiss typographic year watermark */}
+              <span className="edu-step-watermark" aria-hidden="true">
+                {item.shortYear}
               </span>
-              <span className="edu-route-meta">
-                <span className="edu-route-date">{item.date}</span>
-                <span className="edu-route-place">
-                  {item.shortName} · {item.location}
-                </span>
-              </span>
-            </button>
+
+              {/* Top Row: Step Number + Level */}
+              <div className="edu-step-head">
+                <span className="edu-step-index">{item.step}</span>
+                <span className="edu-step-level">{item.level}</span>
+              </div>
+
+              {/* Core Facts Only: Degree + Institution */}
+              <div className="edu-step-main">
+                <h3 className="edu-step-degree">{item.degree}</h3>
+                <p className="edu-step-institution">{item.institution}</p>
+              </div>
+
+              {/* Bottom Meta Row: Location + Date */}
+              <div className="edu-step-foot">
+                <span className="edu-step-loc">{item.location}</span>
+                <span className="edu-step-dot-sep" aria-hidden="true">·</span>
+                <span className="edu-step-date">{item.date}</span>
+              </div>
+            </motion.article>
           );
         })}
       </div>
 
-      {/* Minimal 3-Card Academic Deck */}
-      <div className="edu-deck">
-        {EDUCATION_MILESTONES.map((item, idx) => {
-          const isActive = idx === activeIndex;
-
-          return (
-            <SpotlightCard
-              as="article"
-              key={item.id}
-              index={idx}
-              id={`edu-panel-${item.id}`}
-              spotlightColor={SPOTLIGHT_BY_ACCENT[item.accent]}
-              className={`edu-card accent-${item.accent}${isActive ? ' is-active' : ''}`}
-              onClick={() => setActiveIndex(idx)}
-              onMouseEnter={() => setActiveIndex(idx)}
-              tabIndex={0}
-              onFocus={() => setActiveIndex(idx)}
-              aria-current={isActive ? 'step' : undefined}
-            >
-              <div className="edu-card-top">
-                <div className="edu-card-kicker-group">
-                  <span className="edu-card-num">{item.chapter}</span>
-                  <span className="edu-card-sep">—</span>
-                  <span className="edu-card-level">{item.level}</span>
-                </div>
-
-                <span className={`edu-card-year-pill${item.isLatest ? ' is-latest' : ''}`}>
-                  {item.date}
-                </span>
-              </div>
-
-              <div className="edu-card-body">
-                <h3 className="edu-card-degree">{item.degree}</h3>
-                <p className="edu-card-school">{item.institution}</p>
-              </div>
-
-              <div className="edu-card-footer">
-                <span className="edu-card-location">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  <span>{item.location}</span>
-                </span>
-
-                <span className="edu-card-date-inline">{item.date}</span>
-              </div>
-            </SpotlightCard>
-          );
-        })}
+      {/* Minimal Base Elevation Line */}
+      <div className="edu-elevation-footer" aria-hidden="true">
+        <span className="edu-elevation-tag">Nuwakot</span>
+        <span className="edu-elevation-line">
+          <span
+            className="edu-elevation-progress"
+            style={{
+              width: `${((activeIndex + 1) / EDUCATION_STEPS.length) * 100}%`,
+            }}
+          />
+        </span>
+        <span className="edu-elevation-tag">Kathmandu</span>
       </div>
     </div>
   );

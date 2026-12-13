@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './PlayingCardDeck.css';
-import { playDialClick, unlockDialAudio } from '../../lib/dialSound';
 
 // Custom curated artwork from src/Landingcard
 import cardImg1 from '../../Landingcard/download (4).jpg';
@@ -143,19 +142,10 @@ export default function PlayingCardDeck() {
   });
 
   const dialOffsetRef = useRef(CENTER_INDEX);
-  const lastDetentRef = useRef(CENTER_INDEX);
   const snapAnimRef = useRef(null);
   const mobileSpreadAnimRef = useRef(null);
   const dragRef = useRef(null);
   const justDraggedRef = useRef(false);
-
-  const checkDetentClick = useCallback((nextOffset, speed = 0.5) => {
-    const nextDetent = Math.round(nextOffset);
-    if (nextDetent !== lastDetentRef.current) {
-      lastDetentRef.current = nextDetent;
-      playDialClick(speed);
-    }
-  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -245,7 +235,6 @@ export default function PlayingCardDeck() {
       if (Math.abs(distance) < 0.002) {
         const clean = normalizeOffset(Math.round(targetUnwrapped));
         dialOffsetRef.current = clean;
-        lastDetentRef.current = Math.round(clean);
         setDialOffset(clean);
         return;
       }
@@ -257,9 +246,7 @@ export default function PlayingCardDeck() {
         // Smooth cubic ease-out detent settle
         const eased = 1 - Math.pow(1 - t, 3);
         const current = from + distance * eased;
-        const speedNorm = Math.min(1, Math.abs(distance) * (1 - t) * 0.65);
         dialOffsetRef.current = current;
-        checkDetentClick(current, speedNorm);
         setDialOffset(current);
 
         if (t < 1) {
@@ -268,27 +255,24 @@ export default function PlayingCardDeck() {
           snapAnimRef.current = null;
           const settled = normalizeOffset(Math.round(targetUnwrapped));
           dialOffsetRef.current = settled;
-          lastDetentRef.current = Math.round(settled);
           setDialOffset(settled);
         }
       };
 
       snapAnimRef.current = window.requestAnimationFrame(step);
     },
-    [checkDetentClick, stopSnapAnimation]
+    [stopSnapAnimation]
   );
 
   const handlePointerDown = (e) => {
     if (!isMobileDial) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
 
-    unlockDialAudio();
     justDraggedRef.current = false;
     stopSnapAnimation();
     stopMobileSpreadAnimation();
     setMobileSpreadProgress(1);
     setSpreadPhase('done');
-    lastDetentRef.current = Math.round(dialOffsetRef.current);
 
     dragRef.current = {
       pointerId: e.pointerId,
@@ -339,9 +323,7 @@ export default function PlayingCardDeck() {
     drag.lastTime = now;
 
     const nextOffset = drag.startOffset - dx / DRAG_PX_PER_STEP;
-    const speedNorm = Math.min(1, Math.abs(drag.velocityPxPerMs) * 1.1);
     dialOffsetRef.current = nextOffset;
-    checkDetentClick(nextOffset, speedNorm);
     setDialOffset(nextOffset);
   };
 
@@ -378,8 +360,6 @@ export default function PlayingCardDeck() {
   const handleCardTap = (rel) => {
     if (!isMobileDial || isDragging || justDraggedRef.current) return;
     if (Math.abs(rel) < 0.1) return;
-    unlockDialAudio();
-    lastDetentRef.current = Math.round(dialOffsetRef.current);
     animateDialTo(dialOffsetRef.current + rel);
   };
 

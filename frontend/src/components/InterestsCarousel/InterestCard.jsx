@@ -1,19 +1,28 @@
 import React from 'react';
 
-export default function InterestCard({ item, index, isClone = false }) {
+export default function InterestCard({
+  item,
+  index,
+  total = 6,
+  isActive = false,
+  isClone = false,
+  onSelect,
+}) {
   const formattedNumber = String(index + 1).padStart(2, '0');
+  const formattedTotal = String(total).padStart(2, '0');
 
   return (
     <article
-      className="reelup-interest-card"
+      className={`reelup-interest-card${isActive ? ' is-active' : ' is-peek'}`}
       aria-hidden={isClone || undefined}
       onDragStart={(e) => e.preventDefault()}
+      onClick={!isActive && onSelect ? onSelect : undefined}
     >
-      {/* Left Image / Illustration Container (Matches original 240x280 slot) */}
+      {/* Crisp Top Photo Frame */}
       <div
-        className={`reelup-interest-media${item.image ? ' has-image' : ''}`}
+        className="reelup-interest-media"
         data-illustration-slot={item.id}
-        aria-label={`${item.title} illustration`}
+        aria-label={`${item.title} photo`}
       >
         {item.image ? (
           <img
@@ -21,34 +30,32 @@ export default function InterestCard({ item, index, isClone = false }) {
             alt={item.title}
             className="reelup-interest-media-img"
             loading="lazy"
+            draggable={false}
           />
         ) : (
           <div className="reelup-interest-media-inner">
             <span className="reelup-interest-media-num">{formattedNumber}</span>
-            <span className="reelup-interest-media-label">Illustration</span>
           </div>
         )}
+
+        <span className="reelup-interest-index-pill" aria-hidden="true">
+          {formattedNumber} / {formattedTotal}
+        </span>
       </div>
 
-      {/* Middle Main Content Area */}
-      <div className="reelup-interest-main">
-        <div className="reelup-interest-header">
-          <span className="reelup-interest-number">{formattedNumber} —</span>
-          <h3 className="reelup-interest-title">{item.title}</h3>
-        </div>
-
+      {/* Clean Compact Editorial Body */}
+      <div className="reelup-interest-body">
+        <h3 className="reelup-interest-title">{item.title}</h3>
         <p className="reelup-interest-desc">{item.description}</p>
-      </div>
 
-      {/* Right Softly Coloured Information Panel (Exact #ede9fe panel + dividers) */}
-      <div className="reelup-interest-panel">
-        {item.highlights.map((highlight) => (
-          <div key={highlight} className="reelup-interest-panel-item">
-            <div className="reelup-interest-panel-text">{highlight}</div>
-          </div>
-        ))}
+        <div className="reelup-interest-tags">
+          {item.highlights.map((highlight) => (
+            <span key={highlight} className="reelup-interest-tag">
+              {highlight}
+            </span>
+          ))}
+        </div>
       </div>
     </article>
   );
 }
-

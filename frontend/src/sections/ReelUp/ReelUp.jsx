@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import './ReelUp.css';
 import PlayingCardDeck from '../../components/PlayingCardDeck/PlayingCardDeck';
@@ -20,7 +20,34 @@ import fishingImg from '../../assets/interest/fishing.jpg';
 import photographyImg from '../../assets/interest/photography.jpg';
 import chessImg from '../../assets/interest/chess.jpg';
 import collectingImg from '../../assets/interest/collectiongandexploring.jpg';
+import filmmakingImg from '../../assets/interest/filmmaking.jpg';
 import aayushAvatarImg from '../../assets/aayush-about-avatar.jpg';
+import lanyardFrontImg from '../../assets/3dimage/front.jpg';
+import lanyardBackImg from '../../assets/3dimage/back.jpg';
+
+const Lanyard = lazy(() => import('../../components/Lanyard/Lanyard'));
+
+class LanyardErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error) {
+    console.error('Lanyard 3D error:', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback || null;
+    }
+    return this.props.children;
+  }
+}
 // import { MusicPlayer } from '../../components/ui/music-player';
 
 // 4 Minimal Editorial Portfolio Categories
@@ -331,6 +358,13 @@ const PERSONAL_INTERESTS = [
     image: photographyImg,
   },
   {
+    id: 'filmmaking',
+    title: 'Filmmaking',
+    description: 'Every good angle suddenly feels like an opening scene. Half my ideas start as a random shot in my head.',
+    highlights: ['Storytelling', 'Editing & cuts', 'Absolute cinema'],
+    image: filmmakingImg,
+  },
+  {
     id: 'chess',
     title: 'Chess',
     description: "I like thinking a few moves ahead. Doesn't mean those moves are always good.",
@@ -430,6 +464,9 @@ function BrandLogoMark({ id }) {
   }
 }
 
+const CV_FILE_URL = '/docs/Aayush_Shrestha_CV.pdf';
+const CV_DOWNLOAD_NAME = 'Aayush_Shrestha_CV.pdf';
+
 const HERO_QUOTES = [
   'I surely believe that ordinary people can create extraordinary things.',
 ];
@@ -448,6 +485,16 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [quoteIndex, setQuoteIndex] = useState(0);
+  const [showLanyard, setShowLanyard] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 981px)').matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 981px)');
+    const handleChange = (e) => setShowLanyard(e.matches);
+    mq.addEventListener?.('change', handleChange);
+    return () => mq.removeEventListener?.('change', handleChange);
+  }, []);
 
   useEffect(() => {
     if (HERO_QUOTES.length <= 1) return undefined;
@@ -600,11 +647,28 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               Let&apos;s Talk
             </button>
             <a
-              href="#eco-products"
-              className="reelup-btn-primary"
-              onClick={(e) => scrollToSection(e, ['#work', '#eco-products'])}
+              href={CV_FILE_URL}
+              download={CV_DOWNLOAD_NAME}
+              className="reelup-btn-primary reelup-cv-btn"
+              aria-label="Download Aayush Shrestha CV (PDF)"
             >
-              Explore Work
+              <svg
+                className="reelup-cv-icon"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download CV</span>
             </a>
             <button
               type="button"
@@ -877,68 +941,104 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          4. INTRO SECTION (Exact Recreation of Reference)
-          Avatar → "Hi, I'm Oguz 🤘" → "Building digital products..." → Bio
+          4. ABOUT / INTRO SECTION + INTERACTIVE 3D LANYARD ID CARD
       ───────────────────────────────────────────────────────────── */}
-      <section className="oguz-intro-section">
+      <section id="about" className="oguz-intro-section">
         <div className="oguz-intro-container">
-          {/* Portrait Avatar */}
-          <div className="oguz-avatar-wrapper">
-            <img
-              src={aayushAvatarImg}
-              alt="Aayush Shrestha"
-              className="oguz-avatar-img"
-            />
-          </div>
-
-          {/* Friendly Greeting */}
-          <div className="oguz-greeting">
-            <span>Hi, I'm Aayush</span>
-            <span className="oguz-greeting-emoji" role="img" aria-label="waving hand">👋</span>
-          </div>
-
-          {/* Large Bold Headline */}
-          <h2 className="oguz-headline">
-            <BlurText text="Designing" delay={0.02} />{' '}
-            <span className="oguz-digital-wrapper">
-              <BlurText text="things," delay={0.08} />
-              <svg
-                className="oguz-digital-underline"
-                viewBox="0 0 100 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 11 C 30 2, 70 2, 98 9"
-                  stroke="#bfe5f7"
-                  strokeWidth="5"
-                  strokeLinecap="round"
+          <div className="oguz-about-grid">
+            {/* Left Column: Portrait, Greeting, Headline, Bio & Quote */}
+            <div className="oguz-about-content">
+              {/* Portrait Avatar */}
+              <div className="oguz-avatar-wrapper">
+                <img
+                  src={aayushAvatarImg}
+                  alt="Aayush Shrestha"
+                  className="oguz-avatar-img"
                 />
-              </svg>
-            </span>
-            <br />
-            <BlurText text="building things, and" delay={0.14} />
-            <br />
-            <BlurText text="figuring things out." delay={0.28} />
-          </h2>
+              </div>
 
-          {/* Subtitle / Bio Description */}
-          <RevealUp delay={0.22} y={14}>
-            <p className="oguz-description">
-              I&apos;m a creative developer and designer in Nepal.<br />
-              I work across UI/UX, web, and visual experiments,<br />
-              photography, and new ideas.
-            </p>
-          </RevealUp>
+              {/* Friendly Greeting */}
+              <div className="oguz-greeting">
+                <span>Hi, I'm Aayush</span>
+                <span className="oguz-greeting-emoji" role="img" aria-label="waving hand">👋</span>
+              </div>
 
-          {/* Auto-Rotating Minimal Quote Line */}
-          <p className="oguz-intro-quote" aria-live="polite">
-            <span key={quoteIndex} className="oguz-intro-quote-text">
-              &ldquo;{HERO_QUOTES[quoteIndex]}&rdquo;
-            </span>
-          </p>
+              {/* Large Bold Headline */}
+              <h2 className="oguz-headline">
+                <BlurText text="Designing" delay={0.02} />{' '}
+                <span className="oguz-digital-wrapper">
+                  <BlurText text="things," delay={0.08} />
+                  <svg
+                    className="oguz-digital-underline"
+                    viewBox="0 0 100 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 11 C 30 2, 70 2, 98 9"
+                      stroke="#bfe5f7"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+                <br />
+                <BlurText text="building things, and" delay={0.14} />
+                <br />
+                <BlurText text="figuring things out." delay={0.28} />
+              </h2>
+
+              {/* Subtitle / Bio Description */}
+              <RevealUp delay={0.22} y={14}>
+                <p className="oguz-description">
+                  I&apos;m a creative developer and designer in Nepal.<br />
+                  I work across UI/UX, web, and visual experiments,<br />
+                  photography, and new ideas.
+                </p>
+              </RevealUp>
+
+              {/* Auto-Rotating Minimal Quote Line */}
+              <p className="oguz-intro-quote" aria-live="polite">
+                <span key={quoteIndex} className="oguz-intro-quote-text">
+                  &ldquo;{HERO_QUOTES[quoteIndex]}&rdquo;
+                </span>
+              </p>
+            </div>
+
+            {/* Right Column: Interactive 3D Physics Lanyard ID Pass (Desktop only) */}
+            {showLanyard && (
+              <div className="oguz-lanyard-stage" aria-label="Interactive 3D ID Pass">
+                <LanyardErrorBoundary>
+                  <Suspense fallback={<div className="oguz-lanyard-loading" aria-hidden="true" />}>
+                    <Lanyard
+                      position={[0, 0, 14]}
+                      gravity={[0, -40, 0]}
+                      fov={20}
+                      transparent={true}
+                      lanyardWidth={1}
+                      wrapperClassName="oguz-lanyard-canvas"
+                      wrapperStyle={{
+                        position: 'absolute',
+                        inset: 0,
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                      frontImage={lanyardFrontImg}
+                      backImage={lanyardBackImg}
+                    />
+                  </Suspense>
+                </LanyardErrorBoundary>
+                <span className="oguz-lanyard-hint" aria-hidden="true">
+                  Drag &amp; swing the ID card ↻
+                </span>
+              </div>
+            )}
+          </div>
 
           {/* Two-column Social Strip: Portfolio ("My Very Own") separated from Personal ("Find Me On") */}
           <div className="oguz-socials-strip">
@@ -952,23 +1052,28 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                   className="oguz-my-own-link"
                   aria-label={`Visit ${INSTAGRAM_PROFILE.handle} on Instagram`}
                 >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="2" y="2" width="20" height="20" rx="5.5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                  <span className="oguz-my-own-handle">{INSTAGRAM_PROFILE.handle}</span>
-                  <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                  <span className="oguz-link-left">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="2" y="2" width="20" height="20" rx="5.5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span className="oguz-my-own-handle">{INSTAGRAM_PROFILE.handle}</span>
+                  </span>
+                  <span className="oguz-link-right">
+                    <span className="oguz-agency-tag oguz-mobile-only-tag">Videos</span>
+                    <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                  </span>
                 </a>
 
                 <a
@@ -979,24 +1084,28 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                   aria-label={`Visit ${AGENCY_PROFILE.handle} agency on Instagram (${AGENCY_PROFILE.description})`}
                   title={AGENCY_PROFILE.description}
                 >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="2" y="2" width="20" height="20" rx="5.5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                  <span className="oguz-my-own-handle">{AGENCY_PROFILE.handle}</span>
-                  <span className="oguz-agency-tag">{AGENCY_PROFILE.label}</span>
-                  <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                  <span className="oguz-link-left">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="2" y="2" width="20" height="20" rx="5.5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span className="oguz-my-own-handle">{AGENCY_PROFILE.handle}</span>
+                  </span>
+                  <span className="oguz-link-right">
+                    <span className="oguz-agency-tag">{AGENCY_PROFILE.label}</span>
+                    <span className="oguz-my-own-arrow" aria-hidden="true">↗</span>
+                  </span>
                 </a>
               </div>
             </div>
@@ -1179,7 +1288,10 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           <div className="edu-header">
             <span className="reelup-section-badge">EDUCATION</span>
             <h2 id="education-heading" className="reelup-section-title">
-              <BlurText text="Academic Journey" />
+              <span className="edu-title-muted">
+                <BlurText text="Where I've" delay={0.02} />
+              </span>{' '}
+              <BlurText text="Studied" delay={0.14} />
             </h2>
           </div>
 
@@ -1511,6 +1623,11 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             <div className="reelup-footer-col reelup-footer-connect">
               <div className="reelup-footer-col-title">Connect</div>
               <ul className="reelup-footer-links reelup-footer-connect-links">
+                <li>
+                  <a href={CV_FILE_URL} download={CV_DOWNLOAD_NAME}>
+                    Download CV ↓
+                  </a>
+                </li>
                 <li>
                   <a href={`mailto:${CONTACT_EMAIL}`}>
                     {CONTACT_EMAIL}
