@@ -10,10 +10,8 @@ import {
   FileText,
   Gauge,
   GraduationCap,
-  Image as ImageIcon,
   ImageOff,
   Layers,
-  Loader2,
   Lock,
   RefreshCw,
   Server,
@@ -26,6 +24,8 @@ import {
   X,
   CheckCircle2,
 } from 'lucide-react';
+import { LoaderOne } from '@/components/ui/loader';
+import ProjectMediaPlaceholder from '../ProjectMediaPlaceholder/ProjectMediaPlaceholder';
 import './WebProjectDetailOverlay.css';
 
 function GitHubMark() {
@@ -192,15 +192,7 @@ function ProjectPreviewMedia({ images }) {
   if (!currentImage || effectiveStatus === 'empty') {
     return (
       <div className="web-overlay-media-frame web-overlay-media-frame--empty">
-        <div className="web-overlay-media-state" role="status" aria-label="No project preview image available yet">
-          <div className="web-overlay-media-icon-wrap">
-            <ImageIcon size={22} strokeWidth={1.5} />
-          </div>
-          <p className="web-overlay-media-state-title">Preview Image Coming Soon</p>
-          <p className="web-overlay-media-state-sub">
-            Add project screenshots to display them here.
-          </p>
-        </div>
+        <ProjectMediaPlaceholder />
       </div>
     );
   }
@@ -210,9 +202,7 @@ function ProjectPreviewMedia({ images }) {
       <div className="web-overlay-media-frame">
         {effectiveStatus === 'loading' && (
           <div className="web-overlay-media-state web-overlay-media-state--overlay" role="status" aria-label="Loading preview image">
-            <div className="web-overlay-media-icon-wrap">
-              <Loader2 size={20} strokeWidth={1.75} className="web-overlay-spinner" />
-            </div>
+            <LoaderOne />
             <p className="web-overlay-media-state-sub">Loading preview…</p>
           </div>
         )}
@@ -499,17 +489,6 @@ export default function WebProjectDetailOverlay({
                   className="web-overlay-secondary-btn"
                 >
                   <span>Live Preview</span>
-                  <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              )}
-              {project.demoUrl && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="web-overlay-secondary-btn"
-                >
-                  <span>Watch Demo</span>
                   <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
                 </a>
               )}

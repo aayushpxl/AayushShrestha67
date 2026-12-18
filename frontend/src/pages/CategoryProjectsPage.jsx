@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { CATEGORY_PAGE_DATA } from '../data/categoryProjects';
 import WebProjectDetailOverlay from '../components/WebProjectDetailOverlay/WebProjectDetailOverlay';
+import ProjectMediaPlaceholder from '../components/ProjectMediaPlaceholder/ProjectMediaPlaceholder';
+import ProjectImage from '../components/ProjectMediaPlaceholder/ProjectImage';
 import './UIUXPage.css';
 
 function parseDetailItem(item) {
@@ -189,19 +191,16 @@ export default function CategoryProjectsPage({
               >
                 <div className="uiux-card-media">
                   {imgSrc ? (
-                    <img
+                    <ProjectImage
                       src={imgSrc}
                       alt={imgAlt}
                       className="uiux-card-image"
                       loading="lazy"
+                      compact
                     />
                   ) : (
-                    <div className="uiux-card-typographic-preview">
-                      <span className="uiux-type-badge">
-                        {project.projectType || project.category}
-                      </span>
-                      <span className="uiux-type-title">{project.title}</span>
-                      <span className="uiux-type-tools">{project.tools}</span>
+                    <div className="uiux-card-loading-preview">
+                      <ProjectMediaPlaceholder compact />
                     </div>
                   )}
                   <div className="uiux-card-overlay">
@@ -440,7 +439,7 @@ export default function CategoryProjectsPage({
                   {selectedProject.images?.map((img, idx) => (
                     <figure key={idx} className="uiux-artboard-frame">
                       <div className="uiux-artboard-canvas">
-                        <img
+                        <ProjectImage
                           src={img.url}
                           alt={img.alt}
                           className="uiux-artboard-image"
@@ -455,6 +454,14 @@ export default function CategoryProjectsPage({
                       )}
                     </figure>
                   ))}
+
+                  {!selectedProject.images?.length && !selectedProject.video && (
+                    <figure className="uiux-artboard-frame">
+                      <div className="uiux-artboard-canvas uiux-artboard-loading-preview">
+                        <ProjectMediaPlaceholder key={selectedProject.id} />
+                      </div>
+                    </figure>
+                  )}
 
                   {selectedProject.sections?.length > 0 && (
                     <div className="uiux-detail-sheet">

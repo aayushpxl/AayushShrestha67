@@ -9,6 +9,10 @@ import fitnessImg2 from '../assets/uiuxfolder/FitnessAPP/Frame 8.png';
 import khanaBanamWebImg from '../assets/uiuxfolder/KhanaBanam/Frame 34.png';
 import khanaBanamAppImg from '../assets/uiuxfolder/KhanaBanamAPP/Group 336.png';
 import everestTravelImg from '../assets/uiuxfolder/everestTravel/Group 335 (1).png';
+import sajiloOnboardingImg from '../assets/uiuxfolder/sajiloGaadi/01-onboarding.jpg';
+import sajiloProfileFlowsImg from '../assets/uiuxfolder/sajiloGaadi/02-profile-and-flows.jpg';
+import sajiloLandscapeFlowsImg from '../assets/uiuxfolder/sajiloGaadi/03-landscape-flows.png';
+import sajiloOverviewImg from '../assets/uiuxfolder/sajiloGaadi/04-system-overview.jpg';
 
 export const uiuxProjects = [
   {
@@ -152,13 +156,14 @@ export const uiuxProjects = [
   {
     id: 'sajilo-gaadi',
     title: 'Sajilo Gaadi',
-    category: 'UI/UX Design',
+    category: 'UI/UX Design / Freelance Project',
     subCategory: 'Mobility & Transportation Platform',
-    projectType: 'Client Project',
+    projectType: 'Freelance Project',
     role: 'UI/UX Designer',
     tools: 'Figma, Auto Layout',
     duration: 'July – September 2026',
     year: '2026',
+    figmaUrl: 'https://www.figma.com/design/MUckJS5bS6xAklQm814Yij/SajiloGaadi?node-id=7-112&p=f&t=BT4rUiaqwjKO75cY-0',
     description:
       'Sajilo Gaadi is a mobility and transportation platform built to bring multiple transportation services into a single application. I worked on redesigning the existing interface to strengthen visual hierarchy, colour consistency, button styling, alignment, and overall visual direction across iPhone and iPad layouts.',
     highlightsTitle: 'Contributions',
@@ -171,6 +176,27 @@ export const uiuxProjects = [
       'Iterated and refined screens directly based on client feedback.',
     ],
     cover: null,
-    images: [],
+    images: [
+      {
+        url: sajiloOnboardingImg,
+        alt: 'Sajilo Gaadi mobile onboarding screens',
+        caption: 'Mobile Onboarding — Welcome, Easy Booking & Driven by Excellence',
+      },
+      {
+        url: sajiloProfileFlowsImg,
+        alt: 'Sajilo Gaadi profile, driver verification, ride history, saved places, and privacy screens',
+        caption: 'User Profile, Driver Verification, Ride History & Security Flows',
+      },
+      {
+        url: sajiloLandscapeFlowsImg,
+        alt: 'Sajilo Gaadi iPad and tablet landscape interface screens',
+        caption: 'Responsive Landscape & Tablet Flows (Figma Auto Layout)',
+      },
+      {
+        url: sajiloOverviewImg,
+        alt: 'Sajilo Gaadi complete Figma canvas across mobile, tablet, dark mode, and landscape layouts',
+        caption: 'Complete Multi-Device Architecture — Mobile, TabletRatio & Landscape',
+      },
+    ],
   },
 ];

@@ -1,10 +1,22 @@
 // ─── Portfolio Category Pages & Project Listings ─────────────────────────────
 import myKitchenImg from '../assets/uiuxfolder/mykithcen/my kitchen.png';
+import myKitchenHeroImg from '../assets/my-kitchen/01-hero-landing.jpg';
+import myKitchenRecipesImg from '../assets/my-kitchen/02-top-choices-and-search.jpg';
+import myKitchenPlannerImg from '../assets/my-kitchen/03-meal-planner.jpg';
+import myKitchenLoginImg from '../assets/my-kitchen/04-login-auth.jpg';
+import myKitchenFlowsImg from '../assets/my-kitchen/05-figma-user-flows.jpg';
 import pixelPatternImg from '../assets/pixel-pattern/pixel-pattern-illustration.jpg';
 import khanaBanamAndroidImg from '../assets/khana-banam/khana-banam-app.jpg';
 import gadiKhojLandingImg from '../assets/gadi-khoj/gadi-khoj-landing.jpg';
 import gadiKhojVehiclesImg from '../assets/gadi-khoj/gadi-khoj-vehicles.jpg';
 import gadiKhojBookingImg from '../assets/gadi-khoj/gadi-khoj-booking.jpg';
+import autoVaultLandingImg from '../assets/autovault/01-landing-and-vehicles.jpg';
+import autoVault2faImg from '../assets/autovault/02-totp-2fa.png';
+import autoVaultAuditImg from '../assets/autovault/03-audit-logs.jpg';
+import autoVaultDashboardImg from '../assets/autovault/04-admin-dashboard.jpg';
+import gadiKhojAppHomeImg from '../assets/gadi-khoj-app/01-home-feed.jpg';
+import gadiKhojAppBookingImg from '../assets/gadi-khoj-app/02-booking-details.jpg';
+import gadiKhojAppAuthImg from '../assets/gadi-khoj-app/03-auth-screens.jpg';
 
 import filmVideo from '../assets/6916112_Motion_Graphics_Motion_Graphic_1280x720.mp4';
 import filmFrontImg from '../assets/3dimage/front.jpg';
@@ -56,7 +68,6 @@ export const CATEGORY_PAGE_DATA = {
         tags: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js'],
         repoUrl: 'https://github.com/aayushpxl/My_Kitchen-frontend',
         backendRepoUrl: 'https://github.com/aayushpxl/mykitchen-backend',
-        demoUrl: 'https://youtu.be/93pmuvb1AZ0?si=yHhy93L4RU31Fxop',
         figmaUrl: 'https://www.figma.com/design/izShqYlJJmkao6TzsXTXSr/my-Kitchen?node-id=0-1&t=AKuDE74ukVAMiBFx-1',
         description:
           'My Kitchen is an interactive MERN cooking companion designed to bridge the gap between visual recipe platforms and practical home cooking. Built through end-to-end UX research and usability testing, it helps users discover recipes from available ingredients, swap missing items with substitutes, organize weekly meal plans with exportable grocery lists, and build daily cooking habits through streaks and challenges.',
@@ -94,6 +105,31 @@ export const CATEGORY_PAGE_DATA = {
             alt: 'My Kitchen Web Interface',
             caption: 'My Kitchen — Recipe Discovery, Ingredient Search & Weekly Meal Planner',
           },
+          {
+            url: myKitchenHeroImg,
+            alt: 'My Kitchen landing page with Taste the joy of homemade cooking hero section',
+            caption: 'Landing Page — Smart Cooking Companion Hero & User Rating',
+          },
+          {
+            url: myKitchenRecipesImg,
+            alt: 'My Kitchen Top Choices recipe cards and ingredient-based search interface',
+            caption: 'Recipe Discovery — Top Choices & Search by Name or Ingredients',
+          },
+          {
+            url: myKitchenPlannerImg,
+            alt: 'My Kitchen weekly meal planner organizing Breakfast, Lunch, and Dinner',
+            caption: 'Meal Planner — Weekly Nutrition Schedule & Daily Meal Planning',
+          },
+          {
+            url: myKitchenLoginImg,
+            alt: 'My Kitchen login screen with email, password, and Google authentication',
+            caption: 'Authentication — Master Your Kitchen Sign-In Flow',
+          },
+          {
+            url: myKitchenFlowsImg,
+            alt: 'My Kitchen full interactive Figma prototype flows connecting user journeys',
+            caption: 'UX Prototype Architecture — End-to-End Interactive Figma User Flows',
+          },
         ],
       },
       {
@@ -111,7 +147,6 @@ export const CATEGORY_PAGE_DATA = {
         tags: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js'],
         repoUrl: 'https://github.com/stha9840/gadikhoj_web',
         backendRepoUrl: 'https://github.com/stha9840/gadikhoj_web_backend',
-        demoUrl: 'https://youtu.be/hxMPg1PUPcQ?si=dnjsfSA025iDDOWl',
         description:
           'Gadi Khoj digitizes vehicle rentals in Nepal, replacing phone calls, walk-ins, and manual records with a transparent online platform. Customers can search and filter vehicles, compare prices, read reviews, save favourites, and book with automatic price calculation, while rental providers manage their fleet, bookings, users, and feedback from a central admin dashboard. The same REST API also powers the Gadi Khoj mobile app.',
         features: [
@@ -174,7 +209,6 @@ export const CATEGORY_PAGE_DATA = {
         year: '2025',
         tags: ['Mobile', 'Frontend', 'Backend'],
         repoUrl: 'https://github.com/stha9840/gadikhoj/tree/main',
-        demoUrl: 'https://youtu.be/fZD5oDQ9rwg',
         description:
           'Gadi Khoj (App) is the mobile companion to the Gadi Khoj website, sharing the same Node.js, Express, and MongoDB REST API. Built in Flutter on MVVM and Clean Architecture, it lets users search and filter vehicles, manage bookings, save favourites offline, and log in or out with a quick shake gesture.',
         features: [
@@ -205,7 +239,23 @@ export const CATEGORY_PAGE_DATA = {
           'Reusing one REST API across web and mobile clients, with Hive offline caching and secure token storage.',
           'Enhancing mobile ergonomics with sensors_plus accelerometer and gyroscope gestures.',
         ],
-        images: [],
+        images: [
+          {
+            url: gadiKhojAppHomeImg,
+            alt: 'Gadi Khoj Flutter app home feed with location, vehicle type filters, and car listings',
+            caption: 'Home Feed — Location Search, Vehicle Type Filters & Listings',
+          },
+          {
+            url: gadiKhojAppBookingImg,
+            alt: 'Gadi Khoj Flutter app booking details and update booking screens',
+            caption: 'Booking Management — Confirmed Details & Trip Updates',
+          },
+          {
+            url: gadiKhojAppAuthImg,
+            alt: 'Gadi Khoj Flutter app create account and forgot password authentication screens',
+            caption: 'Authentication — Registration & Password Reset Flows',
+          },
+        ],
       },
       {
         id: 'autovault',
@@ -251,7 +301,28 @@ export const CATEGORY_PAGE_DATA = {
           'Identifying and mitigating common web vulnerabilities (XSS, injection, brute-force).',
           'Enforcing safe file upload validation and hardened session management.',
         ],
-        images: [],
+        images: [
+          {
+            url: autoVaultLandingImg,
+            alt: 'AutoVault landing page and available vehicles grid',
+            caption: 'Storefront — Hero Showcase & Vehicle Rental Catalog',
+          },
+          {
+            url: autoVault2faImg,
+            alt: 'AutoVault two-factor TOTP QR code setup and 6-digit verification',
+            caption: 'Two-Factor Authentication (TOTP) — QR Setup & Verification',
+          },
+          {
+            url: autoVaultAuditImg,
+            alt: 'AutoVault security activity and audit logs tracking login events and malicious payload detection',
+            caption: 'Security Audit Logs — Event Filtering, IP Tracking & Threat Detection',
+          },
+          {
+            url: autoVaultDashboardImg,
+            alt: 'AutoVault admin dashboard with booking summary and users vs vehicles chart',
+            caption: 'Admin Dashboard — Booking Analytics & Fleet Overview',
+          },
+        ],
       },
       {
         id: 'khana-banam',
@@ -267,7 +338,6 @@ export const CATEGORY_PAGE_DATA = {
         year: '2024',
         tags: ['Mobile', 'Frontend'],
         repoUrl: 'https://github.com/SoftwaricaCollege/march-2024-mobile-application-development-stha9840',
-        demoUrl: 'https://youtu.be/yZhzYo-6Sgo',
         description:
           'Khana Banam is a native Android recipe application developed in Kotlin to make exploring traditional Nepali cuisines and everyday meals simple and enjoyable on mobile. Users can search recipes, browse featured regional highlights and popular dishes, inspect prep time, difficulty, ratings, and structured ingredient breakdowns, bookmark favorites, and manage their profile settings.',
         features: [
@@ -321,7 +391,6 @@ export const CATEGORY_PAGE_DATA = {
         tags: ['Frontend', 'Backend', 'Full-Stack', 'React'],
         repoUrl: 'https://github.com/stha9840/PixelPattern_frontend',
         backendRepoUrl: 'https://github.com/stha9840/PixelPattern_backend',
-        demoUrl: 'https://www.youtube.com/watch?v=t3-VQEJBV-c',
         description:
           'Pixel Pattern is a full-stack web application for browsing, filtering, and downloading high-definition wallpapers. Built with a React frontend, a Java Spring Boot REST API managed by Apache Maven, and a PostgreSQL relational database, it pairs one-click wallpaper downloads and curated category albums with a dedicated admin panel for content moderation and collection management.',
         features: [
