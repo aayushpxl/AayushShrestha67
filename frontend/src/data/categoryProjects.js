@@ -1,7 +1,10 @@
 // ─── Portfolio Category Pages & Project Listings ─────────────────────────────
 import myKitchenImg from '../assets/uiuxfolder/mykithcen/my kitchen.png';
-import khanaBanamWebImg from '../assets/uiuxfolder/KhanaBanam/Frame 34.png';
-import khanaBanamAppImg from '../assets/uiuxfolder/KhanaBanamAPP/Group 336.png';
+import pixelPatternImg from '../assets/pixel-pattern/pixel-pattern-illustration.jpg';
+import khanaBanamAndroidImg from '../assets/khana-banam/khana-banam-app.jpg';
+import gadiKhojLandingImg from '../assets/gadi-khoj/gadi-khoj-landing.jpg';
+import gadiKhojVehiclesImg from '../assets/gadi-khoj/gadi-khoj-vehicles.jpg';
+import gadiKhojBookingImg from '../assets/gadi-khoj/gadi-khoj-booking.jpg';
 
 import filmVideo from '../assets/6916112_Motion_Graphics_Motion_Graphic_1280x720.mp4';
 import filmFrontImg from '../assets/3dimage/front.jpg';
@@ -26,6 +29,7 @@ import signStudioDbImg from '../assets/sign-language/03-sign-studio-database.png
 import signDetectionSettingsImg from '../assets/sign-language/04-detection-settings.png';
 import signRecordStudioImg from '../assets/sign-language/05-record-data-studio.png';
 import signDataExplorerImg from '../assets/sign-language/06-data-explorer.png';
+import remoteRallyImg from '../assets/remote-rally/remote-rally-rig.jpg';
 
 export const CATEGORY_PAGE_DATA = {
   web: {
@@ -35,68 +39,149 @@ export const CATEGORY_PAGE_DATA = {
     caption: 'DEVELOPMENT ARCHIVE',
     description:
       'Websites, full-stack applications, and security-focused academic projects exploring practical software engineering.',
-    subcategories: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js', 'Cybersecurity'],
+    subcategories: ['Frontend', 'Backend', 'Full-Stack', 'Mobile', 'React', 'Node.js', 'Cybersecurity'],
     projects: [
       {
-        id: 'my-kitchen-khana-banam',
-        title: 'My Kitchen / Khana Banam',
-        category: 'Full-Stack Development',
-        subCategory: 'Recipe Discovery & Dynamic Ingredient Platform',
-        projectType: 'Full-Stack Project',
-        role: 'Full-Stack Developer',
-        tools: 'React, JavaScript, Vite, CSS, Figma',
-        duration: 'May 2025 – July 2026',
-        year: '2025–2026',
-        tags: ['Frontend', 'Full-Stack', 'React'],
+        id: 'my-kitchen',
+        title: 'My Kitchen',
+        category: 'Full-Stack · Web Development',
+        subCategory: 'Interactive cooking companion with ingredient-first discovery, meal planning, and gamified habits.',
+        tagline: 'Interactive cooking companion with ingredient-first discovery, meal planning, and gamified habits.',
+        projectType: 'Academic Project',
+        role: 'Full-Stack Developer & UI/UX Designer',
+        metaCategory: 'MERN Stack · UX Usability',
+        tools: 'React, Node.js, Express.js, MongoDB, Figma, Trello, GitHub',
+        duration: 'Designing for Usability',
+        year: '2025',
+        tags: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js'],
+        repoUrl: 'https://github.com/aayushpxl/My_Kitchen-frontend',
+        backendRepoUrl: 'https://github.com/aayushpxl/mykitchen-backend',
+        demoUrl: 'https://youtu.be/93pmuvb1AZ0?si=yHhy93L4RU31Fxop',
+        figmaUrl: 'https://www.figma.com/design/izShqYlJJmkao6TzsXTXSr/my-Kitchen?node-id=0-1&t=AKuDE74ukVAMiBFx-1',
         description:
-          'My Kitchen is a recipe-focused platform built to make everyday cooking more flexible and convenient. Users can discover recipes, dynamically scale ingredient quantities for different serving sizes such as 1, 2, 10, or 12 people, and find ingredient alternatives when something is missing from the kitchen.',
-        sections: [
+          'My Kitchen is an interactive MERN cooking companion designed to bridge the gap between visual recipe platforms and practical home cooking. Built through end-to-end UX research and usability testing, it helps users discover recipes from available ingredients, swap missing items with substitutes, organize weekly meal plans with exportable grocery lists, and build daily cooking habits through streaks and challenges.',
+        features: [
           {
-            heading: 'Key Features',
-            items: [
-              'Adjustable serving quantities: dynamically scales ingredient measurements for 1, 2, 10, or 12 people.',
-              'Ingredient substitution: helps users explore practical alternatives when required recipe ingredients are unavailable.',
-              'Recipe discovery: structured interface for browsing and viewing cooking recipes cleanly.',
-            ],
+            icon: 'utensils',
+            title: 'Ingredient Search & Substitutions',
+            description: 'Discover recipes by available ingredients, filter by meal or cuisine, adjust servings, and swap missing items.',
           },
           {
-            heading: 'Project Focus',
-            items: [
-              'Practical everyday problem-solving around home cooking.',
-              'Dynamic ingredient quantity calculations.',
-              'Recipe management and clear, user-friendly interface layout.',
-              'End-to-end full-stack application development.',
-            ],
+            icon: 'sliders',
+            title: 'Meal Planner & Grocery Lists',
+            description: 'Schedule weekly Breakfast, Lunch, and Dinner plans and export auto-generated shopping lists as PDF or TXT.',
+          },
+          {
+            icon: 'check',
+            title: 'Gamified Challenges & Streaks',
+            description: 'Daily and weekly cooking challenges with progress tracking, streaks, points, leaderboards, and unlockable badges.',
+          },
+          {
+            icon: 'server',
+            title: 'Community & Admin Moderation',
+            description: 'User-submitted recipes, ratings, and profiles backed by an Admin Panel for moderation, challenges, and analytics.',
           },
         ],
+        learnings: [
+          'Conducting end-to-end UX research with PACT analysis, paper Wizard-of-Oz prototypes, Figma mockups, and guerrilla usability testing across 7 participants.',
+          'Applying Nielsen’s 10 Usability Heuristics and Laws of UX (Golden Path, Progressive Disclosure, Fitts’s & Hick’s Laws, Goal-Gradient effect).',
+          'Building a full-stack MERN architecture with email-verified authentication, ingredient-based search, meal planning, gamification, and role-based admin moderation.',
+          'Validating core user journeys through structured functional test cases covering authentication, ingredient search, substitutions, meal planning, and streaks.',
+        ],
         images: [
-          { url: myKitchenImg, alt: 'My Kitchen Web Interface', caption: 'My Kitchen — Recipe Discovery & Serving Overview' },
-          { url: khanaBanamWebImg, alt: 'Khana Banam Web Platform', caption: 'Khana Banam — Web Recipe & Ingredient Layout' },
-          { url: khanaBanamAppImg, alt: 'Khana Banam Mobile Companion', caption: 'Khana Banam — Mobile Ingredient Checklist View' },
+          {
+            url: myKitchenImg,
+            alt: 'My Kitchen Web Interface',
+            caption: 'My Kitchen — Recipe Discovery, Ingredient Search & Weekly Meal Planner',
+          },
         ],
       },
       {
-        id: 'gadi-khoj',
-        title: 'Gadi Khoj',
-        category: 'Mobile · Web Development',
-        subCategory: 'Vehicle rental platform built with Flutter Clean Architecture, BLoC, and REST APIs.',
-        tagline: 'Vehicle rental platform built with Flutter Clean Architecture, BLoC, and REST APIs.',
+        id: 'gadi-khoj-website',
+        title: 'Gadi Khoj (Website)',
+        category: 'Full-Stack · Web Development',
+        subCategory: 'Full-stack vehicle rental website for Nepal built with React, Node.js, Express, and MongoDB.',
+        tagline: 'Full-stack vehicle rental website for Nepal built with React, Node.js, Express, and MongoDB.',
         projectType: 'Academic Project',
-        role: 'Mobile & Full-Stack Developer',
-        metaCategory: 'Clean Architecture · BLoC',
-        tools: 'Flutter, BLoC, Dio, Hive, flutter_secure_storage, sensors_plus, Node.js, Express.js, MongoDB, React.js',
-        duration: 'ST6002CEM Mobile App',
+        role: 'Full-Stack Developer',
+        metaCategory: 'MERN Stack · REST API',
+        tools: 'React, React Router, TanStack Query, Context API, Axios, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, JWT, Jest, Supertest',
+        duration: 'ST6003CEM Web API Development',
         year: '2025',
         tags: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js'],
+        repoUrl: 'https://github.com/stha9840/gadikhoj_web',
+        backendRepoUrl: 'https://github.com/stha9840/gadikhoj_web_backend',
+        demoUrl: 'https://youtu.be/hxMPg1PUPcQ?si=dnjsfSA025iDDOWl',
+        description:
+          'Gadi Khoj digitizes vehicle rentals in Nepal, replacing phone calls, walk-ins, and manual records with a transparent online platform. Customers can search and filter vehicles, compare prices, read reviews, save favourites, and book with automatic price calculation, while rental providers manage their fleet, bookings, users, and feedback from a central admin dashboard. The same REST API also powers the Gadi Khoj mobile app.',
+        features: [
+          {
+            icon: 'sliders',
+            title: 'Search, Filters & Booking',
+            description: 'Find vehicles by type, brand, or location, then book with start and end dates, pickup and drop points, and live price totals.',
+          },
+          {
+            icon: 'check',
+            title: 'Reviews, Ratings & Favourites',
+            description: 'Star ratings and written reviews, a saved-vehicles wishlist, detailed specs, and related-vehicle suggestions.',
+          },
+          {
+            icon: 'server',
+            title: 'Admin Dashboard',
+            description: 'Booking summaries and users-vs-vehicles analytics, with full control over users, vehicle inventory, and booking details.',
+          },
+          {
+            icon: 'shield',
+            title: 'Secure, Tested REST API',
+            description: 'Express MVC API with JWT role-based auth, Joi and Express Validator checks, and Jest + Supertest test suites.',
+          },
+        ],
+        learnings: [
+          'Designing a RESTful Express API on the MVC pattern with Mongoose models for users, vehicles, bookings, favourites, and reviews.',
+          'Structuring a React SPA in four tiers (presentation, business logic, Axios data access, database) for clean, modular code.',
+          'Managing global state with Context API and server state, caching, and syncing with TanStack Query.',
+          'Securing routes with JWT role-based authorization and testing auth, booking, review, and saved-vehicle endpoints with Jest and Supertest.',
+        ],
+        images: [
+          {
+            url: gadiKhojLandingImg,
+            alt: 'Gadi Khoj landing page with Rent a car with ease hero, location and date search, and premium brands',
+            caption: 'Landing Page — Location & Date Search with Premium Brands',
+          },
+          {
+            url: gadiKhojVehiclesImg,
+            alt: 'Gadi Khoj available vehicles grid with ratings, specs, prices, and Rent Now buttons',
+            caption: 'Available Vehicles — Ratings, Specs, Favourites & Type Filter',
+          },
+          {
+            url: gadiKhojBookingImg,
+            alt: 'Gadi Khoj booking modal with start date, end date, pickup and drop location fields',
+            caption: 'Booking Flow — Dates, Pickup & Drop, and Live Total Price',
+          },
+        ],
+      },
+      {
+        id: 'gadi-khoj-app',
+        title: 'Gadi Khoj (App)',
+        category: 'Mobile · App Development',
+        subCategory: 'Flutter vehicle rental app built with Clean Architecture and BLoC, powered by the same Gadi Khoj REST API as the website.',
+        tagline: 'Flutter vehicle rental app built with Clean Architecture and BLoC, powered by the same Gadi Khoj REST API as the website.',
+        projectType: 'Academic Project',
+        role: 'Mobile Developer',
+        metaCategory: 'Clean Architecture · BLoC',
+        tools: 'Flutter, Dart, BLoC, Dio, Hive, flutter_secure_storage, sensors_plus, Node.js, Express.js, MongoDB',
+        duration: 'ST6002CEM Mobile App',
+        year: '2025',
+        tags: ['Mobile', 'Frontend', 'Backend'],
         repoUrl: 'https://github.com/stha9840/gadikhoj/tree/main',
         demoUrl: 'https://youtu.be/fZD5oDQ9rwg',
         description:
-          'Gadi Khoj centralizes vehicle rentals in Nepal into a streamlined mobile and web platform. Built on MVVM and Clean Architecture, it lets users search and filter vehicles, manage bookings, save favorites offline, and use shake gestures for quick login and logout.',
+          'Gadi Khoj (App) is the mobile companion to the Gadi Khoj website, sharing the same Node.js, Express, and MongoDB REST API. Built in Flutter on MVVM and Clean Architecture, it lets users search and filter vehicles, manage bookings, save favourites offline, and log in or out with a quick shake gesture.',
         features: [
           {
             icon: 'sliders',
             title: 'Search, Filters & Bookings',
-            description: 'Browse vehicles by type and location, inspect specs, save favorites, and manage bookings.',
+            description: 'Browse vehicles by type and location, inspect specs, save favourites, and manage bookings on the go.',
           },
           {
             icon: 'layers',
@@ -106,7 +191,7 @@ export const CATEGORY_PAGE_DATA = {
           {
             icon: 'lock',
             title: 'Encrypted Cache & Sync',
-            description: 'Combines Dio REST calls with Hive offline caching and flutter_secure_storage tokens.',
+            description: 'Dio calls to the shared Gadi Khoj API, with Hive offline caching and flutter_secure_storage tokens.',
           },
           {
             icon: 'smartphone',
@@ -117,7 +202,7 @@ export const CATEGORY_PAGE_DATA = {
         learnings: [
           'Structuring scalable Flutter apps with MVVM and Clean Architecture (Presentation, Domain, Data).',
           'Decoupling UI and business logic cleanly using reactive BLoC state management.',
-          'Integrating Dio REST APIs alongside Hive offline caching and flutter_secure_storage encryption.',
+          'Reusing one REST API across web and mobile clients, with Hive offline caching and secure token storage.',
           'Enhancing mobile ergonomics with sensors_plus accelerometer and gyroscope gestures.',
         ],
         images: [],
@@ -168,6 +253,113 @@ export const CATEGORY_PAGE_DATA = {
         ],
         images: [],
       },
+      {
+        id: 'khana-banam',
+        title: 'Khana Banam',
+        category: 'Mobile · Android Development',
+        subCategory: 'Native Android recipe companion built with Kotlin for discovering, bookmarking, and cooking Nepali and global dishes.',
+        tagline: 'Native Android recipe companion built with Kotlin for discovering, bookmarking, and cooking Nepali and global dishes.',
+        projectType: 'Academic Project',
+        role: 'Android Developer',
+        metaCategory: 'Kotlin · Native Android',
+        tools: 'Kotlin, Android Studio, Android SDK, XML Layouts, Material Components, Figma',
+        duration: 'ST5009CEM Software Development',
+        year: '2024',
+        tags: ['Mobile', 'Frontend'],
+        repoUrl: 'https://github.com/SoftwaricaCollege/march-2024-mobile-application-development-stha9840',
+        demoUrl: 'https://youtu.be/yZhzYo-6Sgo',
+        description:
+          'Khana Banam is a native Android recipe application developed in Kotlin to make exploring traditional Nepali cuisines and everyday meals simple and enjoyable on mobile. Users can search recipes, browse featured regional highlights and popular dishes, inspect prep time, difficulty, ratings, and structured ingredient breakdowns, bookmark favorites, and manage their profile settings.',
+        features: [
+          {
+            icon: 'utensils',
+            title: 'Featured & Popular Recipes',
+            description: 'Curated home feed highlighting regional cuisines like Newari dishes alongside popular recipes with ratings and difficulty badges.',
+          },
+          {
+            icon: 'sliders',
+            title: 'Search & Category Navigation',
+            description: 'Instant recipe search paired with clean bottom-bar navigation across Home, Categories, Saved Bookmarks, and Profile.',
+          },
+          {
+            icon: 'layers',
+            title: 'Detailed Cooking Guides',
+            description: 'Dedicated recipe view displaying hero dish imagery, cook time, star ratings, and grouped ingredient lists for step-by-step prep.',
+          },
+          {
+            icon: 'smartphone',
+            title: 'Profile & Account Controls',
+            description: 'Native user profile screen with Edit Profile, Change Password, Settings, Help & Support, and secure Log-out flows.',
+          },
+        ],
+        learnings: [
+          'Developing a multi-screen native Android application from scratch using Kotlin and Android Studio.',
+          'Structuring intuitive mobile navigation with bottom navigation bars, drawer menus, search, and bookmarking flows.',
+          'Translating high-fidelity Figma mobile mockups into responsive Android layouts and reusable recipe cards.',
+          'Implementing user profile management, authentication flows, and persistent recipe state on Android.',
+        ],
+        images: [
+          {
+            url: khanaBanamAndroidImg,
+            alt: 'Khana Banam — Native Android Kotlin recipe app screens showing Home, Recipe Detail, and Profile',
+            caption: 'Khana Banam — App Icon, Featured Recipe Feed, Ingredient Guide & Profile Screens',
+          },
+        ],
+      },
+      {
+        id: 'pixel-pattern',
+        title: 'Pixel Pattern',
+        category: 'Full-Stack · Web Development',
+        subCategory: 'High-definition wallpaper discovery and curation platform built with React, Spring Boot, and PostgreSQL.',
+        tagline: 'High-definition wallpaper discovery and curation platform built with React, Spring Boot, and PostgreSQL.',
+        projectType: 'Academic Project',
+        role: 'Full-Stack Developer',
+        metaCategory: 'React · Spring Boot · PostgreSQL',
+        tools: 'React, Spring Boot, Java, PostgreSQL, Apache Maven, Bootstrap, JUnit, Figma',
+        duration: 'ST5007CEM Web Development',
+        year: '2024',
+        tags: ['Frontend', 'Backend', 'Full-Stack', 'React'],
+        repoUrl: 'https://github.com/stha9840/PixelPattern_frontend',
+        backendRepoUrl: 'https://github.com/stha9840/PixelPattern_backend',
+        demoUrl: 'https://www.youtube.com/watch?v=t3-VQEJBV-c',
+        description:
+          'Pixel Pattern is a full-stack web application for browsing, filtering, and downloading high-definition wallpapers. Built with a React frontend, a Java Spring Boot REST API managed by Apache Maven, and a PostgreSQL relational database, it pairs one-click wallpaper downloads and curated category albums with a dedicated admin panel for content moderation and collection management.',
+        features: [
+          {
+            icon: 'layers',
+            title: 'Curated Gallery & Albums',
+            description: 'Browse high-definition wallpapers by category (Cars, Vintage, Classic, Wallpaper), search keywords, and explore Most Downloaded picks.',
+          },
+          {
+            icon: 'upload',
+            title: 'One-Click Downloads & Auth',
+            description: 'Responsive gallery experience with user sign-up, login, and instant one-click downloads across desktop and mobile.',
+          },
+          {
+            icon: 'server',
+            title: 'Spring Boot Admin Panel',
+            description: 'RESTful backend powering admin workflows to upload or delete wallpapers, manage albums, oversee users, and moderate content.',
+          },
+          {
+            icon: 'database',
+            title: 'PostgreSQL & JUnit Testing',
+            description: 'Normalized relational schema (albums, items, users, roles) backed by Spring Data JPA repositories and @DataJpaTest test suites.',
+          },
+        ],
+        learnings: [
+          'Connecting a React + Bootstrap client with a decoupled Java Spring Boot and Apache Maven REST API backend.',
+          'Designing a relational PostgreSQL database schema with Spring Data JPA repositories, service layers, and controllers.',
+          'Building end-to-end admin tooling for album management, wallpaper uploads, user oversight, and content moderation.',
+          'Verifying data persistence and CRUD operations using automated JUnit 5 and Spring Boot @DataJpaTest tests.',
+        ],
+        images: [
+          {
+            url: pixelPatternImg,
+            alt: 'Pixel Pattern — Dedicated editorial illustration showing curated wallpaper mosaic gallery',
+            caption: 'Pixel Pattern — High-Definition Wallpaper Discovery & Curation Platform',
+          },
+        ],
+      },
     ],
   },
 
@@ -177,16 +369,18 @@ export const CATEGORY_PAGE_DATA = {
     title: 'AI & Machine Learning',
     caption: 'APPLIED INTELLIGENCE ARCHIVE',
     description:
-      'Academic systems and personal software experiments exploring computer vision, sequential recognition, and AI-assisted workflows.',
-    subcategories: ['Machine Learning', 'Computer Vision', 'AI Applications', 'Prototypes'],
+      'Academic systems, hardware prototypes, and software experiments exploring computer vision, sequential recognition, embedded IoT control, and AI-assisted workflows.',
+    subcategories: ['Machine Learning', 'Computer Vision', 'IoT & Robotics', 'AI Applications', 'Prototypes'],
     projects: [
       {
         id: 'sign-language-detection',
         title: 'Sign Language Detection System',
         category: 'AI & Machine Learning',
-        subCategory: 'Real-Time Sign-to-Text & Voice Translation',
+        subCategory: 'Real-time assistive sign-to-text and voice translation built for privacy-first, low-resource devices.',
+        tagline: 'Real-time assistive sign-to-text and voice translation built for privacy-first, low-resource devices.',
         projectType: 'Academic Research Project',
         role: 'AI/ML Developer',
+        metaCategory: 'Computer Vision · Deep Learning',
         tools: 'Python, OpenCV, MediaPipe, TensorFlow / TFLite, LSTM, gTTS',
         duration: '2025 – 2026',
         year: '2025–2026',
@@ -248,12 +442,65 @@ export const CATEGORY_PAGE_DATA = {
         ],
       },
       {
+        id: 'remote-rally-fpv',
+        title: 'RemoteRally FPV',
+        category: 'IoT · Embedded Robotics',
+        subCategory: 'Immersive RC driving rig pairing a Logitech G29 cockpit with Raspberry Pi control and live FPV streaming.',
+        tagline: 'Immersive RC driving rig pairing a Logitech G29 cockpit with Raspberry Pi control and live FPV streaming.',
+        projectType: 'Enterprise Project',
+        role: 'Embedded & Systems Developer',
+        metaCategory: 'IoT · Real-Time Control',
+        tools: 'Python, Raspberry Pi, Logitech G29, Servo Control, Live Video Streaming, Wireless Server, Telemetry Dashboard',
+        duration: 'ST5010CEM Enterprise Project',
+        year: '2025',
+        tags: ['Prototypes', 'Computer Vision', 'IoT & Robotics'],
+        description:
+          'RemoteRally FPV transforms a physical RC rally truck into an immersive first-person driving simulator. A Logitech G29 racing wheel, pedals, and shifter interface through Python with an onboard Raspberry Pi over a custom wireless server—delivering proportional steering, smooth acceleration and braking, a hood-mounted live webcam stream, and a real-time speed and gear telemetry dashboard.',
+        features: [
+          {
+            icon: 'sliders',
+            title: 'Logitech G29 Cockpit Control',
+            description: 'Maps real-time steering wheel, throttle, brake, and reverse inputs to responsive RC servo and motor commands via Python.',
+          },
+          {
+            icon: 'cpu',
+            title: 'Raspberry Pi Onboard Bridge',
+            description: 'Serves as the embedded controller connecting wireless laptop commands directly to the RC car steering and drive hardware.',
+          },
+          {
+            icon: 'video',
+            title: 'Live FPV Video Streaming',
+            description: 'Streams real-time first-person camera footage from the hood-mounted webcam straight to the driver monitor.',
+          },
+          {
+            icon: 'gauge',
+            title: 'Telemetry Dashboard & Server',
+            description: 'Displays live speed and gear status over an IP/port wireless server tuned to minimize control and video latency.',
+          },
+        ],
+        learnings: [
+          'Integrating hardware and software with Python—calibrating servo steering, gradual throttle deceleration, braking, and reverse dynamics.',
+          'Reducing wireless command latency, managing packet loss, and optimizing live video streaming between a laptop and Raspberry Pi.',
+          'Configuring secure IP/port server communication for reliable real-time IoT data transmission across devices.',
+          'Designing a modular embedded architecture ready for AI-based obstacle detection, GPS tracking, and semi-autonomous driving.',
+        ],
+        images: [
+          {
+            url: remoteRallyImg,
+            alt: 'RemoteRally FPV — Blue RC rally truck with hood-mounted Logitech webcam and racing simulator cockpit',
+            caption: 'RemoteRally FPV — Onboard FPV Camera Rig & Logitech G29 Driving Cockpit',
+          },
+        ],
+      },
+      {
         id: 'ai-video-clipping-app',
         title: 'AI Video Clipping Application',
         category: 'Personal Experiment (In Development)',
-        subCategory: 'Local AI Video Processing & Short-Form Automation',
+        subCategory: 'Local AI-assisted workflow that turns long-form YouTube videos into captioned vertical short-form clips.',
+        tagline: 'Local AI-assisted workflow that turns long-form YouTube videos into captioned vertical short-form clips.',
         projectType: 'Personal Software Experiment',
         role: 'Creator & Developer',
+        metaCategory: 'Computer Vision · Automation',
         tools: 'Local Automation, Video Processing, Computer Vision',
         duration: 'In Development',
         year: '2026',

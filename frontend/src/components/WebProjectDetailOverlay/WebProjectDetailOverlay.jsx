@@ -4,9 +4,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Code2,
+  Cpu,
   Database,
   ExternalLink,
   FileText,
+  Gauge,
   GraduationCap,
   Image as ImageIcon,
   ImageOff,
@@ -20,6 +22,7 @@ import {
   Smartphone,
   UploadCloud,
   Utensils,
+  Video,
   X,
   CheckCircle2,
 } from 'lucide-react';
@@ -47,6 +50,9 @@ const FEATURE_ICON_MAP = {
   smartphone: Smartphone,
   layers: Layers,
   check: CheckCircle2,
+  cpu: Cpu,
+  gauge: Gauge,
+  video: Video,
 };
 
 function resolveFeatureIcon(iconKey, text = '') {
@@ -64,6 +70,9 @@ function resolveFeatureIcon(iconKey, text = '') {
   if (/database|mongo|schema/.test(lower)) return Database;
   if (/mobile|flutter/.test(lower)) return Smartphone;
   if (/api|backend|rest|server/.test(lower)) return Server;
+  if (/camera|video|stream|vision|webcam|clip/.test(lower)) return Video;
+  if (/dashboard|speed|telemetry|gear|sensor|fps/.test(lower)) return Gauge;
+  if (/raspberry|hardware|embedded|iot|ai|neural|tensorflow|lstm|mediapipe|model/.test(lower)) return Cpu;
   if (/frontend|web|flow|crud/.test(lower)) return Code2;
   return CheckCircle2;
 }
@@ -113,10 +122,12 @@ function extractProjectViewModel(project) {
   const sections = project.sections || [];
 
   const featureSection = sections.find((s) =>
-    /feature|contribution|how it works/i.test(s.heading)
+    /feature|contribution|how it works|what was used|functionality/i.test(s.heading)
   );
   const learningSection = sections.find(
-    (s) => s !== featureSection && /learning|focus|stack|testing|verification|outcome/i.test(s.heading)
+    (s) =>
+      s !== featureSection &&
+      /learning|focus|stack|testing|verification|outcome|impact|direction/i.test(s.heading)
   );
   const fallbackSecondarySection =
     learningSection || sections.find((s) => s !== featureSection) || null;
@@ -464,7 +475,19 @@ export default function WebProjectDetailOverlay({
                   className="web-overlay-github-btn"
                 >
                   <GitHubMark />
-                  <span>View Source on GitHub</span>
+                  <span>{project.backendRepoUrl ? 'Frontend on GitHub' : 'View Source on GitHub'}</span>
+                  <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+              {project.backendRepoUrl && (
+                <a
+                  href={project.backendRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="web-overlay-secondary-btn"
+                >
+                  <GitHubMark />
+                  <span>Backend on GitHub</span>
                   <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
                 </a>
               )}
@@ -487,6 +510,30 @@ export default function WebProjectDetailOverlay({
                   className="web-overlay-secondary-btn"
                 >
                   <span>Watch Demo</span>
+                  <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+              {project.figmaUrl && (
+                <a
+                  href={project.figmaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="web-overlay-secondary-btn"
+                >
+                  <span>Figma Prototype</span>
+                  <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+              {project.documentUrl && (
+                <a
+                  href={project.documentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download={project.documentFileName || undefined}
+                  className="web-overlay-github-btn"
+                >
+                  <FileText size={15} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Read Full Report (PDF)</span>
                   <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
                 </a>
               )}

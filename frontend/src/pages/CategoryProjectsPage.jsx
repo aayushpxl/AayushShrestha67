@@ -248,7 +248,7 @@ export default function CategoryProjectsPage({
         </div>
       </footer>
 
-      {selectedProject && categoryId === 'web' && (
+      {selectedProject && (categoryId === 'web' || categoryId === 'ai') && (
         <WebProjectDetailOverlay
           project={selectedProject}
           categoryTitle={categoryData.title}
@@ -268,7 +268,7 @@ export default function CategoryProjectsPage({
         />
       )}
 
-      {selectedProject && categoryId !== 'web' && (
+      {selectedProject && categoryId !== 'web' && categoryId !== 'ai' && (
         <div
           className="uiux-viewer-backdrop"
           onClick={handleCloseViewer}
