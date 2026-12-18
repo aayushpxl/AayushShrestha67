@@ -1634,11 +1634,6 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                   </a>
                 </li>
                 <li>
-                  <a href="https://github.com/aayushpxl" target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                  </a>
-                </li>
-                <li>
                   <a href="https://www.linkedin.com/in/aayush-shrestha12/" target="_blank" rel="noopener noreferrer">
                     LinkedIn ↗
                   </a>
@@ -1646,11 +1641,6 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 <li>
                   <a href="https://www.behance.net/aayushstha" target="_blank" rel="noopener noreferrer">
                     Behance ↗
-                  </a>
-                </li>
-                <li>
-                  <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">
-                    Dribbble ↗
                   </a>
                 </li>
               </ul>
