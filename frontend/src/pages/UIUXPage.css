@@ -115,6 +115,80 @@
   flex-wrap: wrap;
 }
 
+.uiux-behance-banner {
+  margin-top: 28px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.uiux-behance-banner-copy {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.uiux-behance-banner-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #09090b;
+  letter-spacing: -0.01em;
+}
+
+.uiux-behance-banner-sub {
+  font-size: 12.5px;
+  color: #71717a;
+}
+
+.uiux-sidebar-behance {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.uiux-behance-note {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #71717a;
+}
+
+.uiux-behance-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 9999px;
+  background: #09090b;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.uiux-behance-link:hover {
+  transform: translateY(-1px);
+  background: #27272a;
+}
+
+.uiux-behance-arrow {
+  font-size: 12px;
+  transition: transform 160ms ease;
+}
+
+.uiux-behance-link:hover .uiux-behance-arrow {
+  transform: translate(2px, -2px);
+}
+
 .uiux-filter-tabs {
   display: flex;
   align-items: center;
@@ -599,6 +673,11 @@
   border-bottom: 1px solid #e8e8e8;
 }
 
+.uiux-spec-item--full {
+  grid-column: 1 / -1;
+  padding-right: 0;
+}
+
 .uiux-spec-label {
   display: block;
 
@@ -688,6 +767,19 @@
 
 .uiux-viewer-gallery {
   min-width: 0;
+}
+
+.uiux-viewer-behance-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
 }
 
 .uiux-gallery-stack {
@@ -810,6 +902,11 @@
     padding: 42px 16px 30px;
   }
 
+  .uiux-behance-banner {
+    margin-top: 22px;
+    padding: 13px 15px;
+  }
+
   .uiux-gallery-section {
     width: calc(100% - 32px);
   }
@@ -832,6 +929,10 @@
 
   .uiux-viewer-gallery {
     order: -1;
+  }
+
+  .uiux-viewer-content--editorial .uiux-viewer-gallery {
+    order: 0;
   }
 
   .uiux-sidebar-sticky {
@@ -981,10 +1082,6 @@
    TYPOGRAPHIC PREVIEW CARD & CASE-STUDY DETAIL SHEET
    ========================================================= */
 
-.uiux-filter-tabs {
-  flex-wrap: wrap;
-}
-
 .uiux-card-typographic-preview {
   width: 100%;
   height: 100%;
@@ -1031,22 +1128,27 @@
 .uiux-detail-sheet {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
+  max-width: 680px;
 }
 
 .uiux-detail-section {
-  padding: 26px 28px;
-  border: 1px solid #eaeaea;
-  background: #fafafa;
+  padding-top: 28px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.uiux-detail-section:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .uiux-detail-heading {
   margin: 0 0 14px;
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111111;
+  color: #09090b;
 }
 
 .uiux-detail-list {
@@ -1054,13 +1156,18 @@
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .uiux-detail-list-item {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #444444;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3f3f46;
+}
+
+.uiux-detail-item-title {
+  font-weight: 600;
+  color: #09090b;
 }
 
 .uiux-doc-actions {

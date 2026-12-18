@@ -137,7 +137,7 @@ export default function UIUXPage({
               </p>
             </div>
 
-            {/* Filter Tabs */}
+            {/* Category Filter Tabs */}
             <div className="uiux-filter-tabs" role="tablist" aria-label="Design categories">
               <button
                 type="button"
@@ -164,6 +164,42 @@ export default function UIUXPage({
                 Graphics Designing ({String(graphicsCount).padStart(2, '0')})
               </button>
             </div>
+          </div>
+
+          {/* Prominent Behance Preview Callout on UI/UX Home */}
+          <div className="uiux-behance-banner">
+            <div className="uiux-behance-banner-copy">
+              <span className="uiux-behance-banner-title">For better preview</span>
+              <span className="uiux-behance-banner-sub">
+                View full high-resolution UI/UX case studies directly on Behance
+              </span>
+            </div>
+            <a
+              href="https://www.behance.net/aayushstha"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="uiux-behance-link"
+              aria-label="For better preview, open Aayush Shrestha UI/UX portfolio on Behance"
+            >
+              <svg
+                width="15"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7h5a2.5 2.5 0 0 1 0 5H3V7Z" />
+                <path d="M3 12h5.5a2.5 2.5 0 0 1 0 5H3v-5Z" />
+                <path d="M15 8h5" />
+                <path d="M14.5 13.5h6.5a3.25 3.25 0 1 0-.9 2.35" />
+              </svg>
+              <span>Behance</span>
+              <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>
@@ -368,6 +404,20 @@ export default function UIUXPage({
                     <p className="uiux-overview-text">{selectedProject.description}</p>
                   </div>
 
+                  {/* Behance external link */}
+                  <div className="uiux-sidebar-behance">
+                    <span className="uiux-behance-note">For better preview</span>
+                    <a
+                      href="https://www.behance.net/aayushstha"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="uiux-behance-link"
+                    >
+                      <span>View on Behance</span>
+                      <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+
                   {/* Understated Project Navigation */}
                   <div className="uiux-sidebar-nav">
                     <button
@@ -397,6 +447,19 @@ export default function UIUXPage({
 
               {/* Right Column: Artwork & Case Study Breakdown (65%) */}
               <div className="uiux-viewer-gallery">
+                <div className="uiux-viewer-behance-bar">
+                  <span className="uiux-behance-note">For better preview</span>
+                  <a
+                    href="https://www.behance.net/aayushstha"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="uiux-behance-link"
+                  >
+                    <span>Behance</span>
+                    <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+
                 <div className="uiux-gallery-stack">
                   {selectedProject.highlights?.length > 0 && (
                     <div className="uiux-detail-sheet">

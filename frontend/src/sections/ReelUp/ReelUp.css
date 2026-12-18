@@ -815,15 +815,6 @@
   transform: rotateY(180deg);
 }
 
-.oguz-lanyard-loading {
-  width: 180px;
-  height: 250px;
-  margin: auto;
-  border-radius: 18px;
-  background: #f4f4f5;
-  border: 1px dashed #d4d4d8;
-}
-
 .oguz-lanyard-hint {
   position: relative;
   z-index: 2;

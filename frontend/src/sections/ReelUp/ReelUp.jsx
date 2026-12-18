@@ -993,7 +993,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               {/* Subtitle / Bio Description */}
               <RevealUp delay={0.22} y={14}>
                 <p className="oguz-description">
-                  I&apos;m a creative developer and designer in Nepal.<br />
+                  Blending design, code, and visual storytelling from Nepal.<br />
                   I work across UI/UX, web, and visual experiments,<br />
                   photography, and new ideas.
                 </p>
@@ -1011,7 +1011,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             {showLanyard && (
               <div className="oguz-lanyard-stage" aria-label="Interactive 3D ID Pass">
                 <LanyardErrorBoundary>
-                  <Suspense fallback={<div className="oguz-lanyard-loading" aria-hidden="true" />}>
+                  <Suspense fallback={null}>
                     <Lanyard
                       position={[0, 0, 14]}
                       gravity={[0, -40, 0]}
@@ -1031,11 +1031,11 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                       frontImage={lanyardFrontImg}
                       backImage={lanyardBackImg}
                     />
+                    <span className="oguz-lanyard-hint" aria-hidden="true">
+                      Drag &amp; swing the ID card ↻
+                    </span>
                   </Suspense>
                 </LanyardErrorBoundary>
-                <span className="oguz-lanyard-hint" aria-hidden="true">
-                  Drag &amp; swing the ID card ↻
-                </span>
               </div>
             )}
           </div>

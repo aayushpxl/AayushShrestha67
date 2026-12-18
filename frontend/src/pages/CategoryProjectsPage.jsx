@@ -1,6 +1,27 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { CATEGORY_PAGE_DATA } from '../data/categoryProjects';
+import WebProjectDetailOverlay from '../components/WebProjectDetailOverlay/WebProjectDetailOverlay';
 import './UIUXPage.css';
+
+function parseDetailItem(item) {
+  if (item && typeof item === 'object') {
+    return {
+      title: item.title || null,
+      summary: item.summary || '',
+    };
+  }
+  if (typeof item === 'string') {
+    const colonIdx = item.indexOf(': ');
+    if (colonIdx > 0 && colonIdx <= 52 && !item.slice(0, colonIdx).includes('http')) {
+      return {
+        title: item.slice(0, colonIdx).trim(),
+        summary: item.slice(colonIdx + 2).trim(),
+      };
+    }
+    return { title: null, summary: item };
+  }
+  return { title: null, summary: '' };
+}
 
 export default function CategoryProjectsPage({
   categoryId,
@@ -227,7 +248,27 @@ export default function CategoryProjectsPage({
         </div>
       </footer>
 
-      {selectedProject && (
+      {selectedProject && categoryId === 'web' && (
+        <WebProjectDetailOverlay
+          project={selectedProject}
+          categoryTitle={categoryData.title}
+          currentIndex={selectedIndex}
+          totalCount={filteredProjects.length}
+          prevProject={
+            filteredProjects[
+              (selectedIndex - 1 + filteredProjects.length) % filteredProjects.length
+            ]
+          }
+          nextProject={
+            filteredProjects[(selectedIndex + 1) % filteredProjects.length]
+          }
+          onPrev={handlePrevProject}
+          onNext={handleNextProject}
+          onClose={handleCloseViewer}
+        />
+      )}
+
+      {selectedProject && categoryId !== 'web' && (
         <div
           className="uiux-viewer-backdrop"
           onClick={handleCloseViewer}
@@ -269,7 +310,13 @@ export default function CategoryProjectsPage({
               </button>
             </div>
 
-            <div className="uiux-viewer-content">
+            <div
+              className={`uiux-viewer-content${
+                !selectedProject.images?.length && !selectedProject.video
+                  ? ' uiux-viewer-content--editorial'
+                  : ''
+              }`}
+            >
               <aside className="uiux-viewer-sidebar">
                 <div className="uiux-sidebar-sticky">
                   <div className="uiux-viewer-header">
@@ -291,11 +338,11 @@ export default function CategoryProjectsPage({
                       <span className="uiux-spec-label">Role</span>
                       <span className="uiux-spec-value">{selectedProject.role}</span>
                     </div>
-                    <div className="uiux-spec-item">
+                    <div className="uiux-spec-item uiux-spec-item--full">
                       <span className="uiux-spec-label">Duration</span>
                       <span className="uiux-spec-value">{selectedProject.duration || selectedProject.year}</span>
                     </div>
-                    <div className="uiux-spec-item">
+                    <div className="uiux-spec-item uiux-spec-item--full">
                       <span className="uiux-spec-label">Technologies</span>
                       <span className="uiux-spec-value">{selectedProject.tools}</span>
                     </div>
@@ -306,25 +353,40 @@ export default function CategoryProjectsPage({
                     <p className="uiux-overview-text">{selectedProject.description}</p>
                   </div>
 
-                  {selectedProject.documentUrl && (
+                  {(selectedProject.documentUrl || selectedProject.repoUrl) && (
                     <div className="uiux-doc-actions">
-                      <a
-                        href={selectedProject.documentUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="uiux-doc-btn uiux-doc-btn--primary"
-                      >
-                        <span>Read Full Document</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                      <a
-                        href={selectedProject.documentUrl}
-                        download={selectedProject.documentFileName || 'project-report.pdf'}
-                        className="uiux-doc-btn uiux-doc-btn--secondary"
-                      >
-                        <span>Download PDF</span>
-                        <span aria-hidden="true">↓</span>
-                      </a>
+                      {selectedProject.repoUrl && (
+                        <a
+                          href={selectedProject.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="uiux-doc-btn uiux-doc-btn--primary"
+                        >
+                          <span>View Source on GitHub</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                      {selectedProject.documentUrl && (
+                        <>
+                          <a
+                            href={selectedProject.documentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="uiux-doc-btn uiux-doc-btn--primary"
+                          >
+                            <span>Read Full Document</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                          <a
+                            href={selectedProject.documentUrl}
+                            download={selectedProject.documentFileName || 'project-report.pdf'}
+                            className="uiux-doc-btn uiux-doc-btn--secondary"
+                          >
+                            <span>Download PDF</span>
+                            <span aria-hidden="true">↓</span>
+                          </a>
+                        </>
+                      )}
                     </div>
                   )}
 
@@ -397,14 +459,22 @@ export default function CategoryProjectsPage({
                   {selectedProject.sections?.length > 0 && (
                     <div className="uiux-detail-sheet">
                       {selectedProject.sections.map((section) => (
-                        <div key={section.heading} className="uiux-detail-section">
+                        <section key={section.heading} className="uiux-detail-section">
                           <h3 className="uiux-detail-heading">{section.heading}</h3>
                           <ul className="uiux-detail-list">
-                            {section.items.map((item, idx) => (
-                              <li key={idx} className="uiux-detail-list-item">{item}</li>
-                            ))}
+                            {section.items.map((item, idx) => {
+                              const parsed = parseDetailItem(item);
+                              return (
+                                <li key={idx} className="uiux-detail-list-item">
+                                  {parsed.title && (
+                                    <strong className="uiux-detail-item-title">{parsed.title}: </strong>
+                                  )}
+                                  <span>{parsed.summary}</span>
+                                </li>
+                              );
+                            })}
                           </ul>
-                        </div>
+                        </section>
                       ))}
                     </div>
                   )}
