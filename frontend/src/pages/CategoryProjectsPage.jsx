@@ -3,6 +3,7 @@ import { CATEGORY_PAGE_DATA } from '../data/categoryProjects';
 import WebProjectDetailOverlay from '../components/WebProjectDetailOverlay/WebProjectDetailOverlay';
 import ProjectMediaPlaceholder from '../components/ProjectMediaPlaceholder/ProjectMediaPlaceholder';
 import ProjectImage from '../components/ProjectMediaPlaceholder/ProjectImage';
+import ThemeSwitcher from '../components/ThemeSwitcher/ThemeSwitcher';
 import './UIUXPage.css';
 
 function parseDetailItem(item) {
@@ -127,6 +128,7 @@ export default function CategoryProjectsPage({
           </button>
 
           <div className="uiux-nav-meta">
+            <ThemeSwitcher variant="navbar" />
             <span className="uiux-pill">{categoryData.number}</span>
             <span className="uiux-count-badge">
               {String(filteredProjects.length).padStart(2, '0')} WORKS

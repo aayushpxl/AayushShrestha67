@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { uiuxProjects } from '../data/uiuxProjects';
 import ProjectMediaPlaceholder from '../components/ProjectMediaPlaceholder/ProjectMediaPlaceholder';
 import ProjectImage from '../components/ProjectMediaPlaceholder/ProjectImage';
+import ThemeSwitcher from '../components/ThemeSwitcher/ThemeSwitcher';
 import './UIUXPage.css';
 
 export default function UIUXPage({
@@ -121,6 +122,7 @@ export default function UIUXPage({
           </button>
 
           <div className="uiux-nav-meta">
+            <ThemeSwitcher variant="navbar" />
             <span className="uiux-pill">ARCHIVE</span>
             <span className="uiux-count-badge">{String(uiuxProjects.length).padStart(2, '0')} WORKS</span>
           </div>

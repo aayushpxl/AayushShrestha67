@@ -14,7 +14,6 @@ import {
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 
 import cardGLB from './card.glb';
-import lanyard from './lanyard.png';
 
 import * as THREE from 'three';
 
@@ -91,7 +90,6 @@ export default function Lanyard({
   frontImage = null,
   backImage = null,
   imageFit = 'cover',
-  lanyardImage = null,
   lanyardWidth = 1,
   wrapperStyle = {},
   wrapperClassName = 'relative z-0 w-full h-screen flex justify-center items-center transform scale-100 origin-center',
@@ -144,7 +142,6 @@ export default function Lanyard({
               frontImage={frontImage}
               backImage={backImage}
               imageFit={imageFit}
-              lanyardImage={lanyardImage}
               lanyardWidth={lanyardWidth}
             />
           </Physics>
@@ -191,7 +188,6 @@ function Band({
   frontImage = null,
   backImage = null,
   imageFit = 'cover',
-  lanyardImage = null,
   lanyardWidth = 1,
 }) {
   const band = useRef();
@@ -215,23 +211,8 @@ function Band({
   };
 
   const { nodes, materials } = useGLTF(cardGLB);
-  const loadedTexture = useTexture(lanyardImage || lanyard);
   const frontTex = useTexture(frontImage || BLANK_PIXEL);
   const backTex = useTexture(backImage || BLANK_PIXEL);
-
-  const strapTexture = useMemo(() => {
-    const cloned = loadedTexture.clone();
-    cloned.wrapS = THREE.RepeatWrapping;
-    cloned.wrapT = THREE.RepeatWrapping;
-    cloned.needsUpdate = true;
-    return cloned;
-  }, [loadedTexture]);
-
-  useEffect(() => {
-    return () => {
-      strapTexture.dispose();
-    };
-  }, [strapTexture]);
 
   const cardMap = useMemo(() => {
     const baseMap = materials?.base?.map;
@@ -426,12 +407,9 @@ function Band({
       <mesh ref={band}>
         <meshLineGeometry />
         <meshLineMaterial
-          color="white"
+          color="#000000"
           depthTest={false}
           resolution={isMobile ? [1000, 2000] : [1000, 1000]}
-          useMap
-          map={strapTexture}
-          repeat={[-4, 1]}
           lineWidth={lanyardWidth}
         />
       </mesh>

@@ -10,8 +10,11 @@ import { Meteors } from '@/components/ui/meteors';
 import { KineticText } from '@/components/ui/kinetic-text';
 import { PointerHighlight } from '@/components/ui/pointer-highlight';
 import { SwappingText } from '@/components/ui/swapping-text';
-import { BlurText, RevealUp } from '@/components/ui/blur-text';
+import { BlurText, RevealUp, RotatingHeadline } from '@/components/ui/blur-text';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
+import ThemeSwitcher from '../../components/ThemeSwitcher/ThemeSwitcher';
+import AsciiKoiPond from '../../components/AsciiKoiPond/AsciiKoiPond';
+import AskKoiPond from '../../components/AskKoiPond/AskKoiPond';
 import { CONTACT_EMAIL } from '../../config/contact';
 import { AGENCY_PROFILE, INSTAGRAM_PROFILE } from '../../data/contentCreation';
 import campingImg from '../../assets/interest/camping.jpg';
@@ -22,6 +25,7 @@ import chessImg from '../../assets/interest/chess.jpg';
 import collectingImg from '../../assets/interest/collectiongandexploring.jpg';
 import filmmakingImg from '../../assets/interest/filmmaking.jpg';
 import aayushAvatarImg from '../../assets/aayush-about-avatar.jpg';
+import dinoLogoImg from '../../assets/dino-logo.png';
 import lanyardFrontImg from '../../assets/3dimage/front.jpg';
 import lanyardBackImg from '../../assets/3dimage/back.jpg';
 
@@ -467,6 +471,14 @@ function BrandLogoMark({ id }) {
 const CV_FILE_URL = '/docs/Aayush_Shrestha_CV.pdf';
 const CV_DOWNLOAD_NAME = 'Aayush_Shrestha_CV.pdf';
 
+const HERO_HEADLINES = [
+  ["Some Things I've Been", 'Working On Lately'],
+  ['Probably', 'Overdesigned'],
+  ['The Good Stuff', 'Is Below'],
+  ['Curiosity,', 'Ctrl + Z, Repeat'],
+  ['Still Here?', 'Nice.'],
+];
+
 const HERO_QUOTES = [
   'I surely believe that ordinary people can create extraordinary things.',
 ];
@@ -485,6 +497,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [quoteIndex, setQuoteIndex] = useState(0);
+  const [pondPulse, setPondPulse] = useState(0);
   const [showLanyard, setShowLanyard] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 981px)').matches : false
   );
@@ -576,11 +589,11 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             onClick={(e) => scrollToSection(e, ['#hero'])}
           >
             <div className="reelup-logo-icon">
-              {/* Minimal Monogram Mark */}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 4L4 20h3.5l1.6-3.5h5.8L16.5 20H20L12 4z" fill="#ffffff" stroke="none" />
-                <path d="M10.2 13.5L12 9.4l1.8 4.1h-3.6z" fill="#09090b" stroke="none" />
-              </svg>
+              <img
+                src={dinoLogoImg}
+                alt="Aayush Shrestha Dino Mascot"
+                className="reelup-logo-img"
+              />
             </div>
             <KineticText
               text="Aayush Shrestha"
@@ -639,10 +652,11 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           </ul>
 
           <div className="reelup-nav-actions">
+            <ThemeSwitcher variant="navbar" />
             <button
               type="button"
               className="reelup-btn-link"
-              onClick={(e) => scrollToSection(e, ['#contact', '.reelup-footer'])}
+              onClick={(e) => scrollToSection(e, ['#ask-anything', '.reelup-illustration-band'])}
             >
               Let&apos;s Talk
             </button>
@@ -789,12 +803,14 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
           <button
             type="button"
             className="reelup-mobile-talk-btn"
-            onClick={(e) => scrollToSection(e, ['#contact', '.reelup-footer'])}
+            onClick={(e) => scrollToSection(e, ['#ask-anything', '.reelup-illustration-band'])}
           >
             <span>Let&apos;s Talk</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
+
+        <ThemeSwitcher variant="drawer" />
       </aside>
 
       {/* ─────────────────────────────────────────────────────────────
@@ -803,11 +819,9 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       ───────────────────────────────────────────────────────────── */}
       <section id="hero" className="reelup-hero">
         <div className="reelup-container">
-          {/* 1. Large Centered Headline at the top */}
-          <h1 className="reelup-hero-title">
-            <BlurText text="Some Things I've Been" immediate delay={0.04} stagger={0.06} />
-            <br />
-            <BlurText text="Working On Lately" immediate delay={0.28} stagger={0.06} />
+          {/* 1. Large Centered Rotating Headline at the top */}
+          <h1 className="reelup-hero-title" aria-live="polite">
+            <RotatingHeadline lines={HERO_HEADLINES} intervalMs={120000} />
           </h1>
 
           {/* 2. Custom Playing-Card Deck Fan directly beneath the headline */}
@@ -868,12 +882,12 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               }}
             >
               <CreativeContactButton
-                href="#contact"
+                href="#ask-anything"
                 label="Let's Talk"
-                hoverLabel="Stay in Touch"
+                hoverLabel="Ask Anything"
                 variant="light"
                 size="md"
-                onClick={(e) => scrollToSection(e, ['#contact', '.reelup-footer'])}
+                onClick={(e) => scrollToSection(e, ['#ask-anything', '.reelup-illustration-band'])}
               />
             </motion.div>
           </div>
@@ -1401,8 +1415,8 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             I&apos;ve Always Had a Lot<br />
             of{' '}
             <PointerHighlight
-              rectangleClassName="bg-[#ede9fe]/85 border-[#7c3aed]/55 rounded-md"
-              pointerClassName="text-[#7c3aed]"
+              rectangleClassName="reelup-interest-highlight-rect rounded-md"
+              pointerClassName="reelup-interest-highlight-pointer"
               containerClassName="inline-block px-2 py-0.5 align-baseline"
             >
               <SwappingText
@@ -1421,59 +1435,10 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       {/* ─────────────────────────────────────────────────────────────
           7. EDITORIAL ILLUSTRATION BAND (Replaces Blog section while hidden)
       ───────────────────────────────────────────────────────────── */}
-      <section className="reelup-illustration-band" aria-label="Creative studio illustration">
+      <section id="ask-anything" className="reelup-illustration-band" aria-label="Ask the koi pond">
+        <AsciiKoiPond ripplePulse={pondPulse} />
         <div className="reelup-container reelup-illustration-inner">
-          <svg
-            className="reelup-studio-svg"
-            viewBox="0 0 420 180"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            {/* Soft monochrome backdrop shapes */}
-            <circle cx="210" cy="92" r="68" fill="#f4f4f5" />
-            <rect x="74" y="138" width="272" height="1.5" rx="0.75" fill="#e4e4e7" />
-
-            {/* Left floating wireframe window */}
-            <g>
-              <rect x="64" y="42" width="96" height="66" rx="10" fill="#ffffff" stroke="#09090b" strokeWidth="1.6" />
-              <line x1="64" y1="58" x2="160" y2="58" stroke="#e4e4e7" strokeWidth="1.4" />
-              <circle cx="74" cy="50" r="2.2" fill="#09090b" />
-              <circle cx="82" cy="50" r="2.2" fill="#a1a1aa" />
-              <rect x="74" y="67" width="38" height="28" rx="4" fill="#f4f4f5" stroke="#d4d4d8" strokeWidth="1.2" />
-              <line x1="120" y1="71" x2="148" y2="71" stroke="#09090b" strokeWidth="2" strokeLinecap="round" />
-              <line x1="120" y1="80" x2="144" y2="80" stroke="#a1a1aa" strokeWidth="1.8" strokeLinecap="round" />
-              <line x1="120" y1="89" x2="138" y2="89" stroke="#d4d4d8" strokeWidth="1.8" strokeLinecap="round" />
-            </g>
-
-            {/* Center laptop & coffee desk scene */}
-            <g>
-              <rect x="148" y="64" width="124" height="74" rx="8" fill="#ffffff" stroke="#09090b" strokeWidth="1.8" />
-              <rect x="156" y="72" width="108" height="58" rx="4" fill="#fafafa" stroke="#e4e4e7" strokeWidth="1.2" />
-              {/* Play / mountain sketch inside screen */}
-              <path d="M164 122 L192 94 L214 112 L234 90 L256 122 Z" fill="#e4e4e7" />
-              <circle cx="182" cy="88" r="6" fill="#09090b" />
-              <path d="M132 138 H288 L280 146 H140 L132 138 Z" fill="#09090b" />
-            </g>
-
-            {/* Right camera & sketchbook */}
-            <g>
-              <rect x="280" y="54" width="76" height="56" rx="10" fill="#ffffff" stroke="#09090b" strokeWidth="1.6" />
-              <rect x="294" y="47" width="22" height="7" rx="3" fill="#09090b" />
-              <circle cx="318" cy="82" r="14" fill="#fafafa" stroke="#09090b" strokeWidth="1.6" />
-              <circle cx="318" cy="82" r="6" fill="#09090b" />
-              <circle cx="342" cy="66" r="2.5" fill="#71717a" />
-            </g>
-
-            {/* Floating sparkles & pencil accent */}
-            <path d="M210 20 L213 28 L221 31 L213 34 L210 42 L207 34 L199 31 L207 28 Z" fill="#09090b" />
-            <circle cx="136" cy="28" r="3" fill="#a1a1aa" />
-            <circle cx="290" cy="30" r="2.5" fill="#d4d4d8" />
-          </svg>
-
-          <p className="reelup-illustration-caption">
-            Sketching interfaces, writing code &amp; capturing frames — new stories coming soon.
-          </p>
+          <AskKoiPond onPondPulse={() => setPondPulse((n) => n + 1)} />
         </div>
       </section>
 
@@ -1551,10 +1516,11 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 onClick={(e) => scrollToSection(e, ['#hero'])}
               >
                 <div className="reelup-logo-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 4L4 20h3.5l1.6-3.5h5.8L16.5 20H20L12 4z" fill="#ffffff" stroke="none" />
-                    <path d="M10.2 13.5L12 9.4l1.8 4.1h-3.6z" fill="#09090b" stroke="none" />
-                  </svg>
+                  <img
+                    src={dinoLogoImg}
+                    alt="Aayush Shrestha Dino Mascot"
+                    className="reelup-logo-img"
+                  />
                 </div>
                 <span>Aayush Shrestha</span>
               </a>
@@ -1646,6 +1612,8 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               </ul>
             </div>
           </div>
+
+          <ThemeSwitcher variant="footer" />
 
           <div className="reelup-footer-bottom">
             <span>© {new Date().getFullYear()} Aayush Shrestha. All rights reserved.</span>

@@ -1,0 +1,1361 @@
+/* ==========================================================================
+   MULTI-COLOR WEBSITE THEME ENGINE
+   Supports: default (Studio Light), ember (#E83527 Dino Red), and obsidian (Dark).
+   ========================================================================== */
+
+/* Shared PointerHighlight theme hooks (Default Violet) */
+.reelup-interest-highlight-rect {
+  background: rgba(237, 233, 254, 0.85) !important;
+  border-color: rgba(124, 58, 237, 0.55) !important;
+}
+
+.reelup-interest-highlight-pointer {
+  color: #7c3aed !important;
+}
+
+/* Smooth transitions when switching palettes */
+html[data-color-theme] body,
+html[data-color-theme] .reelup-page,
+html[data-color-theme] .reelup-navbar,
+html[data-color-theme] .reelup-hero,
+html[data-color-theme] .oguz-intro-section,
+html[data-color-theme] .eco-section,
+html[data-color-theme] .edu-section,
+html[data-color-theme] .reelup-benchmarks-section,
+html[data-color-theme] .reelup-testimonial-section,
+html[data-color-theme] .reelup-illustration-band,
+html[data-color-theme] .reelup-footer,
+html[data-color-theme] .uiux-page,
+html[data-color-theme] .cc-page {
+  transition: background-color 320ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+/* ── Palette Variables for Vibrant Color Mode (Dino Red) ── */
+html[data-color-theme='ember'] {
+  --t-bg: #e83527;
+  --t-bg-deep: #d42b1e;
+  --t-bg-footer: #b92217;
+  --t-nav-bg: rgba(232, 53, 39, 0.94);
+  --t-cream: #fff4df;
+  --t-cream-alt: #fffaf0;
+  --t-cream-pill: #ffe7c6;
+  --t-cream-border: rgba(232, 53, 39, 0.22);
+  --t-ink-on-bg: #fff4df;
+  --t-ink-muted-on-bg: rgba(255, 244, 223, 0.86);
+  --t-ink-on-cream: #240907;
+  --t-ink-muted-on-cream: #753028;
+  --t-btn-ink: #b91c1c;
+  --t-border-on-bg: rgba(255, 244, 223, 0.24);
+  --t-highlight-bg: rgba(232, 53, 39, 0.16);
+  --t-highlight-border: rgba(232, 53, 39, 0.65);
+  --t-accent: #e83527;
+  --t-shadow-tint: rgba(110, 18, 10, 0.34);
+}
+
+/* ==========================================================================
+   EMBER / DINO RED MODE (#E83527 + #FFF4DF)
+   ========================================================================== */
+html[data-color-theme='ember'],
+html[data-color-theme='ember'] body,
+html[data-color-theme='ember'] #root,
+html[data-color-theme='ember'] .app-container,
+html[data-color-theme='ember'] .reelup-page {
+  background-color: var(--t-bg);
+  color: var(--t-ink-on-bg);
+}
+
+/* Navbar */
+html[data-color-theme='ember'] .reelup-navbar {
+  background: var(--t-nav-bg);
+  border-bottom-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-logo,
+html[data-color-theme='ember'] .reelup-logo-kinetic,
+html[data-color-theme='ember'] .reelup-nav-link,
+html[data-color-theme='ember'] .reelup-btn-link {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-nav-link:hover {
+  opacity: 0.78;
+}
+
+html[data-color-theme='ember'] .reelup-logo-icon {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+html[data-color-theme='ember'] .reelup-navbar .reelup-btn-primary,
+html[data-color-theme='ember'] .reelup-hero .reelup-btn-primary {
+  background: var(--t-cream);
+  color: var(--t-btn-ink);
+  border-color: var(--t-cream);
+  box-shadow: 0 6px 18px -6px var(--t-shadow-tint);
+}
+
+html[data-color-theme='ember'] .reelup-navbar .reelup-btn-primary:hover,
+html[data-color-theme='ember'] .reelup-hero .reelup-btn-primary:hover {
+  background: #ffffff;
+}
+
+html[data-color-theme='ember'] .reelup-menu-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--t-border-on-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-menu-toggle.is-open {
+  background: var(--t-cream);
+  border-color: var(--t-cream);
+  color: var(--t-btn-ink);
+}
+
+/* Navbar Theme Pill */
+html[data-color-theme='ember'] .theme-nav-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--t-border-on-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .theme-nav-swatch {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+html[data-color-theme='ember'] .theme-nav-swatch.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+html[data-color-theme='ember'] .theme-mobile-trigger {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--t-border-on-bg);
+}
+
+/* Hero Section */
+html[data-color-theme='ember'] .reelup-hero {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.12), transparent 62%),
+    var(--t-bg);
+}
+
+html[data-color-theme='ember'] .reelup-hero-title {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-hero-subtitle {
+  color: var(--t-ink-muted-on-bg);
+}
+
+html[data-color-theme='ember'] .creative-contact-btn--light {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--t-ink-on-bg);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+html[data-color-theme='ember'] .creative-contact-btn--light:hover {
+  background: var(--t-cream);
+  color: var(--t-btn-ink);
+  border-color: var(--t-cream);
+}
+
+html[data-color-theme='ember'] .playing-card {
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 28px -8px var(--t-shadow-tint);
+}
+
+/* Brand Ticker */
+html[data-color-theme='ember'] .reelup-brands-note-outside {
+  background: var(--t-bg);
+}
+
+html[data-color-theme='ember'] .reelup-brands-note-wrap,
+html[data-color-theme='ember'] .reelup-brands-note,
+html[data-color-theme='ember'] .reelup-brands-arrow {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-brands-note {
+  opacity: 0.96;
+}
+
+html[data-color-theme='ember'] .reelup-brands-strip {
+  background: var(--t-bg-deep);
+  border-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-brand-item {
+  color: var(--t-ink-on-bg);
+}
+
+/* About Section (Warm Cream Surface) */
+html[data-color-theme='ember'] .oguz-intro-section {
+  background-color: var(--t-cream);
+  border-bottom-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .oguz-greeting,
+html[data-color-theme='ember'] .oguz-headline,
+html[data-color-theme='ember'] .oguz-intro-quote-text {
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .oguz-description,
+html[data-color-theme='ember'] .oguz-intro-quote,
+html[data-color-theme='ember'] .oguz-my-own-title {
+  color: var(--t-ink-muted-on-cream);
+}
+
+html[data-color-theme='ember'] .oguz-digital-underline path {
+  stroke: var(--t-accent);
+  opacity: 0.42;
+}
+
+html[data-color-theme='ember'] .oguz-socials-strip {
+  border-top-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .oguz-my-own-link {
+  background: var(--t-cream-pill);
+  border-color: var(--t-cream-border);
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .oguz-my-own-link:hover {
+  background: var(--t-bg);
+  border-color: var(--t-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .oguz-my-own-link:hover .oguz-agency-tag {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .oguz-personal-link {
+  background: var(--t-cream-alt);
+  border-color: var(--t-cream-border);
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .oguz-personal-link:hover {
+  border-color: var(--t-accent);
+}
+
+html[data-color-theme='ember'] .oguz-lanyard-hint {
+  background: var(--t-cream-alt);
+  border-color: var(--t-cream-border);
+  color: var(--t-ink-muted-on-cream);
+}
+
+/* Work Showcase Section (Vibrant Primary Canvas + Cream Cards) */
+html[data-color-theme='ember'] .eco-section {
+  background: var(--t-bg);
+  border-bottom-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .eco-title-light,
+html[data-color-theme='ember'] .creative-stats-sub {
+  color: var(--t-ink-muted-on-bg);
+}
+
+html[data-color-theme='ember'] .eco-headline,
+html[data-color-theme='ember'] .eco-title-medium,
+html[data-color-theme='ember'] .eco-title-bold,
+html[data-color-theme='ember'] .eco-arrow,
+html[data-color-theme='ember'] .creative-stats-num,
+html[data-color-theme='ember'] .creative-stats-title {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .eco-contact-btn {
+  background: var(--t-cream);
+  color: var(--t-btn-ink) !important;
+}
+
+html[data-color-theme='ember'] .eco-contact-btn:hover {
+  background: #ffffff;
+}
+
+html[data-color-theme='ember'] .creative-icon-circle {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--t-border-on-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .editorial-cat-card {
+  background: var(--t-cream);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+html[data-color-theme='ember'] .editorial-cat-card:hover {
+  background: var(--t-cream-alt);
+  border-color: #ffffff;
+  box-shadow: 0 18px 34px -14px var(--t-shadow-tint);
+}
+
+html[data-color-theme='ember'] .editorial-cat-num,
+html[data-color-theme='ember'] .editorial-cat-title {
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .editorial-cat-kicker,
+html[data-color-theme='ember'] .editorial-cat-sub {
+  color: var(--t-ink-muted-on-cream);
+}
+
+html[data-color-theme='ember'] .editorial-cat-desc {
+  color: var(--t-ink-on-cream);
+  opacity: 0.85;
+}
+
+html[data-color-theme='ember'] .editorial-cat-illustration {
+  background: var(--t-cream-alt);
+  border-color: var(--t-cream-border);
+}
+
+/* Education Section (Cream Surface + Vibrant Active Card) */
+html[data-color-theme='ember'] .edu-section {
+  background: var(--t-cream);
+  border-bottom-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .edu-section .reelup-section-badge,
+html[data-color-theme='ember'] .reelup-testimonial-section .reelup-section-badge {
+  background: var(--t-cream-pill);
+  border-color: var(--t-cream-border);
+  color: var(--t-btn-ink);
+}
+
+html[data-color-theme='ember'] .edu-section .reelup-section-title,
+html[data-color-theme='ember'] .reelup-testimonial-section .reelup-section-title {
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .edu-title-muted {
+  color: var(--t-ink-muted-on-cream);
+}
+
+html[data-color-theme='ember'] .edu-topbar {
+  border-bottom-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .edu-rolling-text {
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .edu-year-switcher {
+  background: var(--t-cream-pill);
+  border-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .edu-year-tab {
+  color: var(--t-ink-muted-on-cream);
+}
+
+html[data-color-theme='ember'] .edu-year-tab.is-active {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .edu-year-tab-bg {
+  background: var(--t-bg);
+}
+
+html[data-color-theme='ember'] .edu-step-card {
+  background: var(--t-cream-alt);
+  border-color: var(--t-cream-border);
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .edu-step-card.is-active {
+  background: var(--t-bg);
+  border-color: var(--t-bg);
+  color: var(--t-ink-on-bg);
+  box-shadow: 0 24px 48px -20px var(--t-shadow-tint);
+}
+
+html[data-color-theme='ember'] .edu-step-card.is-active .edu-step-institution,
+html[data-color-theme='ember'] .edu-step-card.is-active .edu-step-level,
+html[data-color-theme='ember'] .edu-step-card.is-active .edu-step-foot {
+  color: var(--t-ink-muted-on-bg);
+}
+
+html[data-color-theme='ember'] .edu-elevation-progress {
+  background: var(--t-bg);
+}
+
+/* Certifications Section */
+html[data-color-theme='ember'] .reelup-benchmarks-section {
+  background: var(--t-bg);
+  border-bottom-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-benchmarks-section .reelup-section-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--t-border-on-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-benchmarks-section .reelup-section-title {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-shopify-pill {
+  background: var(--t-cream);
+  color: var(--t-btn-ink);
+}
+
+html[data-color-theme='ember'] .reelup-benchmark-card {
+  background: var(--t-cream);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+html[data-color-theme='ember'] .reelup-benchmark-value {
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .reelup-benchmark-label {
+  color: var(--t-btn-ink);
+}
+
+html[data-color-theme='ember'] .reelup-benchmark-sub {
+  color: var(--t-ink-muted-on-cream);
+}
+
+/* Interests Section */
+html[data-color-theme='ember'] .reelup-testimonial-section {
+  background: var(--t-cream);
+  border-bottom-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .reelup-interest-highlight-rect {
+  background: var(--t-highlight-bg) !important;
+  border-color: var(--t-highlight-border) !important;
+}
+
+html[data-color-theme='ember'] .reelup-interest-highlight-pointer {
+  color: var(--t-accent) !important;
+}
+
+html[data-color-theme='ember'] .reelup-interest-card {
+  background: var(--t-cream-alt);
+  border-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .reelup-interest-title {
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .reelup-interest-desc {
+  color: var(--t-ink-muted-on-cream);
+}
+
+html[data-color-theme='ember'] .reelup-interest-tag {
+  background: var(--t-cream-pill);
+  border-color: var(--t-cream-border);
+  color: var(--t-btn-ink);
+}
+
+html[data-color-theme='ember'] .reelup-dot.active {
+  background: var(--t-accent);
+}
+
+/* Deep Lake Koi Pond Band (preserved across themes) */
+html[data-color-theme='ember'] .reelup-illustration-band {
+  background: #0d1d22;
+  border-top: 1px solid var(--t-cream-border);
+}
+
+/* Footer */
+html[data-color-theme='ember'] .reelup-footer {
+  background: var(--t-bg-footer);
+  border-top-color: var(--t-border-on-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-footer-tagline,
+html[data-color-theme='ember'] .reelup-footer-col-title,
+html[data-color-theme='ember'] .reelup-footer-bottom,
+html[data-color-theme='ember'] .reelup-footer-status {
+  color: var(--t-ink-muted-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-footer-status {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-footer-links a {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-stay-message-wrap,
+html[data-color-theme='ember'] .reelup-stay-pill {
+  background: var(--t-cream-alt);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+html[data-color-theme='ember'] .reelup-stay-submit-circle {
+  background: var(--t-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-footer-bottom {
+  border-top-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .reelup-footer-top-btn {
+  background: var(--t-cream);
+  color: var(--t-btn-ink);
+  border-color: var(--t-cream);
+}
+
+html[data-color-theme='ember'] .theme-footer-bar {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .theme-footer-kicker {
+  color: var(--t-ink-muted-on-bg);
+}
+
+html[data-color-theme='ember'] .theme-footer-active-name {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .theme-chip-btn--footer {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--t-border-on-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .theme-chip-btn--footer.is-active {
+  background: var(--t-cream);
+  border-color: var(--t-cream);
+  color: var(--t-btn-ink);
+}
+
+/* Category, UI/UX & Video Subpages on Ember Mode */
+html[data-color-theme='ember'] .uiux-page,
+html[data-color-theme='ember'] .cc-page {
+  background: var(--t-cream);
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .uiux-nav-bar,
+html[data-color-theme='ember'] .cc-nav-bar {
+  background: var(--t-nav-bg);
+  border-bottom-color: var(--t-border-on-bg);
+}
+
+html[data-color-theme='ember'] .uiux-back-button,
+html[data-color-theme='ember'] .cc-back-button {
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .uiux-pill,
+html[data-color-theme='ember'] .cc-pill {
+  background: var(--t-cream);
+  border-color: var(--t-cream);
+  color: var(--t-btn-ink);
+}
+
+html[data-color-theme='ember'] .uiux-count-badge,
+html[data-color-theme='ember'] .cc-count-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--t-border-on-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .uiux-filter-pill.is-active,
+html[data-color-theme='ember'] .uiux-behance-link,
+html[data-color-theme='ember'] .cc-ig-link-btn:not(.cc-ig-link-agency) {
+  background: var(--t-bg);
+  border-color: var(--t-bg);
+  color: var(--t-ink-on-bg);
+}
+
+html[data-color-theme='ember'] .uiux-behance-banner,
+html[data-color-theme='ember'] .uiux-viewer-behance-bar {
+  background: var(--t-cream-alt);
+  border-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .uiux-title,
+html[data-color-theme='ember'] .uiux-card-title,
+html[data-color-theme='ember'] .uiux-behance-banner-title,
+html[data-color-theme='ember'] .cc-title,
+html[data-color-theme='ember'] .cc-video-title,
+html[data-color-theme='ember'] .cc-footer-back-link {
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .uiux-description,
+html[data-color-theme='ember'] .uiux-header-caption,
+html[data-color-theme='ember'] .uiux-card-category,
+html[data-color-theme='ember'] .cc-description,
+html[data-color-theme='ember'] .cc-header-caption,
+html[data-color-theme='ember'] .cc-ig-cta-note {
+  color: var(--t-ink-muted-on-cream);
+}
+
+html[data-color-theme='ember'] .cc-footer {
+  background: var(--t-cream-alt);
+  border-top-color: var(--t-cream-border);
+}
+
+/* ==========================================================================
+   OBSIDIAN DARK MODE
+   ========================================================================== */
+html[data-color-theme='obsidian'],
+html[data-color-theme='obsidian'] body,
+html[data-color-theme='obsidian'] #root,
+html[data-color-theme='obsidian'] .app-container,
+html[data-color-theme='obsidian'] .reelup-page {
+  background-color: #09090b;
+  color: #fafafa;
+}
+
+/* Navbar & Theme Controls */
+html[data-color-theme='obsidian'] .reelup-navbar {
+  background: rgba(9, 9, 11, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-color-theme='obsidian'] .reelup-logo,
+html[data-color-theme='obsidian'] .reelup-logo-kinetic,
+html[data-color-theme='obsidian'] .reelup-nav-link,
+html[data-color-theme='obsidian'] .reelup-btn-link,
+html[data-color-theme='obsidian'] .reelup-hero-title,
+html[data-color-theme='obsidian'] .eco-headline,
+html[data-color-theme='obsidian'] .eco-title-medium,
+html[data-color-theme='obsidian'] .eco-title-bold,
+html[data-color-theme='obsidian'] .eco-arrow,
+html[data-color-theme='obsidian'] .creative-stats-num,
+html[data-color-theme='obsidian'] .creative-stats-title,
+html[data-color-theme='obsidian'] .oguz-greeting,
+html[data-color-theme='obsidian'] .oguz-headline,
+html[data-color-theme='obsidian'] .oguz-intro-quote-text,
+html[data-color-theme='obsidian'] .reelup-section-title,
+html[data-color-theme='obsidian'] .reelup-benchmark-value,
+html[data-color-theme='obsidian'] .reelup-benchmark-label,
+html[data-color-theme='obsidian'] .reelup-interest-title,
+html[data-color-theme='obsidian'] .edu-rolling-text,
+html[data-color-theme='obsidian'] .reelup-footer-col-title,
+html[data-color-theme='obsidian'] .reelup-footer-links a,
+html[data-color-theme='obsidian'] .theme-footer-active-name {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-nav-link {
+  color: #cbd5e1;
+}
+
+html[data-color-theme='obsidian'] .reelup-nav-link:hover,
+html[data-color-theme='obsidian'] .reelup-footer-links a:hover {
+  color: #ffffff;
+}
+
+html[data-color-theme='obsidian'] .reelup-navbar .reelup-btn-primary,
+html[data-color-theme='obsidian'] .reelup-hero .reelup-btn-primary,
+html[data-color-theme='obsidian'] .eco-contact-btn {
+  background: #fafafa;
+  color: #09090b !important;
+  border-color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-navbar .reelup-btn-primary:hover,
+html[data-color-theme='obsidian'] .reelup-hero .reelup-btn-primary:hover,
+html[data-color-theme='obsidian'] .eco-contact-btn:hover {
+  background: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .creative-contact-btn--light {
+  background: #18181b;
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+html[data-color-theme='obsidian'] .creative-contact-btn--light:hover {
+  background: #27272a;
+}
+
+html[data-color-theme='obsidian'] .theme-nav-pill,
+html[data-color-theme='obsidian'] .theme-mobile-trigger {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .theme-nav-swatch {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+html[data-color-theme='obsidian'] .theme-nav-swatch.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.24);
+}
+
+html[data-color-theme='obsidian'] .theme-nav-swatch::after {
+  background: #27272a;
+  color: #fafafa;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-color-theme='obsidian'] .reelup-menu-toggle {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-mobile-drawer,
+html[data-color-theme='obsidian'] .theme-mobile-popover {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fafafa;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65);
+}
+
+html[data-color-theme='obsidian'] .reelup-mobile-drawer-head,
+html[data-color-theme='obsidian'] .reelup-mobile-drawer-actions,
+html[data-color-theme='obsidian'] .theme-drawer-section,
+html[data-color-theme='obsidian'] .theme-popover-head {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-color-theme='obsidian'] .reelup-mobile-nav-link,
+html[data-color-theme='obsidian'] .theme-popover-item {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-mobile-nav-link:hover,
+html[data-color-theme='obsidian'] .reelup-mobile-nav-link:active,
+html[data-color-theme='obsidian'] .theme-popover-item:hover,
+html[data-color-theme='obsidian'] .theme-popover-item.is-active {
+  background: #27272a;
+}
+
+html[data-color-theme='obsidian'] .reelup-mobile-nav-link:hover .reelup-mobile-nav-arrow {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-mobile-talk-btn,
+html[data-color-theme='obsidian'] .theme-chip-btn.is-active {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .theme-chip-btn {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .theme-popover-item-text small {
+  color: #a1a1aa;
+}
+
+/* Main Portfolio Section Surfaces */
+html[data-color-theme='obsidian'] .reelup-hero,
+html[data-color-theme='obsidian'] .eco-section,
+html[data-color-theme='obsidian'] .reelup-testimonial-section,
+html[data-color-theme='obsidian'] .reelup-footer {
+  background: #09090b;
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+html[data-color-theme='obsidian'] .oguz-intro-section,
+html[data-color-theme='obsidian'] .edu-section,
+html[data-color-theme='obsidian'] .reelup-benchmarks-section {
+  background: #111114;
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+html[data-color-theme='obsidian'] .reelup-illustration-band {
+  background: #0d1d22;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html[data-color-theme='obsidian'] .reelup-brands-note-outside {
+  background: #09090b;
+}
+
+html[data-color-theme='obsidian'] .reelup-brands-note-wrap,
+html[data-color-theme='obsidian'] .reelup-brands-note {
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .reelup-brands-arrow {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .reelup-brands-strip {
+  background: #141418;
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+html[data-color-theme='obsidian'] .reelup-brand-item {
+  color: #d4d4d8;
+}
+
+html[data-color-theme='obsidian'] .reelup-hero-subtitle,
+html[data-color-theme='obsidian'] .oguz-description,
+html[data-color-theme='obsidian'] .oguz-intro-quote,
+html[data-color-theme='obsidian'] .oguz-my-own-title,
+html[data-color-theme='obsidian'] .eco-title-light,
+html[data-color-theme='obsidian'] .creative-stats-sub,
+html[data-color-theme='obsidian'] .editorial-cat-desc,
+html[data-color-theme='obsidian'] .editorial-cat-kicker,
+html[data-color-theme='obsidian'] .editorial-cat-sub,
+html[data-color-theme='obsidian'] .edu-title-muted,
+html[data-color-theme='obsidian'] .reelup-benchmark-sub,
+html[data-color-theme='obsidian'] .reelup-interest-desc,
+html[data-color-theme='obsidian'] .reelup-footer-tagline,
+html[data-color-theme='obsidian'] .reelup-footer-bottom,
+html[data-color-theme='obsidian'] .theme-footer-kicker {
+  color: #a1a1aa;
+}
+
+/* About Socials & Editorial Work Cards */
+html[data-color-theme='obsidian'] .creative-icon-circle {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .creative-icon-circle:hover {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-card,
+html[data-color-theme='obsidian'] .reelup-benchmark-card,
+html[data-color-theme='obsidian'] .reelup-interest-card,
+html[data-color-theme='obsidian'] .edu-step-card,
+html[data-color-theme='obsidian'] .theme-footer-bar {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-card:hover {
+  background: #1f1f24;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-num,
+html[data-color-theme='obsidian'] .editorial-cat-title {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-subs {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-sep,
+html[data-color-theme='obsidian'] .editorial-cat-dot {
+  color: #52525b;
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-card:hover .editorial-cat-sub {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-arrow {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-card:hover .editorial-cat-arrow {
+  background: #27272a;
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .editorial-cat-illustration {
+  background: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-color-theme='obsidian'] .oguz-socials-strip,
+html[data-color-theme='obsidian'] .oguz-socials-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-color-theme='obsidian'] .oguz-socials-divider {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-color-theme='obsidian'] .oguz-my-own-link,
+html[data-color-theme='obsidian'] .oguz-personal-link,
+html[data-color-theme='obsidian'] .reelup-interest-tag,
+html[data-color-theme='obsidian'] .edu-year-switcher,
+html[data-color-theme='obsidian'] .reelup-section-badge,
+html[data-color-theme='obsidian'] .oguz-lanyard-hint {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .oguz-my-own-link:hover,
+html[data-color-theme='obsidian'] .oguz-personal-link:hover {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+html[data-color-theme='obsidian'] .oguz-agency-tag {
+  background: #27272a;
+  color: #d4d4d8;
+}
+
+/* Education Section */
+html[data-color-theme='obsidian'] .edu-topbar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-color-theme='obsidian'] .edu-step-index {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .edu-step-level {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .edu-step-institution {
+  color: #d4d4d8;
+}
+
+html[data-color-theme='obsidian'] .edu-step-foot {
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .edu-step-watermark {
+  color: rgba(255, 255, 255, 0.05);
+}
+
+html[data-color-theme='obsidian'] .edu-step-card.is-active {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .edu-step-card.is-active .edu-step-index {
+  background: rgba(9, 9, 11, 0.08);
+  border-color: rgba(9, 9, 11, 0.14);
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .edu-step-card.is-active .edu-step-watermark {
+  color: rgba(9, 9, 11, 0.07);
+}
+
+html[data-color-theme='obsidian'] .edu-step-card.is-active .edu-step-institution,
+html[data-color-theme='obsidian'] .edu-step-card.is-active .edu-step-level,
+html[data-color-theme='obsidian'] .edu-step-card.is-active .edu-step-foot {
+  color: #52525b;
+}
+
+html[data-color-theme='obsidian'] .edu-year-tab {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .edu-year-tab.is-active {
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .edu-year-tab-bg,
+html[data-color-theme='obsidian'] .edu-elevation-progress,
+html[data-color-theme='obsidian'] .reelup-shopify-pill,
+html[data-color-theme='obsidian'] .reelup-dot.active {
+  background: #fafafa;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .edu-elevation-line {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-color-theme='obsidian'] .edu-stairs {
+  border-left-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Interests Highlights & Controls */
+html[data-color-theme='obsidian'] .reelup-interest-highlight-rect {
+  background: rgba(167, 139, 250, 0.18) !important;
+  border-color: rgba(167, 139, 250, 0.6) !important;
+}
+
+html[data-color-theme='obsidian'] .reelup-interest-highlight-pointer {
+  color: #a78bfa !important;
+}
+
+html[data-color-theme='obsidian'] .reelup-dot {
+  background: #3f3f46;
+}
+
+html[data-color-theme='obsidian'] .reelup-interest-arrow:hover {
+  color: #fafafa;
+  background: #27272a;
+}
+
+/* Footer Stay In Touch & Status */
+html[data-color-theme='obsidian'] .reelup-stay-message-wrap,
+html[data-color-theme='obsidian'] .reelup-stay-pill {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-color-theme='obsidian'] .reelup-stay-message,
+html[data-color-theme='obsidian'] .reelup-stay-input,
+html[data-color-theme='obsidian'] .reelup-stay-submit-label {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-stay-message::placeholder,
+html[data-color-theme='obsidian'] .reelup-stay-input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-color-theme='obsidian'] .reelup-stay-feedback.is-sent {
+  color: #34d399;
+}
+
+html[data-color-theme='obsidian'] .reelup-stay-feedback.is-error {
+  color: #f87171;
+}
+
+html[data-color-theme='obsidian'] .reelup-stay-fallback-link {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-stay-submit-circle,
+html[data-color-theme='obsidian'] .reelup-footer-top-btn {
+  background: #fafafa;
+  color: #09090b;
+  border-color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .reelup-footer-top-btn:hover {
+  background: #e4e4e7;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .reelup-footer-status {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .reelup-footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-color-theme='obsidian'] .theme-chip-btn--footer {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .theme-chip-btn--footer.is-active {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+/* ==========================================================================
+   OBSIDIAN: CATEGORY, UI/UX & VIDEO SUBPAGES + OVERLAYS
+   ========================================================================== */
+html[data-color-theme='obsidian'] .uiux-page,
+html[data-color-theme='obsidian'] .cc-page {
+  background: #09090b;
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .uiux-nav-bar,
+html[data-color-theme='obsidian'] .cc-nav-bar {
+  background: rgba(9, 9, 11, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-color-theme='obsidian'] .uiux-back-button,
+html[data-color-theme='obsidian'] .cc-back-button,
+html[data-color-theme='obsidian'] .uiux-title,
+html[data-color-theme='obsidian'] .uiux-card-title,
+html[data-color-theme='obsidian'] .uiux-behance-banner-title,
+html[data-color-theme='obsidian'] .uiux-type-title,
+html[data-color-theme='obsidian'] .uiux-empty-category-title,
+html[data-color-theme='obsidian'] .cc-title,
+html[data-color-theme='obsidian'] .cc-video-title,
+html[data-color-theme='obsidian'] .cc-empty-title,
+html[data-color-theme='obsidian'] .cc-footer-back-link,
+html[data-color-theme='obsidian'] .uiux-footer-back-link:hover {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .uiux-header-caption,
+html[data-color-theme='obsidian'] .uiux-description,
+html[data-color-theme='obsidian'] .uiux-behance-banner-sub,
+html[data-color-theme='obsidian'] .uiux-behance-note,
+html[data-color-theme='obsidian'] .uiux-card-category,
+html[data-color-theme='obsidian'] .uiux-card-index,
+html[data-color-theme='obsidian'] .uiux-type-badge,
+html[data-color-theme='obsidian'] .uiux-type-tools,
+html[data-color-theme='obsidian'] .uiux-empty-category-sub,
+html[data-color-theme='obsidian'] .uiux-footer-text,
+html[data-color-theme='obsidian'] .uiux-footer-back-link,
+html[data-color-theme='obsidian'] .project-media-placeholder-notice,
+html[data-color-theme='obsidian'] .cc-header-caption,
+html[data-color-theme='obsidian'] .cc-description,
+html[data-color-theme='obsidian'] .cc-ig-cta-note,
+html[data-color-theme='obsidian'] .cc-video-index,
+html[data-color-theme='obsidian'] .cc-empty-sub,
+html[data-color-theme='obsidian'] .cc-footer-text {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .uiux-pill,
+html[data-color-theme='obsidian'] .cc-pill,
+html[data-color-theme='obsidian'] .uiux-filter-pill.is-active,
+html[data-color-theme='obsidian'] .uiux-behance-link,
+html[data-color-theme='obsidian'] .cc-ig-link-btn:not(.cc-ig-link-agency),
+html[data-color-theme='obsidian'] .cc-unavailable-cta:not(.cc-unavailable-cta-secondary) {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .uiux-behance-link:hover,
+html[data-color-theme='obsidian'] .cc-ig-link-btn:not(.cc-ig-link-agency):hover,
+html[data-color-theme='obsidian'] .cc-unavailable-cta:not(.cc-unavailable-cta-secondary):hover {
+  background: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .uiux-count-badge,
+html[data-color-theme='obsidian'] .cc-count-badge,
+html[data-color-theme='obsidian'] .uiux-filter-pill,
+html[data-color-theme='obsidian'] .uiux-behance-banner,
+html[data-color-theme='obsidian'] .uiux-viewer-behance-bar,
+html[data-color-theme='obsidian'] .uiux-cv-link,
+html[data-color-theme='obsidian'] .uiux-card-loading-preview,
+html[data-color-theme='obsidian'] .uiux-artboard-loading-preview,
+html[data-color-theme='obsidian'] .project-media-placeholder,
+html[data-color-theme='obsidian'] .uiux-card-typographic-preview,
+html[data-color-theme='obsidian'] .uiux-empty-category,
+html[data-color-theme='obsidian'] .cc-ig-link-agency,
+html[data-color-theme='obsidian'] .cc-empty-box,
+html[data-color-theme='obsidian'] .cc-unavailable-cta-secondary {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .uiux-filter-pill:hover,
+html[data-color-theme='obsidian'] .uiux-cv-link:hover,
+html[data-color-theme='obsidian'] .cc-ig-link-agency:hover,
+html[data-color-theme='obsidian'] .cc-unavailable-cta-secondary:hover {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .cc-video-frame {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-color-theme='obsidian'] .cc-video-card:focus-visible .cc-video-frame {
+  outline-color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .cc-ig-agency-chip,
+html[data-color-theme='obsidian'] .cc-unavailable-badge,
+html[data-color-theme='obsidian'] .cc-empty-sub code,
+html[data-color-theme='obsidian'] .cc-empty-icon {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .uiux-footer,
+html[data-color-theme='obsidian'] .cc-footer {
+  background: #09090b;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+/* UI/UX & Category Detail Viewer Modal */
+html[data-color-theme='obsidian'] .uiux-viewer-backdrop,
+html[data-color-theme='obsidian'] .uiux-viewer-shell {
+  background: #09090b;
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .uiux-viewer-topbar {
+  background: rgba(9, 9, 11, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-color-theme='obsidian'] .uiux-viewer-return-btn,
+html[data-color-theme='obsidian'] .uiux-viewer-close-btn,
+html[data-color-theme='obsidian'] .uiux-sidebar-title,
+html[data-color-theme='obsidian'] .uiux-spec-value,
+html[data-color-theme='obsidian'] .uiux-nav-step-btn,
+html[data-color-theme='obsidian'] .uiux-bottom-nav-link,
+html[data-color-theme='obsidian'] .uiux-detail-heading,
+html[data-color-theme='obsidian'] .uiux-detail-item-title {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .uiux-viewer-close-btn:hover {
+  background: #27272a;
+}
+
+html[data-color-theme='obsidian'] .uiux-viewer-index,
+html[data-color-theme='obsidian'] .uiux-sidebar-category,
+html[data-color-theme='obsidian'] .uiux-sidebar-subtitle,
+html[data-color-theme='obsidian'] .uiux-spec-label,
+html[data-color-theme='obsidian'] .uiux-overview-text,
+html[data-color-theme='obsidian'] .uiux-nav-counter,
+html[data-color-theme='obsidian'] .uiux-artboard-caption,
+html[data-color-theme='obsidian'] .uiux-caption-index,
+html[data-color-theme='obsidian'] .uiux-detail-list-item {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .uiux-specs-grid,
+html[data-color-theme='obsidian'] .uiux-spec-item,
+html[data-color-theme='obsidian'] .uiux-sidebar-nav,
+html[data-color-theme='obsidian'] .uiux-detail-section,
+html[data-color-theme='obsidian'] .uiux-gallery-bottom-nav {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-color-theme='obsidian'] .uiux-nav-step-btn:hover,
+html[data-color-theme='obsidian'] .uiux-bottom-nav-link:hover {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .uiux-artboard-canvas {
+  background: #18181b;
+}
+
+html[data-color-theme='obsidian'] .uiux-doc-btn--primary {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .uiux-doc-btn--primary:hover {
+  background: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .uiux-doc-btn--secondary {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .uiux-doc-btn--secondary:hover {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Web & AI Project Detail Overlay */
+html[data-color-theme='obsidian'] .web-overlay-backdrop,
+html[data-color-theme='obsidian'] .web-overlay-shell {
+  background: #09090b;
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-topbar {
+  background: rgba(9, 9, 11, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-color-theme='obsidian'] .web-overlay-back-btn,
+html[data-color-theme='obsidian'] .web-overlay-page-current,
+html[data-color-theme='obsidian'] .web-overlay-close-btn,
+html[data-color-theme='obsidian'] .web-overlay-title,
+html[data-color-theme='obsidian'] .web-overlay-section-heading,
+html[data-color-theme='obsidian'] .web-overlay-feature-title,
+html[data-color-theme='obsidian'] .web-overlay-step-btn,
+html[data-color-theme='obsidian'] .web-overlay-step-title,
+html[data-color-theme='obsidian'] .web-overlay-media-state-title {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-back-btn:hover {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-close-btn:hover {
+  background: #27272a;
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-eyebrow,
+html[data-color-theme='obsidian'] .web-overlay-tagline,
+html[data-color-theme='obsidian'] .web-overlay-meta-item,
+html[data-color-theme='obsidian'] .web-overlay-meta-item svg,
+html[data-color-theme='obsidian'] .web-overlay-prose p,
+html[data-color-theme='obsidian'] .web-overlay-feature-desc,
+html[data-color-theme='obsidian'] .web-overlay-learning-item,
+html[data-color-theme='obsidian'] .web-overlay-media-caption,
+html[data-color-theme='obsidian'] .web-overlay-media-count,
+html[data-color-theme='obsidian'] .web-overlay-media-state-sub,
+html[data-color-theme='obsidian'] .web-overlay-step-label {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-prose p,
+html[data-color-theme='obsidian'] .web-overlay-learning-item {
+  color: #d4d4d8;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-meta-divider,
+html[data-color-theme='obsidian'] .web-overlay-step-divider {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+html[data-color-theme='obsidian'] .web-overlay-col-right,
+html[data-color-theme='obsidian'] .web-overlay-footer {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-color-theme='obsidian'] .web-overlay-media-frame,
+html[data-color-theme='obsidian'] .web-overlay-media-frame--empty,
+html[data-color-theme='obsidian'] .web-overlay-media-state--overlay,
+html[data-color-theme='obsidian'] .web-overlay-feature-icon,
+html[data-color-theme='obsidian'] .web-overlay-tool-pill,
+html[data-color-theme='obsidian'] .web-overlay-media-btn,
+html[data-color-theme='obsidian'] .web-overlay-media-icon-wrap {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-media-btn:hover {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+html[data-color-theme='obsidian'] .web-overlay-github-btn {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-github-btn:hover {
+  background: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-secondary-btn {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .web-overlay-secondary-btn:hover {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.35);
+}

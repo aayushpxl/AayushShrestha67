@@ -4,6 +4,7 @@ import {
   CONTENT_CREATION_VIDEOS,
   INSTAGRAM_PROFILE,
 } from '../data/contentCreation';
+import ThemeSwitcher from '../components/ThemeSwitcher/ThemeSwitcher';
 import './ContentCreationPage.css';
 
 function InstagramIcon({ size = 15 }) {
@@ -233,6 +234,7 @@ export default function ContentCreationPage({
           </button>
 
           <div className="cc-nav-meta">
+            <ThemeSwitcher variant="navbar" />
             <span className="cc-pill">04</span>
             <span className="cc-count-badge">
               {String(videos.length).padStart(2, '0')} VIDEOS

@@ -1,0 +1,275 @@
+/* ==========================================================================
+   ASK ANYTHING — LIQUID GLASS PROMPT CARD OVER DEEP LAKE KOI POND
+   ========================================================================== */
+
+.ask-koi-wrapper {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 580px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ask-koi-title {
+  margin: 0 0 22px;
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: #f8fafc;
+  text-shadow: 0 8px 28px rgba(4, 10, 14, 0.55);
+}
+
+/* Liquid Glass Prompt Surface */
+.ask-koi-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 22px;
+  padding: 17px 17px 13px 19px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.08),
+    0 24px 52px -12px rgba(2, 8, 12, 0.55),
+    0 4px 18px rgba(2, 8, 12, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.ask-koi-card:focus-within {
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+    0 28px 60px -12px rgba(2, 8, 12, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.ask-koi-idea-echo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12.5px;
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.ask-koi-echo-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-koi-edit-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fde68a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ask-koi-edit-btn:hover {
+  text-decoration: underline;
+}
+
+.ask-koi-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.45;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(4, 10, 14, 0.35);
+  outline: none;
+}
+
+.ask-koi-input::placeholder {
+  color: rgba(241, 245, 249, 0.72);
+}
+
+.ask-koi-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ask-koi-hints {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  color: rgba(226, 232, 240, 0.72);
+  letter-spacing: 0.01em;
+}
+
+.ask-koi-hint-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.ask-koi-hint-btn:hover {
+  color: #ffffff;
+}
+
+.ask-koi-submit {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.84);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.ask-koi-submit.is-ready {
+  background: rgba(255, 244, 223, 0.92);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #0b1a1f;
+}
+
+.ask-koi-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #ffffff;
+  color: #0b1a1f;
+}
+
+.ask-koi-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ask-koi-submit:focus-visible,
+.ask-koi-pill:focus-visible,
+.ask-koi-hint-btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.ask-koi-feedback {
+  font-size: 12.5px;
+  color: #fecaca;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ask-koi-fallback-link {
+  color: #fff4df;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.ask-koi-sent-state {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ask-koi-sent-headline {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: #ffffff;
+}
+
+.ask-koi-sent-sub {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: rgba(226, 240, 242, 0.85);
+}
+
+/* Liquid Glass Starter Suggestion Pills */
+.ask-koi-pills {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ask-koi-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  color: rgba(248, 250, 252, 0.94);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 6px 18px rgba(2, 8, 12, 0.26);
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.ask-koi-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+@media (max-width: 640px) {
+  .ask-koi-card {
+    padding: 15px 15px 12px;
+    border-radius: 18px;
+  }
+
+  .ask-koi-input {
+    font-size: 16px;
+  }
+
+  .ask-koi-pill {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
