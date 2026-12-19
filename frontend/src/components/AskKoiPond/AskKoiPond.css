@@ -27,12 +27,10 @@
 .ask-koi-card {
   position: relative;
   width: 100%;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.17) 0%,
-    rgba(255, 255, 255, 0.06) 52%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.17) 0%,
+      rgba(255, 255, 255, 0.06) 52%,
+      rgba(255, 255, 255, 0.12) 100%);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.32);
@@ -234,11 +232,9 @@
   padding: 7px 14px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.06) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.06) 100%);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   color: rgba(248, 250, 252, 0.94);
@@ -259,6 +255,10 @@
 }
 
 @media (max-width: 640px) {
+  .ask-koi-wrapper {
+    width: 100%;
+  }
+
   .ask-koi-card {
     padding: 15px 15px 12px;
     border-radius: 18px;

@@ -548,13 +548,26 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
 
   const scrollToSection = (e, selectors) => {
     if (e) e.preventDefault();
-    setIsMobileMenuOpen(false);
-    for (const selector of selectors) {
-      const target = document.querySelector(selector);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
+    const wasDrawerOpen = isMobileMenuOpen;
+    if (wasDrawerOpen) {
+      document.body.style.overflow = '';
+      setIsMobileMenuOpen(false);
+    }
+
+    const scrollNow = () => {
+      for (const selector of selectors) {
+        const target = document.querySelector(selector);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
       }
+    };
+
+    if (wasDrawerOpen) {
+      window.requestAnimationFrame(scrollNow);
+    } else {
+      scrollNow();
     }
   };
 
