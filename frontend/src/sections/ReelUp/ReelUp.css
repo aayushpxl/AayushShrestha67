@@ -702,10 +702,17 @@
   text-align: center;
   position: relative;
   width: 100%;
-  overflow-x: clip;
+  overflow: hidden;
+}
+
+.oguz-intro-section.is-dragging-lanyard {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .oguz-intro-container {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 1160px;
   margin: 0 auto;
@@ -713,6 +720,15 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.oguz-lanyard-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
 }
 
 .oguz-about-grid {
@@ -781,7 +797,7 @@
 }
 
 .lanyard-fallback-strap {
-  width: 24px;
+  width: 15px;
   height: 112px;
   background: #000000;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
@@ -805,9 +821,15 @@
   padding: 0;
   border: none;
   background: transparent;
+  pointer-events: auto;
   cursor: pointer;
   transform-style: preserve-3d;
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.oguz-lanyard-overlay .lanyard-fallback-root {
+  padding-left: min(560px, 44vw);
+  justify-content: center;
 }
 
 .lanyard-fallback-face {
@@ -982,6 +1004,8 @@
 }
 
 .oguz-socials-strip {
+  position: relative;
+  z-index: 30;
   margin-top: clamp(28px, 3.8vh, 42px);
   padding-top: clamp(22px, 3vh, 30px);
   border-top: 1px solid rgba(0, 0, 0, 0.06);

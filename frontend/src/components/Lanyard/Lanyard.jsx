@@ -1,8 +1,8 @@
 /* eslint-disable react/no-unknown-property */
 'use client';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, extend, useFrame } from '@react-three/fiber';
-import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
+import { Canvas, extend, useFrame, useThree } from '@react-three/fiber';
+import { Environment, Lightformer, useGLTF, useTexture } from '@react-three/drei';
 import {
   BallCollider,
   CuboidCollider,
@@ -24,6 +24,14 @@ const BLANK_PIXEL =
 
 const FRONT_UV_RECT = { x: 0, y: 0, w: 0.5, h: 0.755 };
 const BACK_UV_RECT = { x: 0.5, y: 0, w: 0.5, h: 0.757 };
+
+// Reference metrics matching the original 400x500 stage at camera z = 14, fov = 20
+const BASE_STAGE_WIDTH = 400;
+const BASE_STAGE_HEIGHT = 500;
+const BASE_CAM_Z = 14;
+const DEFAULT_FOV = 20;
+const PX_PER_WORLD_UNIT =
+  BASE_STAGE_HEIGHT / (2 * BASE_CAM_Z * Math.tan((DEFAULT_FOV * Math.PI) / 360));
 
 function checkWebGLSupport() {
   if (typeof document === 'undefined') return false;
@@ -82,10 +90,49 @@ function InteractiveFallbackCard({ frontImage, backImage }) {
   );
 }
 
+function computeLayoutMetrics(containerEl, anchorTargetEl) {
+  if (!containerEl) {
+    return {
+      anchorX: 0,
+      anchorY: 4,
+      halfW: 2.2,
+      halfH: 2.47,
+      camZ: BASE_CAM_Z,
+      cWidth: BASE_STAGE_WIDTH,
+      cHeight: BASE_STAGE_HEIGHT,
+    };
+  }
+
+  const cRect = containerEl.getBoundingClientRect();
+  const cWidth = Math.max(320, cRect.width);
+  const cHeight = Math.max(320, cRect.height);
+
+  const halfW = cWidth / 2 / PX_PER_WORLD_UNIT;
+  const halfH = cHeight / 2 / PX_PER_WORLD_UNIT;
+  const camZ = BASE_CAM_Z * (cHeight / BASE_STAGE_HEIGHT);
+
+  let anchorX = 0;
+  let anchorY = halfH + 0.15;
+
+  if (anchorTargetEl) {
+    const aRect = anchorTargetEl.getBoundingClientRect();
+    const aCenterX = aRect.left + aRect.width / 2;
+    const cCenterX = cRect.left + cRect.width / 2;
+    anchorX = (aCenterX - cCenterX) / PX_PER_WORLD_UNIT;
+
+    const aCenterY = aRect.top + aRect.height / 2;
+    const cCenterY = cRect.top + cRect.height / 2;
+    const stageCenterY = (cCenterY - aCenterY) / PX_PER_WORLD_UNIT;
+    anchorY = Math.max(halfH + 0.12, stageCenterY + 3.85);
+  }
+
+  return { anchorX, anchorY, halfW, halfH, camZ, cWidth, cHeight };
+}
+
 export default function Lanyard({
-  position = [0, 0, 14],
+  position = [0, 0, BASE_CAM_Z],
   gravity = [0, -40, 0],
-  fov = 20,
+  fov = DEFAULT_FOV,
   transparent = true,
   frontImage = null,
   backImage = null,
@@ -93,17 +140,56 @@ export default function Lanyard({
   lanyardWidth = 1,
   wrapperStyle = {},
   wrapperClassName = 'relative z-0 w-full h-screen flex justify-center items-center transform scale-100 origin-center',
+  containerEl = null,
+  anchorTargetEl = null,
 }) {
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 768
   );
   const [contextFailed, setContextFailed] = useState(() => !checkWebGLSupport());
+  const [isDraggingCard, setIsDraggingCard] = useState(false);
+
+  const [mountMetrics] = useState(() => computeLayoutMetrics(containerEl, anchorTargetEl));
+  const metricsRef = useRef(mountMetrics);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  useEffect(() => {
+    const updateMetrics = () => {
+      metricsRef.current = computeLayoutMetrics(containerEl, anchorTargetEl);
+    };
+
+    updateMetrics();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', updateMetrics);
+      return () => window.removeEventListener('resize', updateMetrics);
+    }
+
+    const ro = new ResizeObserver(updateMetrics);
+    if (containerEl) ro.observe(containerEl);
+    if (anchorTargetEl) ro.observe(anchorTargetEl);
+    window.addEventListener('resize', updateMetrics);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateMetrics);
+    };
+  }, [containerEl, anchorTargetEl]);
+
+  useEffect(() => {
+    if (!containerEl) return undefined;
+    if (isDraggingCard) {
+      containerEl.classList.add('is-dragging-lanyard');
+    } else {
+      containerEl.classList.remove('is-dragging-lanyard');
+    }
+    return () => containerEl.classList.remove('is-dragging-lanyard');
+  }, [containerEl, isDraggingCard]);
 
   if (contextFailed) {
     return (
@@ -116,8 +202,10 @@ export default function Lanyard({
   return (
     <div className={wrapperClassName} style={wrapperStyle}>
       <Canvas
-        camera={{ position, fov }}
+        camera={{ position: [position[0], position[1], mountMetrics.camZ], fov }}
         dpr={[1, isMobile ? 1.25 : 1.5]}
+        eventSource={containerEl || undefined}
+        eventPrefix="client"
         gl={{
           alpha: transparent,
           antialias: true,
@@ -127,6 +215,9 @@ export default function Lanyard({
         onCreated={({ gl }) => {
           gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1);
           const canvasEl = gl.domElement;
+          if (containerEl) {
+            canvasEl.style.pointerEvents = 'none';
+          }
           const handleContextLost = (event) => {
             event.preventDefault();
             setContextFailed(true);
@@ -143,6 +234,9 @@ export default function Lanyard({
               backImage={backImage}
               imageFit={imageFit}
               lanyardWidth={lanyardWidth}
+              metricsRef={metricsRef}
+              initialMetrics={mountMetrics}
+              onDragChange={setIsDraggingCard}
             />
           </Physics>
           <Environment resolution={256} blur={0.75}>
@@ -189,7 +283,11 @@ function Band({
   backImage = null,
   imageFit = 'cover',
   lanyardWidth = 1,
+  metricsRef,
+  initialMetrics,
+  onDragChange,
 }) {
+  const { camera } = useThree();
   const band = useRef();
   const fixed = useRef();
   const j1 = useRef();
@@ -293,7 +391,11 @@ function Band({
   ]);
 
   useEffect(() => {
-    if (hovered) {
+    onDragChange?.(Boolean(dragged));
+  }, [dragged, onDragChange]);
+
+  useEffect(() => {
+    if (hovered || dragged) {
       document.body.style.cursor = dragged ? 'grabbing' : 'grab';
       return () => {
         document.body.style.cursor = 'auto';
@@ -302,18 +404,65 @@ function Band({
     return undefined;
   }, [hovered, dragged]);
 
+  // Always end drag cleanly even if the pointer releases outside the section or canvas
+  useEffect(() => {
+    if (!dragged) return undefined;
+    const stopDrag = () => drag(false);
+    window.addEventListener('pointerup', stopDrag);
+    window.addEventListener('pointercancel', stopDrag);
+    window.addEventListener('blur', stopDrag);
+    return () => {
+      window.removeEventListener('pointerup', stopDrag);
+      window.removeEventListener('pointercancel', stopDrag);
+      window.removeEventListener('blur', stopDrag);
+    };
+  }, [dragged]);
+
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
+    const metrics = metricsRef.current;
+
+    if (Math.abs(camera.position.z - metrics.camZ) > 0.01) {
+      camera.position.set(camera.position.x, camera.position.y, metrics.camZ);
+      camera.updateProjectionMatrix();
+    }
+
+    // Keep strap screen thickness equal to the natural narrow 400px-stage proportion
+    if (band.current?.material) {
+      const targetLineWidth =
+        lanyardWidth * (BASE_STAGE_WIDTH / metrics.cWidth) * (metrics.camZ / BASE_CAM_Z);
+      if (Math.abs(band.current.material.lineWidth - targetLineWidth) > 0.002) {
+        band.current.material.lineWidth = targetLineWidth;
+      }
+    }
+
+    if (fixed.current) {
+      const fPos = fixed.current.translation();
+      if (Math.abs(fPos.x - metrics.anchorX) > 0.005 || Math.abs(fPos.y - metrics.anchorY) > 0.005) {
+        fixed.current.setTranslation({ x: metrics.anchorX, y: metrics.anchorY, z: 0 }, true);
+      }
+    }
 
     if (dragged && card.current) {
+      // Intersect cursor ray directly with the z = 0 card plane for natural, undistorted 1:1 dragging
       vec.set(state.pointer.x, state.pointer.y, 0.5).unproject(state.camera);
       dir.copy(vec).sub(state.camera.position).normalize();
-      vec.add(dir.multiplyScalar(state.camera.position.length()));
+      const tPlane = Math.abs(dir.z) > 1e-4 ? -state.camera.position.z / dir.z : state.camera.position.z;
+      vec.copy(state.camera.position).addScaledVector(dir, tPlane);
+
+      // Constrain dragged card within the Introduction section bounds (overlapping text freely, never leaving section)
+      const minX = -metrics.halfW + 0.95;
+      const maxX = metrics.halfW - 0.95;
+      const minY = -metrics.halfH + 1.25;
+      const maxY = metrics.halfH - 0.55;
+      const targetX = Math.max(minX, Math.min(maxX, vec.x - dragged.x));
+      const targetY = Math.max(minY, Math.min(maxY, vec.y - dragged.y));
+
       [card, j1, j2, j3, fixed].forEach((ref) => ref.current?.wakeUp());
       card.current.setNextKinematicTranslation({
-        x: vec.x - dragged.x,
-        y: vec.y - dragged.y,
-        z: vec.z - dragged.z,
+        x: targetX,
+        y: targetY,
+        z: 0,
       });
     }
 
@@ -351,19 +500,19 @@ function Band({
 
   return (
     <>
-      <group position={[0, 4, 0]}>
+      <group position={[initialMetrics.anchorX, initialMetrics.anchorY, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
-        <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}>
+        <RigidBody position={[0.45, -0.4, 0]} ref={j1} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1, 0, 0]} ref={j2} {...segmentProps}>
+        <RigidBody position={[0.85, -0.8, 0]} ref={j2} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1.5, 0, 0]} ref={j3} {...segmentProps}>
+        <RigidBody position={[1.2, -1.2, 0]} ref={j3} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
         <RigidBody
-          position={[2, 0, 0]}
+          position={[1.5, -1.8, 0]}
           ref={card}
           {...segmentProps}
           type={dragged ? 'kinematicPosition' : 'dynamic'}
@@ -375,11 +524,20 @@ function Band({
             onPointerOver={() => hover(true)}
             onPointerOut={() => hover(false)}
             onPointerUp={(e) => {
-              e.target.releasePointerCapture(e.pointerId);
+              try {
+                e.target?.releasePointerCapture?.(e.pointerId);
+              } catch {
+                // Ignore if eventSource differs from domElement
+              }
               drag(false);
             }}
             onPointerDown={(e) => {
-              e.target.setPointerCapture(e.pointerId);
+              e.stopPropagation();
+              try {
+                e.target?.setPointerCapture?.(e.pointerId);
+              } catch {
+                // Window pointerup handles release cleanly
+              }
               drag(
                 new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation()))
               );
@@ -410,7 +568,11 @@ function Band({
           color="#000000"
           depthTest={false}
           resolution={isMobile ? [1000, 2000] : [1000, 1000]}
-          lineWidth={lanyardWidth}
+          lineWidth={
+            lanyardWidth *
+            (BASE_STAGE_WIDTH / initialMetrics.cWidth) *
+            (initialMetrics.camZ / BASE_CAM_Z)
+          }
         />
       </mesh>
     </>

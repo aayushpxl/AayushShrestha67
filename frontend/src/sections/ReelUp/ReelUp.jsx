@@ -495,6 +495,8 @@ const INTEREST_HEADING_WORDS = ['Interests', 'Hobbies', 'Passions'];
 
 export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
+  const [aboutSectionEl, setAboutSectionEl] = useState(null);
+  const [lanyardStageEl, setLanyardStageEl] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [pondPulse, setPondPulse] = useState(0);
@@ -970,7 +972,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
       {/* ─────────────────────────────────────────────────────────────
           4. ABOUT / INTRO SECTION + INTERACTIVE 3D LANYARD ID CARD
       ───────────────────────────────────────────────────────────── */}
-      <section id="about" className="oguz-intro-section">
+      <section id="about" ref={setAboutSectionEl} className="oguz-intro-section">
         <div className="oguz-intro-container">
           <div className="oguz-about-grid">
             {/* Left Column: Portrait, Greeting, Headline, Bio & Quote */}
@@ -1034,35 +1036,16 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               </p>
             </div>
 
-            {/* Right Column: Interactive 3D Physics Lanyard ID Pass (Desktop only) */}
+            {/* Right Column Spacer & Drag Hint (3D Canvas spans full Intro section so card never crops) */}
             {showLanyard && (
-              <div className="oguz-lanyard-stage" aria-label="Interactive 3D ID Pass">
-                <LanyardErrorBoundary>
-                  <Suspense fallback={null}>
-                    <Lanyard
-                      position={[0, 0, 14]}
-                      gravity={[0, -40, 0]}
-                      fov={20}
-                      transparent={true}
-                      lanyardWidth={1}
-                      wrapperClassName="oguz-lanyard-canvas"
-                      wrapperStyle={{
-                        position: 'absolute',
-                        inset: 0,
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                      frontImage={lanyardFrontImg}
-                      backImage={lanyardBackImg}
-                    />
-                    <span className="oguz-lanyard-hint" aria-hidden="true">
-                      Drag &amp; swing the ID card ↻
-                    </span>
-                  </Suspense>
-                </LanyardErrorBoundary>
+              <div
+                ref={setLanyardStageEl}
+                className="oguz-lanyard-stage"
+                aria-label="Interactive 3D ID Pass"
+              >
+                <span className="oguz-lanyard-hint" aria-hidden="true">
+                  Drag &amp; swing the ID card ↻
+                </span>
               </div>
             )}
           </div>
@@ -1224,6 +1207,34 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
             </div>
           </div>
         </div>
+
+        {/* Full-Section Interactive 3D Physics Lanyard Overlay (Desktop only, bounded to About section) */}
+        {showLanyard && aboutSectionEl && (
+          <div className="oguz-lanyard-overlay">
+            <LanyardErrorBoundary>
+              <Suspense fallback={null}>
+                <Lanyard
+                  position={[0, 0, 14]}
+                  gravity={[0, -40, 0]}
+                  fov={20}
+                  transparent={true}
+                  lanyardWidth={1}
+                  containerEl={aboutSectionEl}
+                  anchorTargetEl={lanyardStageEl}
+                  wrapperClassName="oguz-lanyard-canvas"
+                  wrapperStyle={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                  }}
+                  frontImage={lanyardFrontImg}
+                  backImage={lanyardBackImg}
+                />
+              </Suspense>
+            </LanyardErrorBoundary>
+          </div>
+        )}
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
