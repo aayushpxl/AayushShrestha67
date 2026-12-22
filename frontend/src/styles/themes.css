@@ -566,7 +566,20 @@ html[data-color-theme='ember'] .cc-count-badge {
   color: var(--t-ink-on-bg);
 }
 
-html[data-color-theme='ember'] .uiux-filter-pill.is-active,
+html[data-color-theme='ember'] .uiux-filter-tabs {
+  border-bottom-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .uiux-filter-pill {
+  color: var(--t-ink-muted-on-cream);
+}
+
+html[data-color-theme='ember'] .uiux-filter-pill:hover,
+html[data-color-theme='ember'] .uiux-filter-pill.is-active {
+  color: var(--t-ink-on-cream);
+  border-bottom-color: var(--t-bg);
+}
+
 html[data-color-theme='ember'] .uiux-behance-link,
 html[data-color-theme='ember'] .cc-ig-link-btn:not(.cc-ig-link-agency) {
   background: var(--t-bg);
@@ -575,7 +588,21 @@ html[data-color-theme='ember'] .cc-ig-link-btn:not(.cc-ig-link-agency) {
 }
 
 html[data-color-theme='ember'] .uiux-behance-banner,
-html[data-color-theme='ember'] .uiux-viewer-behance-bar {
+html[data-color-theme='ember'] .uiux-viewer-behance-bar,
+html[data-color-theme='ember'] .post-feed-item,
+html[data-color-theme='ember'] .post-modal-shell {
+  background: var(--t-cream-alt);
+  border-color: var(--t-cream-border);
+}
+
+html[data-color-theme='ember'] .post-feed-overlay {
+  background: var(--t-cream);
+  color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .post-feed-topbar,
+html[data-color-theme='ember'] .post-modal-topbar,
+html[data-color-theme='ember'] .post-modal-footer {
   background: var(--t-cream-alt);
   border-color: var(--t-cream-border);
 }
@@ -583,10 +610,31 @@ html[data-color-theme='ember'] .uiux-viewer-behance-bar {
 html[data-color-theme='ember'] .uiux-title,
 html[data-color-theme='ember'] .uiux-card-title,
 html[data-color-theme='ember'] .uiux-behance-banner-title,
+html[data-color-theme='ember'] .post-grid-title,
+html[data-color-theme='ember'] .post-feed-back-btn,
+html[data-color-theme='ember'] .post-feed-close-btn,
+html[data-color-theme='ember'] .post-feed-name,
+html[data-color-theme='ember'] .post-feed-title,
+html[data-color-theme='ember'] .post-modal-title,
+html[data-color-theme='ember'] .post-modal-close,
+html[data-color-theme='ember'] .post-modal-nav-btn,
 html[data-color-theme='ember'] .cc-title,
 html[data-color-theme='ember'] .cc-video-title,
 html[data-color-theme='ember'] .cc-footer-back-link {
   color: var(--t-ink-on-cream);
+}
+
+html[data-color-theme='ember'] .post-modal-tag {
+  background: var(--t-cream-pill);
+  color: var(--t-btn-ink);
+}
+
+html[data-color-theme='ember'] .post-grid-excerpt,
+html[data-color-theme='ember'] .post-feed-sub,
+html[data-color-theme='ember'] .post-feed-counter,
+html[data-color-theme='ember'] .post-modal-counter,
+html[data-color-theme='ember'] .post-feed-essay p {
+  color: var(--t-ink-muted-on-cream);
 }
 
 html[data-color-theme='ember'] .uiux-description,
@@ -1117,13 +1165,29 @@ html[data-color-theme='obsidian'] .cc-footer-text {
 
 html[data-color-theme='obsidian'] .uiux-pill,
 html[data-color-theme='obsidian'] .cc-pill,
-html[data-color-theme='obsidian'] .uiux-filter-pill.is-active,
 html[data-color-theme='obsidian'] .uiux-behance-link,
 html[data-color-theme='obsidian'] .cc-ig-link-btn:not(.cc-ig-link-agency),
 html[data-color-theme='obsidian'] .cc-unavailable-cta:not(.cc-unavailable-cta-secondary) {
   background: #fafafa;
   border-color: #fafafa;
   color: #09090b;
+}
+
+html[data-color-theme='obsidian'] .uiux-filter-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-color-theme='obsidian'] .uiux-filter-pill {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .uiux-filter-pill:hover,
+html[data-color-theme='obsidian'] .uiux-filter-pill.is-active {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .uiux-filter-pill.is-active {
+  border-bottom-color: #fafafa;
 }
 
 html[data-color-theme='obsidian'] .uiux-behance-link:hover,
@@ -1134,7 +1198,6 @@ html[data-color-theme='obsidian'] .cc-unavailable-cta:not(.cc-unavailable-cta-se
 
 html[data-color-theme='obsidian'] .uiux-count-badge,
 html[data-color-theme='obsidian'] .cc-count-badge,
-html[data-color-theme='obsidian'] .uiux-filter-pill,
 html[data-color-theme='obsidian'] .uiux-behance-banner,
 html[data-color-theme='obsidian'] .uiux-viewer-behance-bar,
 html[data-color-theme='obsidian'] .uiux-cv-link,
@@ -1151,7 +1214,6 @@ html[data-color-theme='obsidian'] .cc-unavailable-cta-secondary {
   color: #e4e4e7;
 }
 
-html[data-color-theme='obsidian'] .uiux-filter-pill:hover,
 html[data-color-theme='obsidian'] .uiux-cv-link:hover,
 html[data-color-theme='obsidian'] .cc-ig-link-agency:hover,
 html[data-color-theme='obsidian'] .cc-unavailable-cta-secondary:hover {
@@ -1160,8 +1222,68 @@ html[data-color-theme='obsidian'] .cc-unavailable-cta-secondary:hover {
   color: #fafafa;
 }
 
-html[data-color-theme='obsidian'] .cc-video-frame {
+html[data-color-theme='obsidian'] .cc-video-frame,
+html[data-color-theme='obsidian'] .uiux-card-media--graphics,
+html[data-color-theme='obsidian'] .post-grid-media,
+html[data-color-theme='obsidian'] .post-feed-item,
+html[data-color-theme='obsidian'] .post-modal-shell {
+  background: #18181b;
   border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-color-theme='obsidian'] .uiux-project-card--graphics:hover .uiux-card-media--graphics,
+html[data-color-theme='obsidian'] .post-grid-card:hover .post-grid-media {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+html[data-color-theme='obsidian'] .post-feed-overlay {
+  background: #09090b;
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .post-feed-topbar {
+  background: rgba(9, 9, 11, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-color-theme='obsidian'] .post-feed-item-head,
+html[data-color-theme='obsidian'] .post-feed-media,
+html[data-color-theme='obsidian'] .post-modal-panel,
+html[data-color-theme='obsidian'] .post-modal-topbar,
+html[data-color-theme='obsidian'] .post-modal-footer {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-color-theme='obsidian'] .post-feed-media {
+  background: #111114;
+}
+
+html[data-color-theme='obsidian'] .post-grid-title,
+html[data-color-theme='obsidian'] .post-feed-back-btn,
+html[data-color-theme='obsidian'] .post-feed-close-btn,
+html[data-color-theme='obsidian'] .post-feed-name,
+html[data-color-theme='obsidian'] .post-feed-title,
+html[data-color-theme='obsidian'] .post-modal-title,
+html[data-color-theme='obsidian'] .post-modal-close,
+html[data-color-theme='obsidian'] .post-modal-nav-btn {
+  color: #fafafa;
+}
+
+html[data-color-theme='obsidian'] .post-grid-excerpt,
+html[data-color-theme='obsidian'] .post-feed-sub,
+html[data-color-theme='obsidian'] .post-feed-counter,
+html[data-color-theme='obsidian'] .post-feed-item-num,
+html[data-color-theme='obsidian'] .post-modal-counter {
+  color: #a1a1aa;
+}
+
+html[data-color-theme='obsidian'] .post-modal-tag {
+  background: #27272a;
+  color: #e4e4e7;
+}
+
+html[data-color-theme='obsidian'] .post-feed-essay p {
+  color: #d4d4d8;
 }
 
 html[data-color-theme='obsidian'] .cc-video-card:focus-visible .cc-video-frame {

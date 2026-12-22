@@ -60,9 +60,9 @@ const CATEGORY_CARDS = [
     id: 'uiux',
     number: '01',
     kicker: 'DESIGN',
-    title: 'UI/UX & Product Design',
-    description: 'Designing interfaces and creating thoughtful digital experiences.',
-    subcategories: ['UI Design', 'UX Research', 'Wireframing', 'Prototyping', 'Product Design'],
+    title: 'UI/UX & Graphics Designing',
+    description: 'Designing interfaces, visual graphics, and thoughtful digital experiences.',
+    subcategories: ['UI/UX Design', 'Graphics Designing', 'Design Posts', 'Prototyping'],
   },
   {
     id: 'web',
@@ -70,7 +70,7 @@ const CATEGORY_CARDS = [
     kicker: 'ENGINEERING',
     title: 'Web & Full-Stack Development',
     description: 'Building websites, applications, and functional digital products.',
-    subcategories: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js'],
+    subcategories: ['Full Stack', 'Cybersecurity', 'Mobile App'],
   },
   {
     id: 'ai',
@@ -1589,7 +1589,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
               <ul className="reelup-footer-links">
                 <li>
                   <a href="/uiux" onClick={(e) => { e.preventDefault(); handleCardClick('uiux'); }}>
-                    UI/UX &amp; Product Design
+                    UI/UX &amp; Graphics Designing
                   </a>
                 </li>
                 <li>

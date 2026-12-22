@@ -13,6 +13,17 @@ import sajiloOnboardingImg from '../assets/uiuxfolder/sajiloGaadi/01-onboarding.
 import sajiloProfileFlowsImg from '../assets/uiuxfolder/sajiloGaadi/02-profile-and-flows.jpg';
 import sajiloLandscapeFlowsImg from '../assets/uiuxfolder/sajiloGaadi/03-landscape-flows.png';
 import sajiloOverviewImg from '../assets/uiuxfolder/sajiloGaadi/04-system-overview.jpg';
+import leavenCoImg from '../assets/uiuxfolder/leavenco/leavenco-sneakers.png';
+import nikeAirMaxPosterImg from '../assets/graphics/nike-air-max.jpg';
+import burgerPointsPosterImg from '../assets/graphics/burger-points.jpg';
+import kobeLakersPosterImg from '../assets/graphics/kobe-lakers.jpg';
+import lionelMessiPosterImg from '../assets/graphics/lionel-messi.jpg';
+import typographyAnatomyImg from '../assets/graphics/typography.png';
+import typographyRepeatImg from '../assets/graphics/typography1.png';
+import post1Img from '../assets/posts/1-design-decisions.jpg';
+import post2Img from '../assets/posts/2-what-users-care-about.jpg';
+import post3Img from '../assets/posts/3-cool-vs-easy-to-use.jpg';
+import post4Img from '../assets/posts/4-typography-shapes-experience.jpg';
 
 export const uiuxProjects = [
   {
@@ -196,6 +207,224 @@ export const uiuxProjects = [
         url: sajiloOverviewImg,
         alt: 'Sajilo Gaadi complete Figma canvas across mobile, tablet, dark mode, and landscape layouts',
         caption: 'Complete Multi-Device Architecture — Mobile, TabletRatio & Landscape',
+      },
+    ],
+  },
+  {
+    id: 'leaven-co',
+    title: 'Leaven.co Sneakers Website',
+    category: 'UI/UX Design',
+    subCategory: 'Sneakers E-Commerce & Product Detail Experience',
+    role: 'UI/UX Designer',
+    tools: 'Figma',
+    year: '2025',
+    description:
+      'High-end sneaker e-commerce experience designed to showcase curated footwear drops with topographic hero storytelling, interactive colorway tags, and a clean Product Detail Page (PDP).',
+    cover: null,
+    images: [
+      {
+        url: leavenCoImg,
+        alt: 'Leaven.co Sneakers Website Landing Page and Product Detail Page design',
+        caption: 'Landing Page Hero & Sneaker Product Detail Page (PDP)',
+      },
+    ],
+  },
+  {
+    id: 'nike-air-max-poster',
+    title: 'Nike Air Max — A Moment of Style',
+    category: 'Graphics Designing',
+    subCategory: 'Footwear Campaign & Sports Typography Poster',
+    role: 'Graphic Designer',
+    tools: 'Adobe Photoshop, Typography',
+    year: '2025',
+    description:
+      'Bold campaign poster pairing layered outline and solid display typography with dynamic shoe depth masking and high-energy crimson contrast.',
+    cover: null,
+    images: [
+      {
+        url: nikeAirMaxPosterImg,
+        alt: 'Nike Air Max Just Do It campaign poster graphic',
+        caption: 'Nike Air Max — A Moment of Style Poster',
+      },
+    ],
+  },
+  {
+    id: 'burger-points-poster',
+    title: 'Burger Points',
+    category: 'Graphics Designing',
+    subCategory: 'Food Branding & Pop-Out Social Ad Graphic',
+    role: 'Graphic Designer',
+    tools: 'Adobe Photoshop, Photo Manipulation',
+    year: '2025',
+    description:
+      'Exploded 3D burger composite breaking out of a mobile order confirmation frame, backed by distressed split typography and appetizing splash highlights.',
+    cover: null,
+    images: [
+      {
+        url: burgerPointsPosterImg,
+        alt: 'Burger Points 3D mobile pop-out food poster',
+        caption: 'Burger Points — Mobile Order Pop-Out Poster',
+      },
+    ],
+  },
+  {
+    id: 'kobe-bryant-lakers',
+    title: 'Kobe Bryant — Lakers',
+    category: 'Graphics Designing',
+    subCategory: 'NBA Sports Tribute & Editorial Poster',
+    role: 'Graphic Designer',
+    tools: 'Adobe Photoshop, Graphic Composition',
+    year: '2025',
+    description:
+      'Energetic purple-and-gold Lakers tribute poster built around a sharp lightning diagonal, shadowed dunk silhouette, and vertical outlined team lettering.',
+    cover: null,
+    images: [
+      {
+        url: kobeLakersPosterImg,
+        alt: 'Kobe Bryant Lakers NBA tribute poster',
+        caption: 'Kobe Bryant #8 — Lakers Lightning Poster',
+      },
+    ],
+  },
+  {
+    id: 'lionel-messi-poster',
+    title: 'Lionel Messi',
+    category: 'Graphics Designing',
+    subCategory: 'Threshold Duotone & Minimal Editorial Poster',
+    role: 'Graphic Designer',
+    tools: 'Adobe Photoshop, Print Layout',
+    year: '2025',
+    description:
+      'High-contrast ink-and-cream threshold portrait poster paired with bold vertical condensed typography and minimal Japanese goat character detailing.',
+    cover: null,
+    images: [
+      {
+        url: lionelMessiPosterImg,
+        alt: 'Lionel Messi monochrome cream and navy tribute poster',
+        caption: 'Lionel Messi — Little Boy from Rosario, Argentina',
+      },
+    ],
+  },
+  {
+    id: 'typography-study',
+    title: 'Typography',
+    category: 'Graphics Designing',
+    subCategory: 'Type Anatomy & Rhythmic Repetition Study',
+    role: 'Graphic Designer',
+    tools: 'Adobe Illustrator, Typography',
+    year: '2025',
+    description:
+      'A two-part typographic exploration pairing classic serif anatomy callouts (Cap-Height, X-Height, Descender, Baseline) with rhythmic stacked wordmark compositions.',
+    cover: null,
+    images: [
+      {
+        url: typographyAnatomyImg,
+        alt: 'Typography anatomy specimen poster showing Cap-Height, X-Height, Descender, and Baseline',
+        caption: 'Part 01 — Typeface Anatomy & Color Block Specimen',
+      },
+      {
+        url: typographyRepeatImg,
+        alt: 'Typography stacked repetition poster on bright cyan background',
+        caption: 'Part 02 — Rhythmic Wordmark Repetition Study',
+      },
+    ],
+  },
+  {
+    id: 'post-design-decisions',
+    title: 'Design Decisions Nobody Notices',
+    category: 'Post',
+    subCategory: 'UI/UX Research · Consistency & Feel',
+    role: 'Design Research & Essay',
+    tools: 'Figma, Visual Storytelling',
+    year: '2026',
+    captionParagraphs: [
+      'Every project changes the way I look at design. The more screens I build, the less I chase “cool” ideas and the more I pay attention to consistency.',
+      'Consistent spacing. Clear hierarchy. Predictable interactions. They’re not the first things people notice, but they’re often the reason an interface feels effortless. Users rarely remember individual design decisions. They remember how the experience made them feel.',
+      'That’s the kind of design I’m always striving to create.',
+    ],
+    description:
+      'Consistent spacing, clear hierarchy, and predictable interactions — why the invisible decisions behind a screen shape how an experience feels.',
+    cover: null,
+    images: [
+      {
+        url: post1Img,
+        alt: 'Design Decisions Nobody Notices infographic featuring Sajilo mobile UI',
+        caption: 'Post 01 — The details that quietly improve every interaction',
+      },
+    ],
+  },
+  {
+    id: 'post-what-users-care-about',
+    title: 'What Users Actually Care About',
+    category: 'Post',
+    subCategory: 'UX Mindset · Function Over Decoration',
+    role: 'Design Research & Essay',
+    tools: 'Figma, UX Breakdown',
+    year: '2026',
+    captionParagraphs: [
+      'One of the biggest mindset shifts I’ve had while learning design was realizing that users don’t see products the same way designers do.',
+      'As designers, we often notice the typography, spacing, colors, animations, and countless small details. Most users don’t. They care about whether they can complete a task quickly, find what they’re looking for, and move on without frustration.',
+      'That doesn’t mean visual design isn’t important. It is. But I’ve learned that great design isn’t just about making things look good, it’s about making things work well.',
+      'The best experiences often feel effortless because all the design decisions are working quietly in the background.',
+    ],
+    description:
+      'Users don’t inspect gradients, shadows, or border radius — they care about booking quickly, saving time, and moving forward without confusion.',
+    cover: null,
+    images: [
+      {
+        url: post2Img,
+        alt: 'They Care About What Your Design Helps Them Do — What Designers Obsess Over vs What Users Care About',
+        caption: 'Post 02 — What designers obsess over vs. what users care about',
+      },
+    ],
+  },
+  {
+    id: 'post-cool-vs-easy',
+    title: 'Does This Look Cool? vs. Is This Easy To Use?',
+    category: 'Post',
+    subCategory: 'Design Evolution · Visual Noise to Clarity',
+    role: 'Design Research & Essay',
+    tools: 'Figma, Comparative Study',
+    year: '2026',
+    captionParagraphs: [
+      'When I first started learning UI design, I thought the best designs were the ones that looked the most impressive. More colors. More effects. More shadows. More “wow”.',
+      'Whenever I finished a screen, my first question was: “Does this look cool?” Now, my first question is: “Is this easy to use?”',
+      'The more I learn about design, the more I realize that users rarely remember the gradients, animations, or visual effects. They remember whether something felt confusing or effortless.',
+      'I’m still learning every day, but shifting my focus from decoration to usability completely changed the way I approach design.',
+    ],
+    description:
+      'Shifting the core design question from decoration and visual noise to hierarchy, usability, accessibility, and clarity.',
+    cover: null,
+    images: [
+      {
+        url: post3Img,
+        alt: 'Then: Does this look cool? vs Now: Is this easy to use? visual comparison',
+        caption: 'Post 03 — From decoration to purpose',
+      },
+    ],
+  },
+  {
+    id: 'post-typography-shapes-experience',
+    title: 'Typography Shapes Experience',
+    category: 'Post',
+    subCategory: 'Design System 03 · Type Scales & Hierarchy',
+    role: 'Design Research & Essay',
+    tools: 'Figma, Type Systems (Inter + Poppins)',
+    year: '2026',
+    captionParagraphs: [
+      'Typography is more than choosing a beautiful font. It creates hierarchy, improves readability, guides attention, and shapes how users experience a product.',
+      'A good interface isn’t only designed visually, it’s designed to be read, scanned, and understood effortlessly.',
+      'Exploring typography systems and understanding how type scales, spacing, and hierarchy work together to create consistency across digital experiences. Small details. Big impact.',
+      'What typography pairings do you use most in product design?',
+    ],
+    description:
+      'Exploring 8pt baseline spacing, 12px–48px type hierarchy, and Inter + Poppins font pairing for scannable product interfaces.',
+    cover: null,
+    images: [
+      {
+        url: post4Img,
+        alt: 'Design System 03 — Typography Shapes Experience type scale and Inter + Poppins pairing sheet',
+        caption: 'Post 04 — Type scale, baseline grid, and font pairing breakdown',
       },
     ],
   },

@@ -51,7 +51,7 @@ export const CATEGORY_PAGE_DATA = {
     caption: 'DEVELOPMENT ARCHIVE',
     description:
       'Websites, full-stack applications, and security-focused academic projects exploring practical software engineering.',
-    subcategories: ['Frontend', 'Backend', 'Full-Stack', 'Mobile', 'React', 'Node.js', 'Cybersecurity'],
+    subcategories: ['Full Stack', 'Cybersecurity', 'Mobile App'],
     projects: [
       {
         id: 'my-kitchen',
@@ -65,7 +65,7 @@ export const CATEGORY_PAGE_DATA = {
         tools: 'React, Node.js, Express.js, MongoDB, Figma, Trello, GitHub',
         duration: 'Designing for Usability',
         year: '2025',
-        tags: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js'],
+        tags: ['Full Stack'],
         repoUrl: 'https://github.com/aayushpxl/My_Kitchen-frontend',
         backendRepoUrl: 'https://github.com/aayushpxl/mykitchen-backend',
         figmaUrl: 'https://www.figma.com/design/izShqYlJJmkao6TzsXTXSr/my-Kitchen?node-id=0-1&t=AKuDE74ukVAMiBFx-1',
@@ -144,7 +144,7 @@ export const CATEGORY_PAGE_DATA = {
         tools: 'React, React Router, TanStack Query, Context API, Axios, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, JWT, Jest, Supertest',
         duration: 'ST6003CEM Web API Development',
         year: '2025',
-        tags: ['Frontend', 'Backend', 'Full-Stack', 'React', 'Node.js'],
+        tags: ['Full Stack'],
         repoUrl: 'https://github.com/stha9840/gadikhoj_web',
         backendRepoUrl: 'https://github.com/stha9840/gadikhoj_web_backend',
         description:
@@ -207,7 +207,7 @@ export const CATEGORY_PAGE_DATA = {
         tools: 'Flutter, Dart, BLoC, Dio, Hive, flutter_secure_storage, sensors_plus, Node.js, Express.js, MongoDB',
         duration: 'ST6002CEM Mobile App',
         year: '2025',
-        tags: ['Mobile', 'Frontend', 'Backend'],
+        tags: ['Mobile App'],
         repoUrl: 'https://github.com/stha9840/gadikhoj/tree/main',
         description:
           'Gadi Khoj (App) is the mobile companion to the Gadi Khoj website, sharing the same Node.js, Express, and MongoDB REST API. Built in Flutter on MVVM and Clean Architecture, it lets users search and filter vehicles, manage bookings, save favourites offline, and log in or out with a quick shake gesture.',
@@ -269,7 +269,7 @@ export const CATEGORY_PAGE_DATA = {
         tools: 'React, Node.js, Express.js, MongoDB, JWT, bcrypt, TOTP, Multer, Winston',
         duration: 'ST6005CEM Security',
         year: '2026',
-        tags: ['Full-Stack', 'React', 'Node.js', 'Cybersecurity'],
+        tags: ['Cybersecurity', 'Full Stack'],
         repoUrl: 'https://github.com/aayushpxl/AutoVault',
         description:
           'AutoVault is a secure vehicle rental platform built around Security by Design. It protects user accounts, bookings, image uploads, and administrative actions against common web vulnerabilities.',
@@ -336,7 +336,7 @@ export const CATEGORY_PAGE_DATA = {
         tools: 'Kotlin, Android Studio, Android SDK, XML Layouts, Material Components, Figma',
         duration: 'ST5009CEM Software Development',
         year: '2024',
-        tags: ['Mobile', 'Frontend'],
+        tags: ['Mobile App'],
         repoUrl: 'https://github.com/SoftwaricaCollege/march-2024-mobile-application-development-stha9840',
         description:
           'Khana Banam is a native Android recipe application developed in Kotlin to make exploring traditional Nepali cuisines and everyday meals simple and enjoyable on mobile. Users can search recipes, browse featured regional highlights and popular dishes, inspect prep time, difficulty, ratings, and structured ingredient breakdowns, bookmark favorites, and manage their profile settings.',
@@ -388,7 +388,7 @@ export const CATEGORY_PAGE_DATA = {
         tools: 'React, Spring Boot, Java, PostgreSQL, Apache Maven, Bootstrap, JUnit, Figma',
         duration: 'ST5007CEM Web Development',
         year: '2024',
-        tags: ['Frontend', 'Backend', 'Full-Stack', 'React'],
+        tags: ['Full Stack'],
         repoUrl: 'https://github.com/stha9840/PixelPattern_frontend',
         backendRepoUrl: 'https://github.com/stha9840/PixelPattern_backend',
         description:
