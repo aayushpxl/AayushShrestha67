@@ -1483,7 +1483,7 @@
 .post-feed-overlay {
   position: fixed;
   inset: 0;
-  z-index: 140;
+  z-index: 10050;
   background: #fafafa;
   color: #09090b;
   display: flex;
@@ -1491,6 +1491,8 @@
 }
 
 .post-feed-topbar {
+  position: relative;
+  z-index: 30;
   height: 60px;
   padding: 0 24px;
   display: grid;
@@ -1619,9 +1621,16 @@
 }
 
 .post-feed-media {
+  position: relative;
   width: 100%;
+  min-height: 240px;
+  overflow: hidden;
   background: #f4f4f5;
   border-bottom: 1px solid #f4f4f5;
+}
+
+.post-feed-media:has(.project-image-fade.is-loaded) {
+  min-height: 0;
 }
 
 .post-feed-image {
@@ -1732,7 +1741,7 @@
 .post-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 140;
+  z-index: 10050;
   background: rgba(9, 9, 11, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

@@ -633,7 +633,7 @@ export default function UIUXPage({
                         src={post.images[0].url}
                         alt={post.images[0].alt || post.title}
                         className="post-feed-image"
-                        loading={post.id === selectedProject.id ? 'eager' : 'lazy'}
+                        loading="eager"
                       />
                     </div>
                   )}
