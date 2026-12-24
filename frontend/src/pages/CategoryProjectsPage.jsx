@@ -197,7 +197,8 @@ export default function CategoryProjectsPage({
                       src={imgSrc}
                       alt={imgAlt}
                       className="uiux-card-image"
-                      loading="lazy"
+                      loading={index < 6 ? 'eager' : 'lazy'}
+                      fetchPriority={index < 4 ? 'high' : undefined}
                       compact
                     />
                   ) : (
@@ -445,7 +446,7 @@ export default function CategoryProjectsPage({
                           src={img.url}
                           alt={img.alt}
                           className="uiux-artboard-image"
-                          loading="lazy"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
                         />
                       </div>
                       {img.caption && (

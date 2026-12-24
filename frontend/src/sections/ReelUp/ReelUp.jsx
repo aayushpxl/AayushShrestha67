@@ -15,6 +15,7 @@ import { SpotlightCard } from '@/components/ui/spotlight-card';
 import ThemeSwitcher from '../../components/ThemeSwitcher/ThemeSwitcher';
 import AsciiKoiPond from '../../components/AsciiKoiPond/AsciiKoiPond';
 import AskKoiPond from '../../components/AskKoiPond/AskKoiPond';
+import { prefetchCategoryRoute } from '../../lib/routePrefetch';
 import { CONTACT_EMAIL } from '../../config/contact';
 import { AGENCY_PROFILE, INSTAGRAM_PROFILE } from '../../data/contentCreation';
 import campingImg from '../../assets/interest/camping.jpg';
@@ -503,6 +504,9 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
   const [showLanyard, setShowLanyard] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 981px)').matches : false
   );
+  const [lanyardReady, setLanyardReady] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  );
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 981px)');
@@ -510,6 +514,25 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
     mq.addEventListener?.('change', handleChange);
     return () => mq.removeEventListener?.('change', handleChange);
   }, []);
+
+  // Load heavy 3D Lanyard chunk only when approaching About section (keeps initial landing fast)
+  useEffect(() => {
+    if (!showLanyard || !aboutSectionEl || lanyardReady) return undefined;
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setLanyardReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    observer.observe(aboutSectionEl);
+
+    return () => observer.disconnect();
+  }, [showLanyard, aboutSectionEl, lanyardReady]);
 
   useEffect(() => {
     if (HERO_QUOTES.length <= 1) return undefined;
@@ -1209,7 +1232,7 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
         </div>
 
         {/* Full-Section Interactive 3D Physics Lanyard Overlay (Desktop only, bounded to About section) */}
-        {showLanyard && aboutSectionEl && (
+        {showLanyard && lanyardReady && aboutSectionEl && (
           <div className="oguz-lanyard-overlay">
             <LanyardErrorBoundary>
               <Suspense fallback={null}>
@@ -1269,6 +1292,8 @@ export default function ReelUp({ onOpenUIUXPage, onOpenCategory }) {
                 href={`/${card.id}`}
                 className="editorial-cat-card"
                 spotlightColor="rgba(9, 9, 11, 0.065)"
+                onMouseEnter={() => prefetchCategoryRoute(card.id)}
+                onFocus={() => prefetchCategoryRoute(card.id)}
                 onClick={(e) => {
                   e.preventDefault();
                   handleCardClick(card.id);

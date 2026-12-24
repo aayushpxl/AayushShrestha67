@@ -1,5 +1,5 @@
 // ─── Portfolio Category Pages & Project Listings ─────────────────────────────
-import myKitchenImg from '../assets/uiuxfolder/mykithcen/my kitchen.png';
+import myKitchenImg from '../assets/uiuxfolder/mykithcen/my kitchen.jpg';
 import myKitchenHeroImg from '../assets/my-kitchen/01-hero-landing.jpg';
 import myKitchenRecipesImg from '../assets/my-kitchen/02-top-choices-and-search.jpg';
 import myKitchenPlannerImg from '../assets/my-kitchen/03-meal-planner.jpg';

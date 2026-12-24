@@ -1,12 +1,17 @@
 // ─── UI/UX Project Archive Data ─────────────────────────────────────────────
 // Real design assets sourced exclusively from src/assets/uiuxfolder/
 
-import myKitchenImg from '../assets/uiuxfolder/mykithcen/my kitchen.png';
-import consultancyImg from '../assets/uiuxfolder/consultancy/Design.png';
+import myKitchenImg from '../assets/uiuxfolder/mykithcen/my kitchen.jpg';
+import myKitchenHeroImg from '../assets/my-kitchen/01-hero-landing.jpg';
+import myKitchenRecipesImg from '../assets/my-kitchen/02-top-choices-and-search.jpg';
+import myKitchenPlannerImg from '../assets/my-kitchen/03-meal-planner.jpg';
+import myKitchenLoginImg from '../assets/my-kitchen/04-login-auth.jpg';
+import myKitchenFlowsImg from '../assets/my-kitchen/05-figma-user-flows.jpg';
+import consultancyImg from '../assets/uiuxfolder/consultancy/Design.jpg';
 import wheelerImg from '../assets/uiuxfolder/Wheeler/Group 333.png';
-import fitnessImg1 from '../assets/uiuxfolder/FitnessAPP/Frame 7.png';
-import fitnessImg2 from '../assets/uiuxfolder/FitnessAPP/Frame 8.png';
-import khanaBanamWebImg from '../assets/uiuxfolder/KhanaBanam/Frame 34.png';
+import fitnessImg1 from '../assets/uiuxfolder/FitnessAPP/Frame 7.jpg';
+import fitnessImg2 from '../assets/uiuxfolder/FitnessAPP/Frame 8.jpg';
+import khanaBanamWebImg from '../assets/uiuxfolder/KhanaBanam/Frame 34.jpg';
 import khanaBanamAppImg from '../assets/uiuxfolder/KhanaBanamAPP/Group 336.png';
 import everestTravelImg from '../assets/uiuxfolder/everestTravel/Group 335 (1).png';
 import sajiloOnboardingImg from '../assets/uiuxfolder/sajiloGaadi/01-onboarding.jpg';
@@ -14,6 +19,11 @@ import sajiloProfileFlowsImg from '../assets/uiuxfolder/sajiloGaadi/02-profile-a
 import sajiloLandscapeFlowsImg from '../assets/uiuxfolder/sajiloGaadi/03-landscape-flows.png';
 import sajiloOverviewImg from '../assets/uiuxfolder/sajiloGaadi/04-system-overview.jpg';
 import leavenCoImg from '../assets/uiuxfolder/leavenco/leavenco-sneakers.png';
+import yatraFeaturedImg from '../assets/uiuxfolder/yatra/01-featured-trips.jpg';
+import yatraExploreImg from '../assets/uiuxfolder/yatra/02-explore-trips.jpg';
+import yatraTrustedImg from '../assets/uiuxfolder/yatra/03-trusted-travelers.jpg';
+import yatraExperiencesImg from '../assets/uiuxfolder/yatra/04-traveler-experiences.jpg';
+import yatraOverviewImg from '../assets/uiuxfolder/yatra/05-figma-screens-overview.jpg';
 import nikeAirMaxPosterImg from '../assets/graphics/nike-air-max.jpg';
 import burgerPointsPosterImg from '../assets/graphics/burger-points.jpg';
 import kobeLakersPosterImg from '../assets/graphics/kobe-lakers.jpg';
@@ -27,6 +37,101 @@ import post4Img from '../assets/posts/4-typography-shapes-experience.jpg';
 
 export const uiuxProjects = [
   {
+    id: 'yatra',
+    title: 'Yatra',
+    statusTag: 'Currently working on',
+    category: 'UI/UX Design',
+    subCategory: 'Trekking Route Stays & Himalayan Journey Booking',
+    role: 'UI/UX Designer',
+    tools: 'Figma',
+    year: '2026',
+    figmaUrl: 'https://www.figma.com/design/AJFpeo37E70ZoCs2UeavgU/Untitled?node-id=0-1&t=yaN3nz5H1dS2OXtn-1',
+    description:
+      'Yatra is an ongoing UI/UX product designed to simplify booking stays, teahouses, and hotels directly along Nepal’s trekking routes and stopovers between trails. Built around real trail waypoints—such as Kathmandu to Namche to Everest Base Camp or Besisahar to Manang on the Annapurna Circuit—it connects trekkers with verified local partners, trail-by-trail filtering, transparent booking flows, and traveler stories.',
+    highlightsTitle: 'Design Scope (In Progress)',
+    highlights: [
+      'Route-aware stay & trip discovery connecting trekking checkpoints like Namche, Manang, and Thorong La.',
+      'Multi-facet filter sidebar for destination search, trip type, duration, budget, and trail difficulty.',
+      'Multi-step booking flow paired with dedicated local agency & partner portal interfaces.',
+      'Trust & storytelling modules including "Trusted by travelers" reviews and "Nepal, through their eyes."',
+      'Full account management views for upcoming bookings, route stays, and saved treks.',
+    ],
+    cover: null,
+    images: [
+      {
+        url: yatraFeaturedImg,
+        alt: 'Yatra Featured Trips section highlighting Everest Base Camp and Annapurna Circuit routes with verified local agencies',
+        caption: 'Featured Trips — Route Checkpoint Cards & Verified Local Partners',
+      },
+      {
+        url: yatraExploreImg,
+        alt: 'Yatra Explore All Trips page with destination, trip type, duration, price range, and difficulty filters',
+        caption: 'Explore Trails & Stays — Multi-Facet Filtering & Paginated Discovery',
+      },
+      {
+        url: yatraTrustedImg,
+        alt: 'Yatra Trusted by travelers across every journey testimonial grid',
+        caption: 'Social Proof — Traveler Reviews & Community Trust Wall',
+      },
+      {
+        url: yatraExperiencesImg,
+        alt: 'Yatra Nepal through their eyes traveler experiences showcase',
+        caption: 'Traveler Experiences — Editorial Stories & Trail Visuals',
+      },
+      {
+        url: yatraOverviewImg,
+        alt: 'Yatra full Figma workspace across home, exploration, multi-step booking, agency portal, and user flows',
+        caption: 'Full System Architecture — Home, Booking Steps, Agency & User Screens',
+      },
+    ],
+  },
+  {
+    id: 'sajilo-gaadi',
+    title: 'Sajilo Gaadi',
+    category: 'UI/UX Design / Freelance Project',
+    subCategory: 'Mobility & Transportation Platform',
+    projectType: 'Freelance Project',
+    role: 'UI/UX Designer',
+    tools: 'Figma, Auto Layout',
+    duration: 'July – September 2026',
+    year: '2026',
+    figmaUrl: 'https://www.figma.com/design/MUckJS5bS6xAklQm814Yij/SajiloGaadi?node-id=7-112&p=f&t=BT4rUiaqwjKO75cY-0',
+    description:
+      'Sajilo Gaadi is a mobility and transportation platform built to bring multiple transportation services into a single application. I worked on redesigning the existing interface to strengthen visual hierarchy, colour consistency, button styling, alignment, and overall visual direction across iPhone and iPad layouts.',
+    highlightsTitle: 'Contributions',
+    highlights: [
+      'Redesigned core application interfaces for clearer user flows.',
+      'Improved visual hierarchy, typography, spacing, and alignment.',
+      'Refined colour consistency and reusable button components.',
+      'Built structured responsive components using Figma Auto Layout.',
+      'Designed dedicated layouts for both iPhone and iPad screens.',
+      'Iterated and refined screens directly based on client feedback.',
+    ],
+    cover: null,
+    images: [
+      {
+        url: sajiloOnboardingImg,
+        alt: 'Sajilo Gaadi mobile onboarding screens',
+        caption: 'Mobile Onboarding — Welcome, Easy Booking & Driven by Excellence',
+      },
+      {
+        url: sajiloProfileFlowsImg,
+        alt: 'Sajilo Gaadi profile, driver verification, ride history, saved places, and privacy screens',
+        caption: 'User Profile, Driver Verification, Ride History & Security Flows',
+      },
+      {
+        url: sajiloLandscapeFlowsImg,
+        alt: 'Sajilo Gaadi iPad and tablet landscape interface screens',
+        caption: 'Responsive Landscape & Tablet Flows (Figma Auto Layout)',
+      },
+      {
+        url: sajiloOverviewImg,
+        alt: 'Sajilo Gaadi complete Figma canvas across mobile, tablet, dark mode, and landscape layouts',
+        caption: 'Complete Multi-Device Architecture — Mobile, TabletRatio & Landscape',
+      },
+    ],
+  },
+  {
     id: 'my-kitchen',
     title: 'My Kitchen',
     category: 'UI/UX Design',
@@ -34,6 +139,7 @@ export const uiuxProjects = [
     role: 'UI/UX Designer',
     tools: 'Figma',
     year: '2025',
+    figmaUrl: 'https://www.figma.com/design/izShqYlJJmkao6TzsXTXSr/my-Kitchen?node-id=0-1&t=AKuDE74ukVAMiBFx-1',
     description:
       'A digital cooking companion and culinary discovery experience prioritizing ingredient-first exploration, clean editorial layout, and tactile kitchen preparation workflows.',
     cover: null, // Supports dedicated archive preview image (e.g. "/images/projects/mykitchen-cover.webp")
@@ -42,6 +148,31 @@ export const uiuxProjects = [
         url: myKitchenImg,
         alt: 'My Kitchen Platform Design',
         caption: 'Primary Design Overview',
+      },
+      {
+        url: myKitchenHeroImg,
+        alt: 'My Kitchen landing page with Taste the joy of homemade cooking hero section',
+        caption: 'Landing Page — Smart Cooking Companion Hero & User Rating',
+      },
+      {
+        url: myKitchenRecipesImg,
+        alt: 'My Kitchen Top Choices recipe cards and ingredient-based search interface',
+        caption: 'Recipe Discovery — Top Choices & Search by Name or Ingredients',
+      },
+      {
+        url: myKitchenPlannerImg,
+        alt: 'My Kitchen weekly meal planner organizing Breakfast, Lunch, and Dinner',
+        caption: 'Meal Planner — Weekly Nutrition Schedule & Daily Meal Planning',
+      },
+      {
+        url: myKitchenLoginImg,
+        alt: 'My Kitchen login screen with email, password, and Google authentication',
+        caption: 'Authentication — Master Your Kitchen Sign-In Flow',
+      },
+      {
+        url: myKitchenFlowsImg,
+        alt: 'My Kitchen full interactive Figma prototype flows connecting user journeys',
+        caption: 'UX Prototype Architecture — End-to-End Interactive Figma User Flows',
       },
     ],
   },
@@ -161,52 +292,6 @@ export const uiuxProjects = [
         url: everestTravelImg,
         alt: 'Everest Travel Expedition Portal',
         caption: 'Expedition Guide & Itinerary Booking Experience',
-      },
-    ],
-  },
-  {
-    id: 'sajilo-gaadi',
-    title: 'Sajilo Gaadi',
-    category: 'UI/UX Design / Freelance Project',
-    subCategory: 'Mobility & Transportation Platform',
-    projectType: 'Freelance Project',
-    role: 'UI/UX Designer',
-    tools: 'Figma, Auto Layout',
-    duration: 'July – September 2026',
-    year: '2026',
-    figmaUrl: 'https://www.figma.com/design/MUckJS5bS6xAklQm814Yij/SajiloGaadi?node-id=7-112&p=f&t=BT4rUiaqwjKO75cY-0',
-    description:
-      'Sajilo Gaadi is a mobility and transportation platform built to bring multiple transportation services into a single application. I worked on redesigning the existing interface to strengthen visual hierarchy, colour consistency, button styling, alignment, and overall visual direction across iPhone and iPad layouts.',
-    highlightsTitle: 'Contributions',
-    highlights: [
-      'Redesigned core application interfaces for clearer user flows.',
-      'Improved visual hierarchy, typography, spacing, and alignment.',
-      'Refined colour consistency and reusable button components.',
-      'Built structured responsive components using Figma Auto Layout.',
-      'Designed dedicated layouts for both iPhone and iPad screens.',
-      'Iterated and refined screens directly based on client feedback.',
-    ],
-    cover: null,
-    images: [
-      {
-        url: sajiloOnboardingImg,
-        alt: 'Sajilo Gaadi mobile onboarding screens',
-        caption: 'Mobile Onboarding — Welcome, Easy Booking & Driven by Excellence',
-      },
-      {
-        url: sajiloProfileFlowsImg,
-        alt: 'Sajilo Gaadi profile, driver verification, ride history, saved places, and privacy screens',
-        caption: 'User Profile, Driver Verification, Ride History & Security Flows',
-      },
-      {
-        url: sajiloLandscapeFlowsImg,
-        alt: 'Sajilo Gaadi iPad and tablet landscape interface screens',
-        caption: 'Responsive Landscape & Tablet Flows (Figma Auto Layout)',
-      },
-      {
-        url: sajiloOverviewImg,
-        alt: 'Sajilo Gaadi complete Figma canvas across mobile, tablet, dark mode, and landscape layouts',
-        caption: 'Complete Multi-Device Architecture — Mobile, TabletRatio & Landscape',
       },
     ],
   },

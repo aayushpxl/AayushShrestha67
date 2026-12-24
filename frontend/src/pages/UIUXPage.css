@@ -115,41 +115,9 @@
   flex-wrap: wrap;
 }
 
-.uiux-behance-banner {
-  margin-top: 28px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: #fafafa;
-  border: 1px solid #e4e4e7;
+.uiux-header-actions {
+  margin-top: 22px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.uiux-behance-banner-copy {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
-
-.uiux-behance-banner-title {
-  font-size: 13.5px;
-  font-weight: 650;
-  color: #09090b;
-  letter-spacing: -0.01em;
-}
-
-.uiux-behance-banner-sub {
-  font-size: 12.5px;
-  color: #71717a;
-}
-
-.uiux-behance-banner-actions,
-.uiux-viewer-bar-actions {
-  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
@@ -176,7 +144,7 @@
   background: #f4f4f5;
 }
 
-.uiux-sidebar-behance {
+.uiux-sidebar-links {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -184,37 +152,12 @@
   margin-top: 20px;
 }
 
-.uiux-behance-note {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: #71717a;
-}
-
-.uiux-behance-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 15px;
-  border-radius: 9999px;
-  background: #09090b;
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 160ms ease, background-color 160ms ease;
-}
-
-.uiux-behance-link:hover {
-  transform: translateY(-1px);
-  background: #27272a;
-}
-
-.uiux-behance-arrow {
+.uiux-link-arrow {
   font-size: 12px;
   transition: transform 160ms ease;
 }
 
-.uiux-behance-link:hover .uiux-behance-arrow {
+.uiux-cv-link:hover .uiux-link-arrow {
   transform: translate(2px, -2px);
 }
 
@@ -424,6 +367,84 @@
   transform: translateY(0);
 }
 
+
+/* =========================================================
+   STATUS TAG ("Currently working on")
+   ========================================================= */
+
+.uiux-status-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fafafa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.uiux-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+  flex-shrink: 0;
+}
+
+.uiux-card-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.uiux-viewer-category-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.uiux-meta-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #047857;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .uiux-gallery-grid--instagram .uiux-status-pill {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 8.5px;
+    gap: 4px;
+  }
+
+  .uiux-gallery-grid--instagram .uiux-status-dot {
+    width: 5px;
+    height: 5px;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24);
+  }
+}
 
 /* =========================================================
    MULTI-SCREEN INDICATOR
@@ -825,19 +846,6 @@
   min-width: 0;
 }
 
-.uiux-viewer-behance-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 12px 16px;
-  margin-bottom: 24px;
-  border-radius: 14px;
-  background: #fafafa;
-  border: 1px solid #e4e4e7;
-}
-
 .uiux-gallery-stack {
   display: flex;
   flex-direction: column;
@@ -963,11 +971,6 @@
 
   .uiux-header-section {
     padding: 42px 16px 30px;
-  }
-
-  .uiux-behance-banner {
-    margin-top: 22px;
-    padding: 13px 15px;
   }
 
   .uiux-gallery-section {

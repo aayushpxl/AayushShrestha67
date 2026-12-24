@@ -1,8 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import ReelUp from './sections/ReelUp/ReelUp';
-import UIUXPage from './pages/UIUXPage';
-import CategoryProjectsPage from './pages/CategoryProjectsPage';
-import ContentCreationPage from './pages/ContentCreationPage';
+import {
+  loadCategoryProjectsPage,
+  loadContentCreationPage,
+  loadUIUXPage,
+} from './lib/routePrefetch';
+
+const UIUXPage = lazy(loadUIUXPage);
+const CategoryProjectsPage = lazy(loadCategoryProjectsPage);
+const ContentCreationPage = lazy(loadContentCreationPage);
 
 const CATEGORY_ROUTES = ['uiux', 'web', 'ai', 'visuals'];
 
@@ -163,37 +169,39 @@ export default function App() {
 
   return (
     <main className="app-container">
-      {route.page === 'uiux' ? (
-        <UIUXPage
-          selectedItemId={route.itemId}
-          onSelectItem={(id) => openItemRoute('uiux', id)}
-          onReplaceItem={(id) => replaceItemRoute('uiux', id)}
-          onCloseItem={() => goBackFromItem('uiux')}
-          onBackToPortfolio={goBackFromCategory}
-        />
-      ) : route.page === 'visuals' ? (
-        <ContentCreationPage
-          selectedVideoId={route.itemId}
-          onSelectVideo={(id) => openItemRoute('visuals', id)}
-          onCloseVideo={() => goBackFromItem('visuals')}
-          onBackToPortfolio={goBackFromCategory}
-        />
-      ) : CATEGORY_ROUTES.includes(route.page) ? (
-        <CategoryProjectsPage
-          key={route.page}
-          categoryId={route.page}
-          selectedItemId={route.itemId}
-          onSelectItem={(id) => openItemRoute(route.page, id)}
-          onReplaceItem={(id) => replaceItemRoute(route.page, id)}
-          onCloseItem={() => goBackFromItem(route.page)}
-          onBackToPortfolio={goBackFromCategory}
-        />
-      ) : (
-        <ReelUp
-          onOpenUIUXPage={() => navigateTo('uiux')}
-          onOpenCategory={(categoryId) => navigateTo(categoryId)}
-        />
-      )}
+      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+        {route.page === 'uiux' ? (
+          <UIUXPage
+            selectedItemId={route.itemId}
+            onSelectItem={(id) => openItemRoute('uiux', id)}
+            onReplaceItem={(id) => replaceItemRoute('uiux', id)}
+            onCloseItem={() => goBackFromItem('uiux')}
+            onBackToPortfolio={goBackFromCategory}
+          />
+        ) : route.page === 'visuals' ? (
+          <ContentCreationPage
+            selectedVideoId={route.itemId}
+            onSelectVideo={(id) => openItemRoute('visuals', id)}
+            onCloseVideo={() => goBackFromItem('visuals')}
+            onBackToPortfolio={goBackFromCategory}
+          />
+        ) : CATEGORY_ROUTES.includes(route.page) ? (
+          <CategoryProjectsPage
+            key={route.page}
+            categoryId={route.page}
+            selectedItemId={route.itemId}
+            onSelectItem={(id) => openItemRoute(route.page, id)}
+            onReplaceItem={(id) => replaceItemRoute(route.page, id)}
+            onCloseItem={() => goBackFromItem(route.page)}
+            onBackToPortfolio={goBackFromCategory}
+          />
+        ) : (
+          <ReelUp
+            onOpenUIUXPage={() => navigateTo('uiux')}
+            onOpenCategory={(categoryId) => navigateTo(categoryId)}
+          />
+        )}
+      </Suspense>
     </main>
   );
 }

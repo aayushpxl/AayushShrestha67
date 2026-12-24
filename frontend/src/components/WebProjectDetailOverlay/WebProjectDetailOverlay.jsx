@@ -178,6 +178,7 @@ function extractProjectViewModel(project) {
 function ProjectPreviewMedia({ images }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [mediaStatus, setMediaStatus] = useState({ src: '', status: 'idle' });
+  const imgRef = useRef(null);
 
   const safeIndex = images.length > 0 ? Math.min(activeIndex, images.length - 1) : 0;
   const currentImage = images[safeIndex] || null;
@@ -188,6 +189,16 @@ function ProjectPreviewMedia({ images }) {
     : mediaStatus.src === currentSrc
       ? mediaStatus.status
       : 'loading';
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!currentSrc || !img || !img.complete) return undefined;
+    const nextStatus = img.naturalWidth > 0 ? 'loaded' : 'error';
+    if (mediaStatus.src !== currentSrc || mediaStatus.status !== nextStatus) {
+      Promise.resolve().then(() => setMediaStatus({ src: currentSrc, status: nextStatus }));
+    }
+    return undefined;
+  }, [currentSrc, mediaStatus.src, mediaStatus.status]);
 
   if (!currentImage || effectiveStatus === 'empty') {
     return (
@@ -219,9 +230,11 @@ function ProjectPreviewMedia({ images }) {
           </div>
         ) : (
           <img
+            ref={imgRef}
             key={currentSrc}
             src={currentSrc}
             alt={currentImage.alt}
+            decoding="async"
             className={`web-overlay-media-img${effectiveStatus === 'loaded' ? ' is-loaded' : ''}`}
             onLoad={() => setMediaStatus({ src: currentSrc, status: 'loaded' })}
             onError={() => setMediaStatus({ src: currentSrc, status: 'error' })}

@@ -265,65 +265,30 @@ export default function UIUXPage({
             </div>
           </div>
 
-          {/* Prominent Behance Preview Callout on UI/UX Home */}
-          <div className="uiux-behance-banner">
-            <div className="uiux-behance-banner-copy">
-              <span className="uiux-behance-banner-title">For better preview</span>
-              <span className="uiux-behance-banner-sub">
-                View full high-resolution UI/UX case studies directly on Behance
-              </span>
-            </div>
-            <div className="uiux-behance-banner-actions">
-              <a
-                href="/docs/Aayush_Shrestha_UIUX_CV.pdf"
-                download="AayushShrestha_UIUX_CV.pdf"
-                className="uiux-cv-link"
-                aria-label="Download Aayush Shrestha UI/UX CV"
+          <div className="uiux-header-actions">
+            <a
+              href="/docs/Aayush_Shrestha_UIUX_CV.pdf"
+              download="AayushShrestha_UIUX_CV.pdf"
+              className="uiux-cv-link"
+              aria-label="Download Aayush Shrestha UI/UX CV"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>Download CV</span>
-              </a>
-              <a
-                href="https://www.behance.net/aayushstha"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="uiux-behance-link"
-                aria-label="For better preview, open Aayush Shrestha UI/UX portfolio on Behance"
-              >
-                <svg
-                  width="15"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 7h5a2.5 2.5 0 0 1 0 5H3V7Z" />
-                  <path d="M3 12h5.5a2.5 2.5 0 0 1 0 5H3v-5Z" />
-                  <path d="M15 8h5" />
-                  <path d="M14.5 13.5h6.5a3.25 3.25 0 1 0-.9 2.35" />
-                </svg>
-                <span>Behance</span>
-                <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download UI/UX CV</span>
+            </a>
           </div>
         </div>
       </section>
@@ -381,7 +346,8 @@ export default function UIUXPage({
                           src={imgSrc}
                           alt={imgAlt}
                           className="post-grid-image"
-                          loading="lazy"
+                          loading={index < 4 ? 'eager' : 'lazy'}
+                          fetchPriority={index < 4 ? 'high' : undefined}
                           compact
                         />
                       )}
@@ -420,12 +386,19 @@ export default function UIUXPage({
                         src={imgSrc}
                         alt={imgAlt}
                         className="uiux-card-image"
-                        loading="lazy"
+                        loading={index < 8 ? 'eager' : 'lazy'}
+                        fetchPriority={index < 4 ? 'high' : undefined}
                         compact
                       />
                     ) : (
                       <div className="uiux-card-loading-preview">
                         <ProjectMediaPlaceholder compact />
+                      </div>
+                    )}
+                    {project.statusTag && (
+                      <div className="uiux-status-pill" aria-label={project.statusTag}>
+                        <span className="uiux-status-dot" aria-hidden="true" />
+                        <span>{project.statusTag}</span>
                       </div>
                     )}
                     <div className="uiux-card-overlay">
@@ -448,7 +421,15 @@ export default function UIUXPage({
                   {/* Metadata block beneath artwork */}
                   <div className="uiux-card-meta">
                     <div className="uiux-card-meta-left">
-                      <h2 className="uiux-card-title">{project.title}</h2>
+                      <div className="uiux-card-title-row">
+                        <h2 className="uiux-card-title">{project.title}</h2>
+                        {project.statusTag && (
+                          <span className="uiux-meta-status-tag">
+                            <span className="uiux-status-dot" aria-hidden="true" />
+                            <span>{project.statusTag}</span>
+                          </span>
+                        )}
+                      </div>
                       <span className="uiux-card-category">{project.category}</span>
                     </div>
                     <div className="uiux-card-meta-right">
@@ -755,7 +736,15 @@ export default function UIUXPage({
               <aside className="uiux-viewer-sidebar">
                 <div className="uiux-sidebar-sticky">
                   <div className="uiux-viewer-header">
-                    <span className="uiux-sidebar-category">{selectedProject.category}</span>
+                    <div className="uiux-viewer-category-row">
+                      <span className="uiux-sidebar-category">{selectedProject.category}</span>
+                      {selectedProject.statusTag && (
+                        <span className="uiux-meta-status-tag">
+                          <span className="uiux-status-dot" aria-hidden="true" />
+                          <span>{selectedProject.statusTag}</span>
+                        </span>
+                      )}
+                    </div>
                     <h2 id="viewer-project-title" className="uiux-sidebar-title">
                       {selectedProject.title}
                     </h2>
@@ -802,33 +791,21 @@ export default function UIUXPage({
                     )}
                   </div>
 
-                  {/* External Design Links */}
-                  <div className="uiux-sidebar-behance">
-                    <span className="uiux-behance-note">For better preview</span>
-                    <div className="uiux-viewer-bar-actions">
-                      {selectedProject.figmaUrl && (
-                        <a
-                          href={selectedProject.figmaUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="uiux-cv-link"
-                          aria-label={`Open ${selectedProject.title} design in Figma`}
-                        >
-                          <span>View in Figma</span>
-                          <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
-                        </a>
-                      )}
+                  {/* External Figma Prototype Link */}
+                  {selectedProject.figmaUrl && (
+                    <div className="uiux-sidebar-links">
                       <a
-                        href="https://www.behance.net/aayushstha"
+                        href={selectedProject.figmaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="uiux-behance-link"
+                        className="uiux-cv-link"
+                        aria-label={`Open ${selectedProject.title} design in Figma`}
                       >
-                        <span>View on Behance</span>
-                        <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
+                        <span>View in Figma</span>
+                        <span className="uiux-link-arrow" aria-hidden="true">↗</span>
                       </a>
                     </div>
-                  </div>
+                  )}
 
                   {/* Understated Project Navigation */}
                   <div className="uiux-sidebar-nav">
@@ -859,33 +836,6 @@ export default function UIUXPage({
 
               {/* Right Column: Artwork & Case Study Breakdown (65%) */}
               <div className="uiux-viewer-gallery">
-                <div className="uiux-viewer-behance-bar">
-                  <span className="uiux-behance-note">For better preview</span>
-                  <div className="uiux-viewer-bar-actions">
-                    {selectedProject.figmaUrl && (
-                      <a
-                        href={selectedProject.figmaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="uiux-cv-link"
-                        aria-label={`Open ${selectedProject.title} design in Figma`}
-                      >
-                        <span>Open in Figma</span>
-                        <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                    <a
-                      href="https://www.behance.net/aayushstha"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="uiux-behance-link"
-                    >
-                      <span>Behance</span>
-                      <span className="uiux-behance-arrow" aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </div>
-
                 <div className="uiux-gallery-stack">
                   {selectedProject.highlights?.length > 0 && (
                     <div className="uiux-detail-sheet">

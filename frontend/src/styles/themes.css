@@ -580,15 +580,12 @@ html[data-color-theme='ember'] .uiux-filter-pill.is-active {
   border-bottom-color: var(--t-bg);
 }
 
-html[data-color-theme='ember'] .uiux-behance-link,
 html[data-color-theme='ember'] .cc-ig-link-btn:not(.cc-ig-link-agency) {
   background: var(--t-bg);
   border-color: var(--t-bg);
   color: var(--t-ink-on-bg);
 }
 
-html[data-color-theme='ember'] .uiux-behance-banner,
-html[data-color-theme='ember'] .uiux-viewer-behance-bar,
 html[data-color-theme='ember'] .post-feed-item,
 html[data-color-theme='ember'] .post-modal-shell {
   background: var(--t-cream-alt);
@@ -609,7 +606,6 @@ html[data-color-theme='ember'] .post-modal-footer {
 
 html[data-color-theme='ember'] .uiux-title,
 html[data-color-theme='ember'] .uiux-card-title,
-html[data-color-theme='ember'] .uiux-behance-banner-title,
 html[data-color-theme='ember'] .post-grid-title,
 html[data-color-theme='ember'] .post-feed-back-btn,
 html[data-color-theme='ember'] .post-feed-close-btn,
@@ -1131,7 +1127,6 @@ html[data-color-theme='obsidian'] .uiux-back-button,
 html[data-color-theme='obsidian'] .cc-back-button,
 html[data-color-theme='obsidian'] .uiux-title,
 html[data-color-theme='obsidian'] .uiux-card-title,
-html[data-color-theme='obsidian'] .uiux-behance-banner-title,
 html[data-color-theme='obsidian'] .uiux-type-title,
 html[data-color-theme='obsidian'] .uiux-empty-category-title,
 html[data-color-theme='obsidian'] .cc-title,
@@ -1144,8 +1139,6 @@ html[data-color-theme='obsidian'] .uiux-footer-back-link:hover {
 
 html[data-color-theme='obsidian'] .uiux-header-caption,
 html[data-color-theme='obsidian'] .uiux-description,
-html[data-color-theme='obsidian'] .uiux-behance-banner-sub,
-html[data-color-theme='obsidian'] .uiux-behance-note,
 html[data-color-theme='obsidian'] .uiux-card-category,
 html[data-color-theme='obsidian'] .uiux-card-index,
 html[data-color-theme='obsidian'] .uiux-type-badge,
@@ -1165,7 +1158,6 @@ html[data-color-theme='obsidian'] .cc-footer-text {
 
 html[data-color-theme='obsidian'] .uiux-pill,
 html[data-color-theme='obsidian'] .cc-pill,
-html[data-color-theme='obsidian'] .uiux-behance-link,
 html[data-color-theme='obsidian'] .cc-ig-link-btn:not(.cc-ig-link-agency),
 html[data-color-theme='obsidian'] .cc-unavailable-cta:not(.cc-unavailable-cta-secondary) {
   background: #fafafa;
@@ -1190,7 +1182,6 @@ html[data-color-theme='obsidian'] .uiux-filter-pill.is-active {
   border-bottom-color: #fafafa;
 }
 
-html[data-color-theme='obsidian'] .uiux-behance-link:hover,
 html[data-color-theme='obsidian'] .cc-ig-link-btn:not(.cc-ig-link-agency):hover,
 html[data-color-theme='obsidian'] .cc-unavailable-cta:not(.cc-unavailable-cta-secondary):hover {
   background: #e4e4e7;
@@ -1198,8 +1189,6 @@ html[data-color-theme='obsidian'] .cc-unavailable-cta:not(.cc-unavailable-cta-se
 
 html[data-color-theme='obsidian'] .uiux-count-badge,
 html[data-color-theme='obsidian'] .cc-count-badge,
-html[data-color-theme='obsidian'] .uiux-behance-banner,
-html[data-color-theme='obsidian'] .uiux-viewer-behance-bar,
 html[data-color-theme='obsidian'] .uiux-cv-link,
 html[data-color-theme='obsidian'] .uiux-card-loading-preview,
 html[data-color-theme='obsidian'] .uiux-artboard-loading-preview,
@@ -1284,6 +1273,12 @@ html[data-color-theme='obsidian'] .post-modal-tag {
 
 html[data-color-theme='obsidian'] .post-feed-essay p {
   color: #d4d4d8;
+}
+
+html[data-color-theme='obsidian'] .uiux-meta-status-tag {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
 }
 
 html[data-color-theme='obsidian'] .cc-video-card:focus-visible .cc-video-frame {

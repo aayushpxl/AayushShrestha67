@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import ProjectMediaPlaceholder from './ProjectMediaPlaceholder';
 
 /**
- * Renders a project preview image with LoaderOne centered until the asset loads.
+ * Renders a project preview image cleanly without getting stuck on cached loads.
  */
 export default function ProjectImage({
   src,
   alt,
   className = '',
-  loading = 'lazy',
+  loading = 'eager',
+  decoding = 'async',
+  fetchPriority,
   compact = false,
   noticeText = "Still loading — preview is taking longer than expected.",
   noticeDelayMs = 4500,
@@ -22,22 +24,19 @@ export default function ProjectImage({
       ? mediaStatus.status
       : 'loading';
 
-  useEffect(() => {
+  // Synchronously resolve cached / already-decoded images before paint
+  useLayoutEffect(() => {
     const img = imgRef.current;
-    if (!src || !img || !img.complete) return undefined;
+    if (!src || !img) return undefined;
 
-    let cancelled = false;
-    const nextStatus = img.naturalWidth > 0 ? 'loaded' : 'error';
-    Promise.resolve().then(() => {
-      if (!cancelled) {
+    if (img.complete) {
+      const nextStatus = img.naturalWidth > 0 ? 'loaded' : 'error';
+      if (mediaStatus.src !== src || mediaStatus.status !== nextStatus) {
         setMediaStatus({ src, status: nextStatus });
       }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [src]);
+    }
+    return undefined;
+  }, [src, mediaStatus.src, mediaStatus.status]);
 
   if (!src) {
     return <ProjectMediaPlaceholder compact={compact} />;
@@ -69,6 +68,8 @@ export default function ProjectImage({
           alt={alt}
           className={`${className} project-image-fade${effectiveStatus === 'loaded' ? ' is-loaded' : ''}`}
           loading={loading}
+          decoding={decoding}
+          fetchPriority={fetchPriority}
           onLoad={() => setMediaStatus({ src, status: 'loaded' })}
           onError={() => setMediaStatus({ src, status: 'error' })}
         />
